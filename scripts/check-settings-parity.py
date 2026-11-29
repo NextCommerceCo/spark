@@ -18,6 +18,7 @@ STRING_TYPES = {
     "image_picker",
     "color",
     "menu",
+    "file",
 }
 LIST_TYPES = {"products", "product_categories"}
 # Picker-backed settings use null to represent no selection. The committed

@@ -8,6 +8,7 @@ catalogue:reviews-add
 catalogue:reviews-list
 checkout:index
 core:set-currency
+core:set-storefront
 customer:login
 customer:logout
 customer:summary

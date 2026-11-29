@@ -12,3 +12,10 @@
     </div>
 </div>
 {% endblock %}
+
+{# On a missing category the pixels tag raises, which turns the 404 into a 500. #}
+{% block pixels %}
+    {% if request.resolver_match.view_name != 'catalogue:category' or category %}
+        {% pixels %}
+    {% endif %}
+{% endblock pixels %}

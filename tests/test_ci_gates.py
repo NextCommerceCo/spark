@@ -130,6 +130,45 @@ class SettingsParityGateTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("Settings parity gate passed", result.stdout)
 
+    def test_file_setting_values_pass(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            fixture_dir = Path(temp_dir)
+            schema = {
+                "General": {
+                    "Settings": [
+                        {"name": "main_menu", "type": "menu"},
+                        {"name": "footer_menu", "type": "menu"},
+                        {"name": "video_unset", "type": "file", "default": ""},
+                        {"name": "video_set", "type": "file", "default": ""},
+                    ]
+                }
+            }
+            data = {
+                "main_menu": "main",
+                "footer_menu": "footer",
+                "video_unset": "",
+                "video_set": "https://cdn.example.com/video.mp4",
+            }
+            schema_path = fixture_dir / "schema.json"
+            data_path = fixture_dir / "data.json"
+            optional_path = fixture_dir / "optional.txt"
+            schema_path.write_text(json.dumps(schema), encoding="utf-8")
+            data_path.write_text(json.dumps(data), encoding="utf-8")
+            optional_path.write_text("", encoding="utf-8")
+
+            result = run_checker(
+                "check-settings-parity.py",
+                "--schema",
+                schema_path,
+                "--data",
+                data_path,
+                "--optional",
+                optional_path,
+            )
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("Settings parity gate passed", result.stdout)
+
     def test_empty_and_malformed_select_options_are_schema_violations(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             fixture_dir = Path(temp_dir)
@@ -687,6 +726,35 @@ class TemplateIntegrityGateTests(unittest.TestCase):
         )
         self.assertIn('product-id="{{ atc_pk }}"', product_template)
         self.assertIn("{% url 'cart:add' pk=atc_pk %}", product_template)
+
+    def test_platform_storefront_switcher_url_is_allowlisted(self):
+        result = run_template_fixture(
+            {
+                "partials/country_selector.html": (
+                    '<form action="{% url \'core:set-storefront\' %}" '
+                    'method="post"></form>\n'
+                ),
+            },
+            allowlist=(SCRIPTS / "url-name-allowlist.txt").read_text(
+                encoding="utf-8"
+            ),
+        )
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_404_skips_pixels_on_a_missing_category(self):
+        not_found = (ROOT / "templates" / "404.html").read_text(
+            encoding="utf-8"
+        )
+        pixels_block = not_found.split("{% block pixels %}", 1)[1].split(
+            "{% endblock pixels %}", 1
+        )[0]
+
+        guard = pixels_block.index(
+            "{% if request.resolver_match.view_name != 'catalogue:category' "
+            "or category %}"
+        )
+        self.assertLess(guard, pixels_block.index("{% pixels %}"))
 
     def test_preview_asset_is_only_loaded_during_a_preview_session(self):
         base_template = (ROOT / "layouts" / "base.html").read_text(

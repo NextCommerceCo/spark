@@ -59,7 +59,7 @@ The side-cart free shipping, free gift, and upsell behavior driven by Theme Sett
 The Module that turns cart data into side-cart line, voucher, totals, and empty-state markup. Keeping this separate from `<spark-cart-drawer>` gives the drawer Locality for interaction state while rendering details stay local to `SparkCartDrawerRenderer`.
 
 **Theme Kit**
-The `ntk` CLI used to push, pull, watch, and compile theme files. Theme Kit works with file-based theme surfaces: assets, configs, layouts, locales, partials, templates, checkout templates, Sass, and Tailwind output. It does not provide a runtime section-instance system.
+The `ntk` CLI used to push, pull, watch, and compile theme files. Theme Kit works with file-based theme surfaces: assets, configs, layouts, locales, partials, templates, Sass, and Tailwind output. Checkout page designs are not theme files: they are managed in the dashboard, and Theme Kit does not upload a `checkout/` directory. It does not provide a runtime section-instance system.
 
 ## Current Platform Constraints
 

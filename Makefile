@@ -11,7 +11,7 @@ CSS_INPUT = css/input.css
 # `make dev` and `make push` upload to whatever store and theme the
 # `development` block of config.yml names, published or not. Both print that
 # target first; stop them if it is not the theme you mean to change.
-NTK_TARGET = @awk '/^development:/{d=1;next} /^[^[:space:]]/{d=0} d && /^[[:space:]]+(store|theme_id):/{sub(/^[[:space:]]+/,""); print "  ntk target: " $$0}' config.yml 2>/dev/null || echo "  ntk target: no config.yml"
+NTK_TARGET = @if [ -r config.yml ]; then awk '/^development:/{d=1;next} /^[^[:space:]]/{d=0} d && /^[[:space:]]+(store|theme_id):/{sub(/^[[:space:]]+/,""); print "  ntk target: " $$0; n++} END{if(!n) print "  ntk target: not found in the development block of config.yml"}' config.yml; else echo "  ntk target: no readable config.yml"; fi
 
 # Run both Tailwind watcher and ntk watcher in parallel
 dev:

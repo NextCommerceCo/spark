@@ -992,9 +992,10 @@ Exercises: CTA Band centred over a background image with a 60% slate overlay, a 
 | `cta_band_align` | `left` |
 | `cta_band_bg_color` | `#F1F5F9` |
 | `cta_band_text_color` | `#1E293B` |
+| `cta_band_bg_image` | a wide background image |
 | `cta_band_overlay_opacity` | `0` |
 
-Exercises: CTA Band on a light background with dark text, a secondary button style, button text but no URL (so no button renders), and overlay opacity 0 with no image.
+Exercises: CTA Band on a light background with dark text, a secondary button style, button text but no URL (so no button renders), and a background image with overlay opacity 0, so the image shows uncovered.
 
 ### FX-S31 cta-band-no-heading
 

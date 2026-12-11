@@ -12,7 +12,7 @@ The CTA Band is a closing band for the end of the homepage: one heading, an opti
 | Merchant label | CTA Band |
 | Current Interface | Global Theme Settings under `show_cta_band` and `cta_band_*` |
 | Current Implementation | `partials/section_cta_band.html`, button through `partials/cta_button.html` |
-| Included from | `templates/index.html`, last section, after Promo Banner and before the `home_page_bottom` app hook |
+| Included from | `templates/index.html`, last section, after Promo Banner and before the `home_review_feed` app hook |
 | Settings groups | `Homepage > Sections`, `Homepage > CTA Band` |
 | Defaults file | `configs/settings_data.json` |
 | Design references | `cta-band-desktop`, `cta-band-tablet`, `cta-band-mobile` |
@@ -22,7 +22,7 @@ The CTA Band is a closing band for the end of the homepage: one heading, an opti
 ## Current Render Contract
 
 - The section renders only when `settings.show_cta_band` is true.
-- The band goes live only when `cta_band_heading` is set. With the toggle on and no heading, the section renders the setup placeholder (dashed border, heading and line bars, a button block, pointer to the settings location), only in the Theme Editor or a theme preview. Live visitors see nothing.
+- The band goes live only when `cta_band_heading` has words; a heading of only spaces counts as empty. With the toggle on and no heading, the section renders the setup placeholder (dashed border, heading and line bars, a button block, pointer to the settings location), only in the Theme Editor or a theme preview. Live visitors see nothing.
 - The band uses the band spacing tokens, `py-band-y md:py-band-y-md`, as Promo Banner does.
 - Background colour defaults to the store's primary colour and text colour to white, as Promo Banner. Each applies only through the setting or that default; the heading carries the text colour inline.
 - `cta_band_bg_image`, when set, fills the band with `object-cover` behind the content and is decorative (`alt=""`). An overlay in `cta_band_overlay_color` (default black) covers it at `cta_band_overlay_opacity` (default 40%). The platform returns the saved opacity with its `%` unit, so the template prints it as is; 0 renders `opacity: 0`. Without a background image there is no overlay.
@@ -31,7 +31,8 @@ The CTA Band is a closing band for the end of the homepage: one heading, an opti
 - The button renders only with `cta_band_cta_url`. Its label is `cta_band_cta_text`, else the localized `homepage.cta.shop_now`. `cta_band_cta_style`:
   - `outline` (default): an outline button in the band text colour, so it reads on the default primary-colour band.
   - `primary`: filled with the primary colour. On the default band it matches the background, so it needs a background colour or image.
-  - `secondary`: the quiet bordered button.
+  - `secondary`: the quiet bordered button, drawn in the band text colour with a transparent background, so it reads on any band colour.
+- Links in the band, the button included, draw their focus ring in the band text colour; the theme's default ring is the primary colour, which matches the default band.
 - `cta_band_align`: `left` (default) or `center`. Content sits in a `max-w-2xl` column; centring centres the column, the text, and the badge.
 
 ## Figma Component
@@ -116,7 +117,8 @@ Recommended component properties:
 - The heading is an `h2` and labels the section.
 - The background image is decorative; the badge takes its alt text from `cta_band_badge_alt` or is decorative.
 - Text over a background image depends on the overlay for contrast. The default 40% black overlay with white text suits mid-tone photos; a light photo needs a higher opacity.
-- The button is a link with a visible label; keyboard focus uses the theme's focus ring.
+- The button is a link with a visible label; its focus ring takes the band text colour.
+- A light brand colour with the default white text gives white on a light band, as Promo Banner does; set a text colour in that case.
 
 ## Performance
 
@@ -129,7 +131,7 @@ Fixture ids refer to [`docs/qa-fixtures.md`](../qa-fixtures.md). Check the place
 - Verify at desktop 1440px, tablet 768px, and mobile 390px and 375px.
 - Confirm the default band: primary-colour background, white heading and line, outline button with the localized label, left aligned (FX-S28).
 - Confirm the image band: background image under a 60% slate overlay, badge with alt text, centred 100-character heading and 250-character line with no overflow at 375px, primary button with custom text (FX-S29).
-- Confirm the light band shows dark text on a light background and no button without a URL (FX-S30).
+- Confirm the light band shows dark text on a light background, the background image uncovered because the overlay opacity is 0, and no button without a URL (FX-S30).
 - Confirm the setup placeholder appears in the Theme Editor without a heading, and that the live storefront shows nothing in that state (FX-S31).
 
 ## Future Theme Section Migration

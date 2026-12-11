@@ -24,7 +24,7 @@ Every Spark page extends `layouts/base.html`, so these three render on every pag
 
 | Hook | Renders | Surrounding DOM | Frequency |
 | --- | --- | --- | --- |
-| `home_review_feed` | Inside `<main id="main-content">`, after the last homepage section partial (`section_promo_banner`), immediately before `</main>`. | Follows the six fixed-order homepage sections. Not rendered when Theme Settings > Advanced > Account Only is on, because the whole `<main>` is replaced by the account-only partial. | Once per page |
+| `home_review_feed` | Inside `<main id="main-content">`, after the last homepage section partial (`section_cta_band`), immediately before `</main>`. | Follows the six fixed-order homepage sections. Not rendered when Theme Settings > Advanced > Account Only is on, because the whole `<main>` is replaced by the account-only partial. | Once per page |
 
 ### Category (`templates/catalogue/category.html`)
 

@@ -6,7 +6,8 @@ components that sit outside the roster. Each section ships as its own branch
 and PR, in the order below.
 
 Status: in build, one PR per section, stacked in the order below. Shipped:
-`section_press_logos` (1), `section_value_props` (2), `section_faq` (3).
+`section_press_logos` (1), `section_value_props` (2), `section_faq` (3),
+`section_testimonials` (4).
 
 ## Ground rules every section follows
 

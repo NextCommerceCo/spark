@@ -56,6 +56,7 @@ class PlaceholderGate(unittest.TestCase):
                 "section_press_logos.html",
                 "section_value_props.html",
                 "section_faq.html",
+                "section_testimonials.html",
                 "section_text_block.html",
             }
             <= set(self.placeholder_partials())

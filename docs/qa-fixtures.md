@@ -888,6 +888,57 @@ Exercises: the live guard in `partials/section_faq.html`, including an
 editor-empty answer; the setup placeholder renders in the Theme Editor and
 nothing renders live.
 
+### FX-S23 testimonials-default-grid
+
+| Setting | Value |
+| --- | --- |
+| `show_testimonials` | `true` |
+| `testimonials_heading` | `What customers say` |
+| `testimonials_layout` | `grid` |
+| `testimonials_style` | `plain` |
+| `testimonials_item_1_quote` .. `_4_quote` | four quotes; item 3 is 400 characters |
+| `testimonials_item_1_rating` / `_2_rating` | `5` / `4` |
+| `testimonials_item_2_image` | a square avatar image |
+| `testimonials_item_4_author` | `Robin K.`, with no detail, photo, or rating |
+
+Exercises: Testimonials with the shipped defaults (grid, plain, left heading): four quotes, two with star ratings, one with a photo, one at the 400-character limit, and one with a name only. Three per row on desktop, two at 768px, a sideways scroll row on mobile.
+
+### FX-S24 testimonials-single-dark
+
+| Setting | Value |
+| --- | --- |
+| `show_testimonials` | `true` |
+| `testimonials_layout` | `single` |
+| `testimonials_item_1_quote` | empty |
+| `testimonials_item_2_quote` / `_image` / `_rating` | a quote, a square avatar image, `5` |
+| `testimonials_item_5_quote` | a quote (not rendered) |
+| `testimonials_bg_color` / `testimonials_text_color` | `#1E293B` / `#F8FAFC` |
+
+Exercises: Testimonials in the single layout on a dark background, no heading: slot 1 is empty, so slot 2 (photo, five stars) is the one quote shown and slot 5 is not rendered.
+
+### FX-S25 testimonials-two-cards
+
+| Setting | Value |
+| --- | --- |
+| `show_testimonials` | `true` |
+| `testimonials_heading` | `Notes from customers` |
+| `testimonials_heading_size` / `_align` | `large` / `center` |
+| `testimonials_style` | `card` |
+| `testimonials_item_3_quote`, `testimonials_item_6_quote` | two quotes; every other slot empty |
+
+Exercises: Testimonials as cards with a large centred heading: two quotes in slots 3 and 6, so the grid caps at two columns and mobile still scrolls.
+
+### FX-S26 testimonials-names-only
+
+| Setting | Value |
+| --- | --- |
+| `show_testimonials` | `true` |
+| `testimonials_heading` | `What customers say` |
+| `testimonials_item_1_author` / `_2_author` | `names, and a `5` rating on item 1` |
+| `every `testimonials_item_<n>_quote` | empty |
+
+Exercises: Testimonials toggled on with a heading and names and ratings but no quotes; the setup placeholder renders in the Theme Editor and nothing renders live.
+
 ## How to seed a dev store
 
 ### Manual, in the dashboard

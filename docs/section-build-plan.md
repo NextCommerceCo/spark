@@ -20,13 +20,17 @@ listed once so the per-section entries only state what differs.
   `tests/fixtures/qa-fixtures.json`, and rows in
   `docs/theme-settings-partials.md`, `docs/section-roster.md`,
   `docs/section-specs/README.md`, `docs/figma-section-library-plan.md`, and
-  `CHANGELOG.md`. Text Block (#81) is the reference PR for the file set.
+  `CHANGELOG.md`. Text Block (#81) is the reference PR for the file set. The
+  spec includes the Figma component name, properties, and setting map, as the
+  other specs do.
 - **Tokens, not literals.** `py-section-y md:py-section-y-md` (or the band
   tokens for full-bleed bands), `gap-content*`, `rounded-card`,
   `rounded-control`, `text-h1`/`text-h2`/`text-h3`, `border-border`.
 - **Shared helpers.** `partials/section_heading.html` for heading size and
   alignment where the section has a heading row, `partials/cta_button.html`
-  for every button.
+  for every button. The heading helper hardcodes `text-slate-800`, so the
+  first section that uses it gains an optional `color` argument (inline
+  colour when set, existing class otherwise); existing callers are unchanged.
 - **CTA style.** New sections use the single three-way `*_cta_style` select
   (`primary`, `secondary`, `outline`) that Image with Text introduced. This
   settles the open question in `image-text.md`; the six older sections keep
@@ -38,9 +42,20 @@ listed once so the per-section entries only state what differs.
   placeholder renders, gated on
   `request.is_setting_preview or request.COOKIES.preview_theme`, with a
   `homepage.placeholder.<name>` key in all 11 locale files.
+- **Localized fallbacks.** A setting whose fallback is a translated string has
+  no schema default, stays empty in `settings_data.json`, and is added to
+  `LOCALIZED_DEFAULT_OVERRIDE_SETTINGS` in
+  `tests/test_localization_contracts.py`.
+- **Ranges.** Every `range` setting carries `min`, `max`, a positive `step`,
+  and `unit` (empty for counts); `scripts/check-settings-parity.py` rejects
+  one without a step. The platform appends the unit to the stored value, so a
+  template never appends it again.
+- **Alignment.** `DESIGN.md` reserves centred text for empty states and the
+  footer. New sections default to `left`; `center` stays an option.
 - **Repeated items are numbered slots.** Spark has no repeating blocks and no
   section instances. Lists become `<prefix>_<n>_*` settings with a fixed
-  maximum; an item renders only when its required field is set, and the
+  maximum; an item renders only when its required fields are set, and the
+  same predicate decides rendering, counting, and which item is first; the
   layout counts rendered items rather than the slot maximum. Maximums are
   kept low because every slot is several more fields in the Theme Editor.
 - **One instance, fixed position.** Settings are global, so each section has
@@ -51,8 +66,8 @@ listed once so the per-section entries only state what differs.
   or product metadata and is out of scope.
 - **No JavaScript unless stated.** Every section below except the two
   commerce components is server-rendered DTL and CSS.
-- **Gates.** `make verify-theme` green; desktop 1440, tablet 768 and mobile
-  390 screenshots of the live and placeholder states in the PR.
+- **Gates.** `make verify-theme` green; desktop 1440, tablet 768, and mobile
+  375 and 390 screenshots of the live and placeholder states in the PR.
 
 ## Homepage order
 
@@ -106,9 +121,9 @@ under the hero.
 | --- | --- | --- |
 | `press_logos_heading` | text, max 60 | Optional small label above the strip. No default copy. |
 | `press_logos_logo_<n>_image` | image_picker | n = 1..6. Required for the slot to render. |
-| `press_logos_logo_<n>_alt` | text, max 80 | Publication name. Required in practice; falls back to empty `alt` only when the heading already names them. |
-| `press_logos_logo_<n>_url` | url | Optional link to the article. |
-| `press_logos_grayscale` | checkbox, default true | Uniform monochrome strip via a CSS filter applied in the partial's `<style>`, not a Tailwind filter utility (the Sass compiler claims `grayscale()`). |
+| `press_logos_logo_<n>_alt` | text, max 80 | Publication name, used as the image `alt`. |
+| `press_logos_logo_<n>_url` | url | Optional link to the article. A logo links only when it also has alt text, so every link has an accessible name; without alt it renders unlinked with `alt=""`. |
+| `press_logos_grayscale` | checkbox, default true | Tailwind `grayscale` utility, which `sass-compat` already accepts (the function sits in a custom property). |
 | `press_logos_bg_color` | color | |
 
 **Live when** at least one logo image is set.
@@ -117,7 +132,7 @@ under the hero.
 fixed max height; wraps to two rows below `md`. Logos keep their own
 proportions; no boxes.
 
-**Matches** Featured Categories in using image pickers and Text Block in its
+**Matches** Image with Text's image picker and alt pattern, and Text Block's
 quiet heading. No CTA.
 
 ### 2. `section_value_props`
@@ -140,7 +155,7 @@ a benefits row. The rule change lands in the same PR.
 | Key | Type | Notes |
 | --- | --- | --- |
 | `value_props_eyebrow`, `value_props_heading` | text | Optional heading row via `section_heading.html` (`value_props_heading_size`, `value_props_heading_align`). |
-| `value_props_columns` | range 2–4, default 4 | Desktop columns; tablet 2, mobile 1. Capped at the rendered item count. |
+| `value_props_columns` | range 2–4, step 1, unit empty, default 4 | Desktop columns; tablet 2, mobile 1. Capped at the rendered item count. |
 | `value_props_media` | select: `none` (default), `icon`, `image` | `icon` renders the image small and inline; `image` renders it as a card-width image at `value_props_image_ratio`. |
 | `value_props_image_ratio` | select: `square`, `landscape`, `portrait` | Used only with `image`. |
 | `value_props_style` | select: `plain` (default), `rule`, `card` | `rule` adds a top border per item, `card` a bordered `rounded-card` box. |
@@ -164,11 +179,11 @@ Text (colours, ratio select).
 
 | Key | Type | Notes |
 | --- | --- | --- |
-| `faq_heading` | text | Localized fallback "Frequently asked questions" via a new `homepage.heading.faq` key; no schema default, per the localization contract. |
+| `faq_heading` | text | Localized fallback "Frequently asked questions" via a new `homepage.heading.faq` key; no schema default, and listed in `LOCALIZED_DEFAULT_OVERRIDE_SETTINGS`. |
 | `faq_intro` | richtext, max 500 | Optional line under the heading, for a "still stuck? contact us" link. |
 | `faq_layout` | select: `stacked` (default), `split` | `split` puts the heading and intro in a left column and the questions in a right column from `md` up. |
-| `faq_open_first` | checkbox, default false | Opens the first item on load. |
-| `faq_item_<n>_question` | text, max 150 | n = 1..10. Required for the slot to render. |
+| `faq_open_first` | checkbox, default false | Opens the first rendered item on load. |
+| `faq_item_<n>_question` | text, max 150 | n = 1..10. A slot renders only with both a question and an answer. |
 | `faq_item_<n>_answer` | richtext, max 1000 | Rendered with `\|safe` under the same rich-text assumption as Text Block. |
 | `faq_bg_color`, `faq_text_color` | color | |
 
@@ -194,7 +209,7 @@ the import crosswalk maps Shopify `collapsible-content` to.
 | Key | Type | Notes |
 | --- | --- | --- |
 | `testimonials_heading` | text | Optional; heading helper with size and align. |
-| `testimonials_layout` | select: `grid` (default), `single` | `single` shows the first filled quote large; `grid` shows 3 columns on desktop and a horizontal scroll-snap row on mobile (CSS only, no carousel JS). |
+| `testimonials_layout` | select: `grid` (default), `single` | `single` shows the first filled quote large; `grid` shows 3 columns on desktop and a horizontal scroll-snap row on mobile (CSS only, no carousel JS). The row is a named, focusable region (`role="region"`, `aria-label`, `tabindex="0"`) so keyboard users can scroll it, as the PDP gallery does. |
 | `testimonials_item_<n>_quote` | text, max 400 | n = 1..6. Required for the slot to render. |
 | `testimonials_item_<n>_author` | text, max 60 | |
 | `testimonials_item_<n>_detail` | text, max 60 | Role, location, or product bought. |
@@ -229,9 +244,11 @@ Banner instance cannot sit in two places.
 | `cta_band_heading` | text, max 100 | Required to go live. |
 | `cta_band_body` | text, max 250 | |
 | `cta_band_badge_image`, `cta_band_badge_alt` | image_picker, text | Optional seal or icon beside or above the heading. |
-| `cta_band_bg_image` | image_picker | Optional; with an image the band applies `cta_band_overlay_color` at `cta_band_overlay_opacity` (Hero pattern). |
-| `cta_band_cta_text`, `cta_band_cta_url`, `cta_band_cta_style` | text, url, select | Localized "Shop now" fallback; button hidden without a URL. |
-| `cta_band_align` | select: `center` (default), `left` | |
+| `cta_band_bg_image` | image_picker | Optional background image. |
+| `cta_band_overlay_color` | color | Overlay over the background image; default black. |
+| `cta_band_overlay_opacity` | range 0–100, step 5, unit `%`, default 40 | Emitted as stored (the platform adds the `%`). |
+| `cta_band_cta_text`, `cta_band_cta_url`, `cta_band_cta_style` | text, url, select | Localized "Shop now" fallback (listed in `LOCALIZED_DEFAULT_OVERRIDE_SETTINGS`); button hidden without a URL. |
+| `cta_band_align` | select: `left` (default), `center` | |
 | `cta_band_bg_color`, `cta_band_text_color` | color | Defaults: primary colour background, white text, as Promo Banner. |
 
 **Live when** the heading is set.
@@ -281,9 +298,11 @@ plan against another.
 
 **Live when** two columns and one row are set.
 
-**Markup.** A real `<table>` with `<th scope>` headers. On mobile the row
-label spans the full width above its values so three columns still fit at
-390px; no horizontal scroll for up to three columns.
+**Markup.** A real `<table>` with `<th scope>` headers, inside a named,
+focusable scroll wrapper like the one page-content tables use. Values wrap
+(`break-words`); at 375px a two-column table fits without scrolling, and a
+three-column table with long values scrolls inside its own box instead of
+widening the page.
 
 **Cost note.** 8 rows by 3 columns is 24 value fields plus labels, the
 largest group in the theme. The slot limits are not raised without section
@@ -348,12 +367,11 @@ variant.
   code), with no flag images or icon font.
 - Settings: `region_selector_placement` (`header`, `footer`, `both`, `none`).
 
-**Pre-existing issue to fix in the same scope.** The footer's currency and
-language forms embed `{% csrf_token %}` in fully cached pages, so most
-visitors receive another visitor's token and the switch can fail with a 403.
-The selector, and the existing forms, should set the token from the
-`csrftoken` cookie at submit time instead. This needs confirming on a store
-before it is called a defect.
+**CSRF.** `spark-platform.js` already fetches `/csrf/` and rewrites every
+hidden token, so cached markup is not by itself a failure. The selector must
+still cover a submit before that refresh completes or after it fails, and it
+must submit through a path that runs its own handler (the footer's
+`this.form.submit()` bypasses submit listeners).
 
 **Effort.** M.
 
@@ -371,6 +389,15 @@ Spark PR is approved:
   with a note naming the Spark settings, for `collapsible-content` (FAQ) and
   `multicolumn` (Value Props). `email-signup-banner` and `newsletter` stay on
   `bottomcta` but keep `build`: a newsletter form is not a CTA band.
+
+## Found while planning
+
+- Hero overlay opacity: `section_hero.html` appends `%` to
+  `homepage_hero_overlay_opacity`, which the platform already stores with its
+  unit, so a saved 30 renders `opacity: 30%%`. Browsers drop the declaration
+  and the overlay colour renders fully opaque. Featured Categories' overlay
+  has the same pattern. Read from the platform's setting cleaner; confirm on
+  a store after a Theme Editor save, then fix separately.
 
 ## Out of scope
 

@@ -303,7 +303,7 @@ plan against another.
 | --- | --- | --- |
 | `comparison_table_heading`, `comparison_table_intro` | text | Optional heading row. |
 | `comparison_table_column_<m>_label` | text, max 40 | m = 1..3 value columns. A column renders when its label is set; at least two are needed. |
-| `comparison_table_highlight` | select: none, 1, 2, 3 | Gives one column the highlight treatment (tinted background and a top border in the primary colour). |
+| `comparison_table_highlight` | select: none, 1, 2, 3 | Gives one column the highlight treatment (tinted background and a top border in the primary colour, or in the text colour when one is set; decided at build). |
 | `comparison_table_row_<n>_label` | text, max 80 | n = 1..8. Required for the row to render. |
 | `comparison_table_row_<n>_col_<m>` | text, max 40 | `yes` renders a check icon, `no` a cross icon (both with visually hidden text), anything else renders as text (for "2 years", "$0"). |
 | `comparison_table_cta_text`, `comparison_table_cta_url`, `comparison_table_cta_style` | | Optional button under the table. |

@@ -316,9 +316,9 @@
             "rating": "Rated {{ rating }} out of 5"
         },
         "comparison_table": {
-            "label": "Comparison",
-            "yes": "Included",
-            "no": "Not included"
+            "label": "การเปรียบเทียบ",
+            "yes": "รวมอยู่ด้วย",
+            "no": "ไม่รวม"
         }
     }
 }

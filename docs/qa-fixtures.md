@@ -1104,7 +1104,7 @@ Exercises: Comparison Table with three columns, eight rows, column 2 highlighted
 | `comparison_table_highlight` | `2` |
 | `comparison_table_row_1_col_1` .. `_col_3` | `YES`, `yes`, ` No ` |
 | `comparison_table_row_2_label` | three spaces |
-| `comparison_table_row_3_col_2` | empty |
+| `comparison_table_row_3_col_3` | empty |
 | `comparison_table_row_6_label` | `Colours` |
 
 Exercises: Comparison Table without a heading: column 2 and row 2 labels are only spaces, so that column and row are skipped and the highlight (column 2) shows nowhere. Values in mixed case and with spaces still read as yes and no; an empty value renders an empty cell. No button.

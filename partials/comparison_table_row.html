@@ -1,7 +1,7 @@
 {# One row of the Comparison Table. Expects label, v1..v3, c1..c3 ("1" when the column renders) and hl. A row renders when its label has words; section_comparison_table.html counts rows with the same test. #}
 {% if label|default:""|wordcount %}
 <tr>
-    <th scope="row" class="p-3 md:p-4 min-w-[8rem] text-left align-middle font-medium break-words border-b border-[var(--comparison-table-rule,var(--border-color,#E2E8F0))]">{{ label }}</th>
+    <th scope="row" class="p-3 md:p-4 min-w-[8rem] text-left align-middle font-medium break-words [overflow-wrap:anywhere] border-b border-[var(--comparison-table-rule,var(--border-color,#E2E8F0))]">{{ label }}</th>
     {% if c1 == "1" %}{% include "partials/comparison_table_cell.html" with value=v1 col="1" hl=hl %}{% endif %}
     {% if c2 == "1" %}{% include "partials/comparison_table_cell.html" with value=v2 col="2" hl=hl %}{% endif %}
     {% if c3 == "1" %}{% include "partials/comparison_table_cell.html" with value=v3 col="3" hl=hl %}{% endif %}

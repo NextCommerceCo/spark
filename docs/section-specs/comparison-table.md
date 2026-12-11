@@ -26,7 +26,7 @@ The Comparison Table section shows a feature matrix: this product against the us
 - With the toggle on and fewer than two columns or no row, the section renders the setup placeholder (dashed border, a heading bar and four rows of blocks, pointer to the settings location), only in the Theme Editor or a theme preview. Live visitors see nothing.
 - The table is a real `<table>`: column labels are `<th scope="col">`, row labels `<th scope="row">`, and the top-left cell is an empty `<td>`.
 - A value of `yes` renders a check icon and `no` a cross icon, each with visually hidden text (`homepage.comparison_table.yes`, "Included", and `homepage.comparison_table.no`, "Not included"). The match ignores case and spaces, so `YES` and ` No ` count. Anything else renders as text; an empty value renders an empty cell.
-- The table sits in a scroll box (`role="region"`, `tabindex="0"`) named by the section heading, or by `homepage.comparison_table.label` ("Comparison") without one. Row labels keep at least 8rem and value columns 6rem, so at 375px a two-column table fits and a three-column table scrolls inside the box instead of widening the page. The box is `relative`, so the visually hidden text and the highlight layers stay inside it.
+- The table sits in a scroll box (`role="region"`, `tabindex="0"`) named by `homepage.comparison_table.label` ("Comparison"); the section itself is named by its heading, so the two landmarks never share a name. Cells wrap long unbroken values (`overflow-wrap: anywhere`), so a model number does not force a two-column table to scroll. Row labels keep at least 8rem and value columns 6rem, so at 375px a two-column table fits and a three-column table scrolls inside the box instead of widening the page. The box is `relative`, so the visually hidden text and the highlight layers stay inside it.
 - `comparison_table_highlight` (`none` default, `1`, `2`, `3`) tints that column with the text colour at 6% opacity and gives its header a 2px top border in the text colour, else the primary colour. A highlight on a column that does not render shows nowhere.
 - Rules between rows use the theme border colour, or the text colour at 30% when a text colour is set (a `--comparison-table-rule` custom property).
 - The heading row is optional: a heading through the shared heading helper (medium, left; a heading of only spaces counts as none) and an intro line.
@@ -95,7 +95,7 @@ Recommended component properties:
 | Table | `w-full border-collapse text-base`. |
 | Column header | `p-3 md:p-4 min-w-[6rem] text-center align-bottom font-semibold`, 2px bottom rule. |
 | Row label | `p-3 md:p-4 min-w-[8rem] text-left font-medium`, 1px bottom rule. |
-| Value cell | `p-3 md:p-4 text-center`, 20px check or cross icon (cross at 60% opacity). |
+| Value cell | `p-3 md:p-4 text-center`, 20px check or cross icon in the text colour. |
 | Highlight | `relative isolate` cell with a `before:` layer in `currentColor` at 6% opacity behind the content; the header adds `border-t-2`. |
 | Button | `mt-10`, `partials/cta_button.html`. |
 
@@ -114,7 +114,7 @@ Recommended component properties:
 
 - Column and row labels are header cells with `scope`, so screen readers announce both for each value.
 - Check and cross icons are `aria-hidden` with visually hidden "Included" and "Not included" text.
-- The scroll box is a named, focusable region, so keyboard users can scroll a wide table.
+- The scroll box is a named, focusable region, so keyboard users can scroll a wide table. Its labels ("Comparison", "Included", "Not included") are translated in all eleven locales.
 - The highlight is decoration only; the column label carries the meaning.
 
 ## Performance
@@ -128,7 +128,7 @@ Fixture ids refer to [`docs/qa-fixtures.md`](../qa-fixtures.md). Check the place
 - Verify at desktop 1440px, tablet 768px, and mobile 390px and 375px.
 - Confirm two columns with column 1 tinted and top-bordered, checks and crosses, text values, and a primary "Shop now" button; at 375px the table fits without scrolling (FX-S36).
 - Confirm three columns and eight rows on a dark background: light text, light rules, column 2 highlighted, the 80-character row label and 40-character values wrapping, a secondary button with a light label; at 375px the table scrolls inside its box and the page does not scroll sideways (FX-S37).
-- Confirm columns 1 and 3 only, rows 1, 3, and 6 only, no highlight, `YES` and ` No ` read as a check and a cross, an empty value as an empty cell, and the scroll box named "Comparison" (FX-S38).
+- Confirm columns 1 and 3 only, rows 1, 3, and 6 only, no highlight, `YES` and ` No ` read as a check and a cross, an empty value in column 3 of row 3 as an empty cell, and the scroll box named "Comparison" (FX-S38).
 - Confirm the setup placeholder appears in the Theme Editor with one column, and that the live storefront shows nothing in that state (FX-S39).
 
 ## Future Theme Section Migration

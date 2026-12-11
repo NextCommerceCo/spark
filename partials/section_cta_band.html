@@ -1,8 +1,8 @@
 {# Spark homepage CTA Band: a closing band with one heading, an optional line, an optional badge image, an optional background image under an overlay, and one button. Controlled by Homepage > Sections + CTA Band settings; live when the heading has words. The button and its focus ring follow the band text colour, so they stay visible on the default primary-colour band. #}
 {% if settings.show_cta_band %}
     {% if settings.cta_band_heading|default:""|wordcount %}
-    <section aria-labelledby="cta-band-heading" class="relative overflow-hidden py-band-y md:py-band-y-md [&_a]:outline-current"
-             style="background-color: {{ settings.cta_band_bg_color|default:'var(--primary-color)' }}; color: {{ settings.cta_band_text_color|default:'#ffffff' }};">
+    <section aria-labelledby="cta-band-heading" class="relative overflow-hidden py-band-y md:py-band-y-md [&_a]:[outline-color:var(--cta-band-fg)]"
+             style="background-color: {{ settings.cta_band_bg_color|default:'var(--primary-color)' }}; color: {{ settings.cta_band_text_color|default:'#ffffff' }}; --cta-band-fg: {{ settings.cta_band_text_color|default:'#ffffff' }};">
         {% if settings.cta_band_bg_image %}
             <img src="{{ settings.cta_band_bg_image }}" alt="" class="absolute inset-0 w-full h-full object-cover" loading="lazy" />
             <div class="absolute inset-0" aria-hidden="true"

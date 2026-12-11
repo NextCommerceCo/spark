@@ -32,7 +32,7 @@ The CTA Band is a closing band for the end of the homepage: one heading, an opti
   - `outline` (default): an outline button in the band text colour, so it reads on the default primary-colour band.
   - `primary`: filled with the primary colour. On the default band it matches the background, so it needs a background colour or image.
   - `secondary`: the quiet bordered button, drawn in the band text colour with a transparent background, so it reads on any band colour.
-- Links in the band, the button included, draw their focus ring in the band text colour; the theme's default ring is the primary colour, which matches the default band.
+- Links in the band, the button included, draw their focus ring in the band text colour (a `--cta-band-fg` custom property, so a filled primary button's white label does not set it); the theme's default ring is the primary colour, which matches the default band.
 - `cta_band_align`: `left` (default) or `center`. Content sits in a `max-w-2xl` column; centring centres the column, the text, and the badge.
 
 ## Figma Component

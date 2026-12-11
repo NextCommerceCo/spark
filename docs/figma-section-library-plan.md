@@ -107,7 +107,7 @@ Use snake_case for exported properties. If Figma display labels need to be short
 | Press logos | `partials/section_press_logos.html` | six numbered `image_picker` slots with alt and link, grayscale checkbox, colors | First-pass spec in `docs/section-specs/press-logos.md`. Needs six-logo, three-logo, and one-logo states, mixed logo proportions, linked and unlinked logos, grayscale on and off, and a dark background state. |
 | Text block | `partials/section_text_block.html` | text, rich text, alignment and width selects, colors | First-pass spec in `docs/section-specs/text-block.md`. Needs left/center states, three width states, heading-only and body-only states, and a long multi-paragraph body state. |
 
-These are enough for the first Figma library pass. The full roster of section partials Spark needs to ship to fully cover D2C storefronts — including FAQ, comparison table, process steps, press logos, testimonials, value props, and the rest of the Tier 1/2/3 catalog — lives in [`section-roster.md`](./section-roster.md). New section ideas should follow the section authoring unit pattern below.
+These are enough for the first Figma library pass. The full roster of section partials for D2C storefronts, with which ones ship today and which Tier 1/2/3 sections are still planned, lives in [`section-roster.md`](./section-roster.md). New section ideas should follow the section authoring unit pattern below.
 
 ## Section Spec Template
 

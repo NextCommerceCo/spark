@@ -1,5 +1,5 @@
-{# One FAQ slot. Expects n, question, answer, first_slot (number of the first slot with both a question and an answer), open_first; optional text_color. Renders only with a question and an answer that has words once tags and &nbsp; are removed, the same test as section_faq.html; native details and summary, no JavaScript. #}
-{% if question and answer|striptags|cut:"&nbsp;"|wordcount %}
+{# One FAQ slot. Expects n, question, answer, first_slot (number of the first slot with both a question and an answer), open_first; optional text_color. Renders only with a question and an answer that has words once a missing value, tags, and non-breaking spaces are removed, the same test as section_faq.html; native details and summary, no JavaScript. #}
+{% if question and answer|default:""|striptags|cut:"&nbsp;"|cut:"&#160;"|cut:"&#xA0;"|wordcount %}
 <details class="border-b border-border"{% if open_first and n == first_slot %} open{% endif %}>
     <summary class="flex items-start justify-between gap-4 py-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden text-base md:text-lg font-semibold{% if not text_color %} text-slate-800{% endif %}"{% if text_color %} style="color: {{ text_color }}; outline-color: {{ text_color }};"{% endif %}>
         <span class="min-w-0 break-words">{{ question }}</span>

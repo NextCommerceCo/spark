@@ -291,7 +291,8 @@
             "featured_products": "Ausgewählte Produkte",
             "featured_categories": "Nach Kategorie einkaufen",
             "promo_banner": "Zeitlich begrenztes Angebot",
-            "featured_product": "Ausgewähltes Produkt"
+            "featured_product": "Ausgewähltes Produkt",
+            "faq": "Häufig gestellte Fragen"
         },
         "placeholder": {
             "hero_image": "Hero-Bild",
@@ -303,7 +304,8 @@
             "image_text": "Bild mit Text - Einstellungen > Homepage > Bild mit Text",
             "text_block": "Textblock - Einstellungen > Homepage > Textblock",
             "press_logos": "Pressestimmen - Einstellungen > Homepage > Pressestimmen",
-            "value_props": "Nutzenversprechen - Einstellungen > Homepage > Nutzenversprechen"
+            "value_props": "Nutzenversprechen - Einstellungen > Homepage > Nutzenversprechen",
+            "faq": "FAQ - Einstellungen > Homepage > FAQ"
         }
     }
 }

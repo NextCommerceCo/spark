@@ -1,0 +1,49 @@
+{# Spark homepage FAQ section: heading, optional intro, and up to ten question-and-answer slots as native disclosures. Controlled by Homepage > Sections + FAQ settings. #}
+{% if settings.show_faq %}
+    {% t "homepage.heading.faq" as default_faq_heading %}
+    {# faq_first_slot is the first slot with both a question and an answer: the live test and the open-first target. #}
+    {% if settings.faq_item_1_question and settings.faq_item_1_answer %}{% firstof "1" as faq_first_slot %}{% elif settings.faq_item_2_question and settings.faq_item_2_answer %}{% firstof "2" as faq_first_slot %}{% elif settings.faq_item_3_question and settings.faq_item_3_answer %}{% firstof "3" as faq_first_slot %}{% elif settings.faq_item_4_question and settings.faq_item_4_answer %}{% firstof "4" as faq_first_slot %}{% elif settings.faq_item_5_question and settings.faq_item_5_answer %}{% firstof "5" as faq_first_slot %}{% elif settings.faq_item_6_question and settings.faq_item_6_answer %}{% firstof "6" as faq_first_slot %}{% elif settings.faq_item_7_question and settings.faq_item_7_answer %}{% firstof "7" as faq_first_slot %}{% elif settings.faq_item_8_question and settings.faq_item_8_answer %}{% firstof "8" as faq_first_slot %}{% elif settings.faq_item_9_question and settings.faq_item_9_answer %}{% firstof "9" as faq_first_slot %}{% elif settings.faq_item_10_question and settings.faq_item_10_answer %}{% firstof "10" as faq_first_slot %}{% endif %}
+    {% if faq_first_slot %}
+    <section aria-labelledby="faq-heading" class="py-section-y md:py-section-y-md"
+             {% if settings.faq_bg_color or settings.faq_text_color %}style="{% if settings.faq_bg_color %}background-color: {{ settings.faq_bg_color }};{% endif %}{% if settings.faq_text_color %} color: {{ settings.faq_text_color }};{% endif %}"{% endif %}>
+        <div class="container">
+            <div class="{% if settings.faq_layout == 'split' %}md:grid md:grid-cols-3 md:gap-x-content-lg{% else %}max-w-3xl{% endif %}">
+                <div class="mb-8{% if settings.faq_layout == 'split' %} md:mb-0{% endif %}">
+                    <h2 id="faq-heading" class="text-h2 font-semibold break-words{% if settings.faq_intro %} mb-4{% endif %}{% if not settings.faq_text_color %} text-slate-800{% endif %}"{% if settings.faq_text_color %} style="color: {{ settings.faq_text_color }};"{% endif %}>{{ settings.faq_heading|default:default_faq_heading }}</h2>
+                    {% if settings.faq_intro %}
+                        <div class="content-body [&>:first-child]:mt-0 [&>:last-child]:mb-0 [&_a]:underline {% if settings.faq_text_color %}[&_a]:text-inherit opacity-90{% else %}text-slate-600{% endif %}">{{ settings.faq_intro|safe }}</div>
+                    {% endif %}
+                </div>
+                <div class="border-t border-border{% if settings.faq_layout == 'split' %} md:col-span-2{% endif %}">
+                    {% include "partials/faq_item.html" with n="1" question=settings.faq_item_1_question answer=settings.faq_item_1_answer first_slot=faq_first_slot open_first=settings.faq_open_first text_color=settings.faq_text_color %}
+                    {% include "partials/faq_item.html" with n="2" question=settings.faq_item_2_question answer=settings.faq_item_2_answer first_slot=faq_first_slot open_first=settings.faq_open_first text_color=settings.faq_text_color %}
+                    {% include "partials/faq_item.html" with n="3" question=settings.faq_item_3_question answer=settings.faq_item_3_answer first_slot=faq_first_slot open_first=settings.faq_open_first text_color=settings.faq_text_color %}
+                    {% include "partials/faq_item.html" with n="4" question=settings.faq_item_4_question answer=settings.faq_item_4_answer first_slot=faq_first_slot open_first=settings.faq_open_first text_color=settings.faq_text_color %}
+                    {% include "partials/faq_item.html" with n="5" question=settings.faq_item_5_question answer=settings.faq_item_5_answer first_slot=faq_first_slot open_first=settings.faq_open_first text_color=settings.faq_text_color %}
+                    {% include "partials/faq_item.html" with n="6" question=settings.faq_item_6_question answer=settings.faq_item_6_answer first_slot=faq_first_slot open_first=settings.faq_open_first text_color=settings.faq_text_color %}
+                    {% include "partials/faq_item.html" with n="7" question=settings.faq_item_7_question answer=settings.faq_item_7_answer first_slot=faq_first_slot open_first=settings.faq_open_first text_color=settings.faq_text_color %}
+                    {% include "partials/faq_item.html" with n="8" question=settings.faq_item_8_question answer=settings.faq_item_8_answer first_slot=faq_first_slot open_first=settings.faq_open_first text_color=settings.faq_text_color %}
+                    {% include "partials/faq_item.html" with n="9" question=settings.faq_item_9_question answer=settings.faq_item_9_answer first_slot=faq_first_slot open_first=settings.faq_open_first text_color=settings.faq_text_color %}
+                    {% include "partials/faq_item.html" with n="10" question=settings.faq_item_10_question answer=settings.faq_item_10_answer first_slot=faq_first_slot open_first=settings.faq_open_first text_color=settings.faq_text_color %}
+                </div>
+            </div>
+        </div>
+    </section>
+    {% elif request.is_setting_preview or request.COOKIES.preview_theme %}
+    {# Setup placeholder: Theme Editor and theme preview only. Both bypass the page cache, so a live shopper never receives it. #}
+    <section class="container py-12 md:py-16">
+        <div class="border-2 border-dashed border-slate-200 p-8">
+            <div class="max-w-3xl">
+                <div class="h-5 w-1/3 bg-slate-100 rounded mb-8"></div>
+                {% for i in "1234" %}
+                <div class="flex items-center justify-between gap-4 border-t border-slate-200 py-4">
+                    <div class="h-4 w-2/3 bg-slate-100 rounded"></div>
+                    <div class="h-3 w-3 bg-slate-100 rounded"></div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        <p class="text-center text-xs text-slate-300 mt-4">{% t "homepage.placeholder.faq" %}</p>
+    </section>
+    {% endif %}
+{% endif %}

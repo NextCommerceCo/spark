@@ -1041,6 +1041,117 @@
       "exercises": [
         "partials/section_value_props.html"
       ]
+    },
+    {
+      "id": "FX-S20",
+      "group": "section-settings",
+      "name": "faq-default-stacked",
+      "description": "FAQ with the shipped defaults (stacked, all closed): blank heading so the localized fallback shows, an intro with a link, five items in slots 1 to 5, and item 3 at the 150-character question and 1000-character answer limits with a list and a link.",
+      "fields": {
+        "show_faq": true,
+        "faq_heading": "",
+        "faq_intro": "<p>Still stuck? <a href=\"/\">Contact us</a> and we reply within a day.</p>",
+        "faq_layout": "stacked",
+        "faq_open_first": false,
+        "faq_bg_color": "",
+        "faq_text_color": "",
+        "faq_item_1_question": "How long does shipping take?",
+        "faq_item_1_answer": "<p>Orders ship within two business days. Standard delivery takes three to five business days after that.</p>",
+        "faq_item_2_question": "Can I return an item?",
+        "faq_item_2_answer": "<p>Yes. Send it back unused within 30 days for a full refund. Return shipping is free.</p>",
+        "faq_item_3_question": "If a part arrives damaged or stops working after a few months of normal daily use, what exactly do I need to send you so you can replace it under warr",
+        "faq_item_3_answer": "<p>Send us three things and we will ship a replacement part, usually the same day:</p><ul><li>your order number or a dated receipt</li><li>a photo of the damaged part</li><li>a short note on what happened and when</li></ul><p>You do not need to send the old part back unless we ask. Replacements ship free to the original address. If the same part fails twice, we replace the whole product instead. Claims are open for two years from the delivery date, and a gift receipt works as proof of purchase. We answer every claim within one business day, including weekends during the holiday season. Claims are open for two years from the delivery date, and a gift receipt works as proof of purchase. We answer every claim within one business day, including weekends during the holiday season. Claims are open for two years from the delivery date, and a gift receipt works as proof of purchase. We answer every claim within one business day, including weekends during the. <a href=\"/\">Start a claim</a>.</p>",
+        "faq_item_4_question": "Do you ship internationally?",
+        "faq_item_4_answer": "<p>We ship to most countries. Duties and taxes are shown at checkout before you pay.</p>",
+        "faq_item_5_question": "How do I change or cancel an order?",
+        "faq_item_5_answer": "<p>Reply to your order confirmation within an hour of ordering and we will change or cancel it.</p>",
+        "faq_item_6_question": "",
+        "faq_item_6_answer": "",
+        "faq_item_7_question": "",
+        "faq_item_7_answer": "",
+        "faq_item_8_question": "",
+        "faq_item_8_answer": "",
+        "faq_item_9_question": "",
+        "faq_item_9_answer": "",
+        "faq_item_10_question": "",
+        "faq_item_10_answer": ""
+      },
+      "exercises": [
+        "partials/section_faq.html",
+        "partials/faq_item.html"
+      ]
+    },
+    {
+      "id": "FX-S21",
+      "group": "section-settings",
+      "name": "faq-split-dark-open-first",
+      "description": "FAQ in the split layout on a dark background with open-first on: slot 1 has a question and no answer, so it is skipped and slot 2 opens; items in slots 2, 4, and 7; custom heading; intro link in the text colour.",
+      "fields": {
+        "show_faq": true,
+        "faq_heading": "Questions before you buy",
+        "faq_intro": "<p>Anything else? <a href=\"/\">Write to us</a>.</p>",
+        "faq_layout": "split",
+        "faq_open_first": true,
+        "faq_bg_color": "#1E293B",
+        "faq_text_color": "#F8FAFC",
+        "faq_item_1_question": "Is this question skipped?",
+        "faq_item_1_answer": "",
+        "faq_item_2_question": "Can I return an item?",
+        "faq_item_2_answer": "<p>Yes. Send it back unused within 30 days for a full refund. Return shipping is free.</p>",
+        "faq_item_3_question": "",
+        "faq_item_3_answer": "",
+        "faq_item_4_question": "Do you ship internationally?",
+        "faq_item_4_answer": "<p>We ship to most countries. Duties and taxes are shown at checkout before you pay.</p>",
+        "faq_item_5_question": "",
+        "faq_item_5_answer": "",
+        "faq_item_6_question": "",
+        "faq_item_6_answer": "",
+        "faq_item_7_question": "How long does shipping take?",
+        "faq_item_7_answer": "<p>Orders ship within two business days. Standard delivery takes three to five business days after that.</p>",
+        "faq_item_8_question": "",
+        "faq_item_8_answer": "",
+        "faq_item_9_question": "",
+        "faq_item_9_answer": "",
+        "faq_item_10_question": "",
+        "faq_item_10_answer": ""
+      },
+      "exercises": [
+        "partials/section_faq.html",
+        "partials/faq_item.html"
+      ]
+    },
+    {
+      "id": "FX-S22",
+      "group": "section-settings",
+      "name": "faq-questions-only",
+      "description": "FAQ toggled on with three questions and no answers; the setup placeholder renders in the Theme Editor and nothing renders live.",
+      "fields": {
+        "show_faq": true,
+        "faq_heading": "Questions",
+        "faq_item_1_question": "How long does shipping take?",
+        "faq_item_1_answer": "",
+        "faq_item_2_question": "Can I return an item?",
+        "faq_item_2_answer": "",
+        "faq_item_3_question": "Do you ship internationally?",
+        "faq_item_3_answer": "",
+        "faq_item_4_question": "",
+        "faq_item_4_answer": "",
+        "faq_item_5_question": "",
+        "faq_item_5_answer": "",
+        "faq_item_6_question": "",
+        "faq_item_6_answer": "",
+        "faq_item_7_question": "",
+        "faq_item_7_answer": "",
+        "faq_item_8_question": "",
+        "faq_item_8_answer": "",
+        "faq_item_9_question": "",
+        "faq_item_9_answer": "",
+        "faq_item_10_question": "",
+        "faq_item_10_answer": ""
+      },
+      "exercises": [
+        "partials/section_faq.html"
+      ]
     }
   ]
 }

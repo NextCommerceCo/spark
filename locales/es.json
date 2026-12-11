@@ -291,7 +291,8 @@
             "featured_products": "Productos destacados",
             "featured_categories": "Comprar por categoría",
             "promo_banner": "Oferta por tiempo limitado",
-            "featured_product": "Producto destacado"
+            "featured_product": "Producto destacado",
+            "faq": "Preguntas frecuentes"
         },
         "placeholder": {
             "hero_image": "Imagen principal",
@@ -303,7 +304,8 @@
             "image_text": "Imagen con texto - Configuración > Inicio > Imagen con texto",
             "text_block": "Bloque de texto - Configuración > Inicio > Bloque de texto",
             "press_logos": "Logos de prensa - Configuración > Inicio > Logos de prensa",
-            "value_props": "Propuestas de valor - Configuración > Inicio > Propuestas de valor"
+            "value_props": "Propuestas de valor - Configuración > Inicio > Propuestas de valor",
+            "faq": "Preguntas frecuentes - Configuración > Inicio > Preguntas frecuentes"
         }
     }
 }

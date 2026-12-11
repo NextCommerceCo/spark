@@ -291,7 +291,8 @@
             "featured_products": "Utvalda produkter",
             "featured_categories": "Handla efter kategori",
             "promo_banner": "Tidsbegränsat erbjudande",
-            "featured_product": "Utvald produkt"
+            "featured_product": "Utvald produkt",
+            "faq": "Frequently asked questions"
         },
         "placeholder": {
             "hero_image": "Hero image",
@@ -303,7 +304,8 @@
             "image_text": "Image with Text - Settings > Homepage > Image with Text",
             "text_block": "Text Block - Settings > Homepage > Text Block",
             "press_logos": "Press Logos - Settings > Homepage > Press Logos",
-            "value_props": "Value Props - Settings > Homepage > Value Props"
+            "value_props": "Value Props - Settings > Homepage > Value Props",
+            "faq": "FAQ - Settings > Homepage > FAQ"
         }
     }
 }

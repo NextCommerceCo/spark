@@ -107,7 +107,7 @@ Recommended component properties:
 | Item, `card` | `border border-border rounded-card p-content`. |
 | Icon | `h-10 w-10 object-contain mb-4`, lazy-loaded. |
 | Card image | Ratio box, `rounded-card overflow-hidden`, `object-cover`, lazy-loaded, `mb-4`. |
-| Title | `h3` (`h2` without a section heading), `text-h3 font-semibold break-words mb-2`; a linked title's anchor adds `py-2`. |
+| Title | `h3` (`h2` without a section heading), `text-h3 font-semibold break-words mb-2`; a linked title's anchor adds `py-3`. |
 | Item text | `p`, `text-base break-words`. |
 
 ## Required Figma States

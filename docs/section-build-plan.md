@@ -58,6 +58,10 @@ listed once so the per-section entries only state what differs.
   same predicate decides rendering, counting, and which item is first; the
   layout counts rendered items rather than the slot maximum. Maximums are
   kept low because every slot is several more fields in the Theme Editor.
+  This reverses the deferral recorded in #30, which held FAQ and
+  testimonials for platform sections support: merchants need these sections
+  now, and each spec's migration table maps its slots to future
+  `section.settings` blocks so the move is mechanical.
 - **One instance, fixed position.** Settings are global, so each section has
   one instance at one place in `templates/index.html`. The partials read only
   `settings.*`, so a custom page template (`templates/pages/page.<name>.html`)

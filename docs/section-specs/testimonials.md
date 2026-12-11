@@ -27,7 +27,7 @@ The Testimonials section shows customer quotes the merchant has collected, as a 
 - `testimonials_layout`:
   - `grid` (default): one row that scrolls sideways with scroll snap below 768px, each quote 80% of the viewport wide (60% from 640px). From 768px it becomes two columns, and from 1024px three, never more than the quotes set. One quote fills the row at every width and does not scroll. The scrolling row is a named, focusable region (`role="region"`, `aria-label`, `tabindex="0"`) so keyboard users can scroll it, as the PDP gallery does; it only gets those attributes when more than one quote renders.
   - `single`: only the first slot with a quote, in a `max-w-3xl` column at `text-xl md:text-h2`. Other quotes are ignored.
-- `testimonials_style`: `plain` (default) has no frame; `card` adds a bordered `rounded-card` box with padding. Plain quotes in the mobile row take their own height; cards stretch to the tallest so the frames line up. On desktop, names sit at the bottom of each grid row.
+- `testimonials_style`: `plain` (default) has no frame; `card` adds a bordered `rounded-card` box with padding. Plain quotes take their own height and keep the name directly under the quote. Cards stretch to the tallest in the row so the frames line up, and their names sit at the bottom.
 - A rating of 1–5 draws five stars in the current text colour, earned ones filled and the rest as outlines, and a screen-reader sentence from `homepage.testimonials.rating` ("Rated 4 out of 5"). `none` (default) draws nothing.
 - The photo renders at 48px, `object-cover`, decorative (`alt=""`): the name says who it is.
 - The heading is optional, with no default copy and no localized fallback. It renders through `partials/section_heading.html` with size and alignment, and labels the section.
@@ -99,7 +99,7 @@ Recommended component properties:
 | Card | `border border-border rounded-card p-content`. |
 | Stars | Five 16px SVG stars, `gap-0.5 mb-3`; earned filled, unearned outlined. |
 | Quote | `blockquote`, `text-base` in the grid, `text-xl md:text-h2 leading-snug` single. |
-| Caption | `figcaption`, `mt-auto pt-4`, 48px photo, name `font-semibold`, detail `text-sm`. |
+| Caption | `figcaption`, `pt-4` (`mt-auto` in cards), 48px photo, name `font-semibold`, detail `text-sm`. |
 
 ## Required Figma States
 

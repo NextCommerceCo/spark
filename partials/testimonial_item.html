@@ -12,7 +12,7 @@
             <p>{{ quote }}</p>
         </blockquote>
         {% if author or detail or image %}
-            <figcaption class="mt-auto pt-4 flex items-center gap-3">
+            <figcaption class="{% if style == 'card' %}mt-auto {% endif %}pt-4 flex items-center gap-3">
                 {% if image %}<img src="{{ image }}" alt="" class="w-12 h-12 object-cover rounded-card shrink-0 bg-slate-100" loading="lazy" />{% endif %}
                 <div class="min-w-0">
                     {% if author %}<p class="font-semibold break-words{% if not text_color %} text-slate-800{% endif %}">{{ author }}</p>{% endif %}

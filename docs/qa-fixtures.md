@@ -739,6 +739,48 @@ paragraph spacing, and heading colour on a dark background.
 Exercises: the live guard in `partials/section_text_block.html`; the setup
 placeholder renders in the Theme Editor and nothing renders live.
 
+### FX-S13 press-logos-full-strip
+
+| Setting | Value |
+| --- | --- |
+| `show_press_logos` | `true` |
+| `press_logos_heading` | `As featured in` |
+| `press_logos_logo_1_image` .. `_6_image` | transparent logos: wordmarks in 1, 2, 4, 5; a square badge in 3; a very wide wordmark (15:1) in 6 |
+| `press_logos_logo_<n>_alt` | `Fixture Daily`, empty, `FX`, `The Fixture Review`, `FX Times`, `The Extremely Long Fixture Publication Name` |
+| `press_logos_logo_1_url`, `_2_url`, `_4_url` | `/` |
+| `press_logos_grayscale` | `true` |
+
+Exercises: `partials/section_press_logos.html` six-column row from 768px and
+two rows of three below it, the very wide logo scaling inside its cell at
+375px, and `partials/press_logo_item.html` linking only named logos (slot 2
+has a URL but no name, so it renders unlinked with `alt=""`).
+
+### FX-S14 press-logos-sparse-slots
+
+| Setting | Value |
+| --- | --- |
+| `show_press_logos` | `true` |
+| `press_logos_heading` | empty |
+| `press_logos_logo_1_image`, `_3_image`, `_5_image` | light transparent wordmarks; slots 2, 4, and 6 empty |
+| `press_logos_logo_1_alt`, `_3_alt`, `_5_alt` | `Fixture Daily`, `FX`, `FX Times` |
+| `press_logos_grayscale` | `false` |
+| `press_logos_bg_color`, `press_logos_text_color` | `#1E293B`, `#F8FAFC` |
+
+Exercises: the rendered-count grid in `partials/section_press_logos.html`
+(three logos fill a three-column row with no gaps for the empty slots), the
+no-heading branch, grayscale off, and a dark background.
+
+### FX-S15 press-logos-heading-only
+
+| Setting | Value |
+| --- | --- |
+| `show_press_logos` | `true` |
+| `press_logos_heading` | `As featured in` |
+| `press_logos_logo_1_image` .. `_6_image` | empty |
+
+Exercises: the live guard in `partials/section_press_logos.html`; the setup
+placeholder renders in the Theme Editor and nothing renders live.
+
 ## How to seed a dev store
 
 ### Manual, in the dashboard

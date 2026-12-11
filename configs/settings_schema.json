@@ -56,6 +56,13 @@
                 "type": "checkbox",
                 "default": false,
                 "help_text": "Display a standalone block of text, such as a brand statement or an intro paragraph, below the hero."
+            },
+            {
+                "name": "show_press_logos",
+                "label": "Show Press Logos",
+                "type": "checkbox",
+                "default": false,
+                "help_text": "Display a strip of press or publication logos below the hero."
             }
         ],
         "Hero": [
@@ -924,6 +931,154 @@
                 "label": "Text Color",
                 "type": "color",
                 "help_text": "Eyebrow, heading, and body color. Leave blank for the theme defaults."
+            }
+        ],
+        "Press Logos": [
+            {
+                "name": "press_logos_heading",
+                "label": "Heading",
+                "type": "text",
+                "help_text": "Optional small label above the logos, such as \"As seen in\". Leave blank for no label.",
+                "max_length": 60
+            },
+            {
+                "name": "press_logos_logo_1_image",
+                "label": "Logo 1",
+                "type": "image_picker",
+                "help_text": "Publication logo. A transparent PNG or SVG works best. The logo shows once it has an image."
+            },
+            {
+                "name": "press_logos_logo_1_alt",
+                "label": "Logo 1 Name",
+                "type": "text",
+                "help_text": "Publication name, used as the image's alt text. Needed for the logo to link.",
+                "max_length": 80
+            },
+            {
+                "name": "press_logos_logo_1_url",
+                "label": "Logo 1 Link",
+                "type": "url",
+                "help_text": "Optional link to the article. The logo links only when it also has a name.",
+                "max_length": 500
+            },
+            {
+                "name": "press_logos_logo_2_image",
+                "label": "Logo 2",
+                "type": "image_picker",
+                "help_text": "Publication logo. Leave blank to skip this slot."
+            },
+            {
+                "name": "press_logos_logo_2_alt",
+                "label": "Logo 2 Name",
+                "type": "text",
+                "help_text": "Publication name, used as the image's alt text. Needed for the logo to link.",
+                "max_length": 80
+            },
+            {
+                "name": "press_logos_logo_2_url",
+                "label": "Logo 2 Link",
+                "type": "url",
+                "help_text": "Optional link to the article. The logo links only when it also has a name.",
+                "max_length": 500
+            },
+            {
+                "name": "press_logos_logo_3_image",
+                "label": "Logo 3",
+                "type": "image_picker",
+                "help_text": "Publication logo. Leave blank to skip this slot."
+            },
+            {
+                "name": "press_logos_logo_3_alt",
+                "label": "Logo 3 Name",
+                "type": "text",
+                "help_text": "Publication name, used as the image's alt text. Needed for the logo to link.",
+                "max_length": 80
+            },
+            {
+                "name": "press_logos_logo_3_url",
+                "label": "Logo 3 Link",
+                "type": "url",
+                "help_text": "Optional link to the article. The logo links only when it also has a name.",
+                "max_length": 500
+            },
+            {
+                "name": "press_logos_logo_4_image",
+                "label": "Logo 4",
+                "type": "image_picker",
+                "help_text": "Publication logo. Leave blank to skip this slot."
+            },
+            {
+                "name": "press_logos_logo_4_alt",
+                "label": "Logo 4 Name",
+                "type": "text",
+                "help_text": "Publication name, used as the image's alt text. Needed for the logo to link.",
+                "max_length": 80
+            },
+            {
+                "name": "press_logos_logo_4_url",
+                "label": "Logo 4 Link",
+                "type": "url",
+                "help_text": "Optional link to the article. The logo links only when it also has a name.",
+                "max_length": 500
+            },
+            {
+                "name": "press_logos_logo_5_image",
+                "label": "Logo 5",
+                "type": "image_picker",
+                "help_text": "Publication logo. Leave blank to skip this slot."
+            },
+            {
+                "name": "press_logos_logo_5_alt",
+                "label": "Logo 5 Name",
+                "type": "text",
+                "help_text": "Publication name, used as the image's alt text. Needed for the logo to link.",
+                "max_length": 80
+            },
+            {
+                "name": "press_logos_logo_5_url",
+                "label": "Logo 5 Link",
+                "type": "url",
+                "help_text": "Optional link to the article. The logo links only when it also has a name.",
+                "max_length": 500
+            },
+            {
+                "name": "press_logos_logo_6_image",
+                "label": "Logo 6",
+                "type": "image_picker",
+                "help_text": "Publication logo. Leave blank to skip this slot."
+            },
+            {
+                "name": "press_logos_logo_6_alt",
+                "label": "Logo 6 Name",
+                "type": "text",
+                "help_text": "Publication name, used as the image's alt text. Needed for the logo to link.",
+                "max_length": 80
+            },
+            {
+                "name": "press_logos_logo_6_url",
+                "label": "Logo 6 Link",
+                "type": "url",
+                "help_text": "Optional link to the article. The logo links only when it also has a name.",
+                "max_length": 500
+            },
+            {
+                "name": "press_logos_grayscale",
+                "label": "Grayscale Logos",
+                "type": "checkbox",
+                "default": true,
+                "help_text": "Show every logo in grayscale so mixed brand colors read as one strip."
+            },
+            {
+                "name": "press_logos_bg_color",
+                "label": "Background Color",
+                "type": "color",
+                "help_text": "Section background color. Leave blank for the page background."
+            },
+            {
+                "name": "press_logos_text_color",
+                "label": "Text Color",
+                "type": "color",
+                "help_text": "Heading color. Leave blank for the theme default."
             }
         ],
         "Custom CSS": [

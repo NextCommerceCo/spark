@@ -22,9 +22,9 @@ Three inputs shaped this roster:
    / Crave (free D2C-friendly), Impulse / Motion / Prestige (paid).
    Section catalogs across these are the de facto standard for what
    merchants expect to find in a theme editor.
-3. **Spark's existing partials** — 8 homepage sections shipped today
+3. **Spark's existing partials** — 9 homepage sections shipped today
    (hero, featured_product, featured_products, featured_categories,
-   on_sale, promo_banner, image_text, text_block). See `figma-section-library-plan.md` for the
+   on_sale, promo_banner, image_text, text_block, press_logos). See `figma-section-library-plan.md` for the
    current "Current Homepage Section Units" table.
 
 ## Naming and conventions
@@ -39,7 +39,7 @@ Three inputs shaped this roster:
 - Each section gets a spec in `docs/section-specs/<name>.md` following
   the [Section Spec Template](./figma-section-library-plan.md#section-spec-template).
 
-## Tier 0 — already shipped (8)
+## Tier 0 — already shipped (9)
 
 | Section | Partial | Status |
 |---|---|---|
@@ -51,8 +51,9 @@ Three inputs shaped this roster:
 | Promo banner | `section_promo_banner` | First-pass spec |
 | Image with text | `section_image_text` | First-pass spec |
 | Text block | `section_text_block` | First-pass spec |
+| Press logos | `section_press_logos` | First-pass spec |
 
-## Tier 1 — must-have for D2C parity (10 remaining)
+## Tier 1 — must-have for D2C parity (9 remaining)
 
 These cover the layout patterns that today require either bespoke
 partial work or static HTML in Page content. Each one shows up across
@@ -116,6 +117,10 @@ with image/illustration per card).
 - `benefit_card_style` (select: outline, filled, no-border)
 
 ### 5. `section_press_logos`
+**Status:** Shipped. Spec in [`section-specs/press-logos.md`](./section-specs/press-logos.md);
+the settings below are the sketch, implemented as `press_logos_heading` (no
+default copy), six `press_logos_logo_<n>_image` / `_alt` / `_url` slots,
+`press_logos_grayscale`, `press_logos_bg_color`, and `press_logos_text_color`.
 **Purpose:** "As reviewed in" / "As seen in" press logo strip.
 **Pattern:** Press logos below the hero on PDPs, "trusted by"
 publications on About / press pages.
@@ -369,9 +374,9 @@ closes the most merchant friction fastest is:
 | 7 | Tier 3 on demand | Lookbook, countdown, instagram_feed if merchants ask. |
 | 8 | Commerce primitives — sticky_atc, quick_view, stock_indicator | PDP polish. |
 
-10 remaining Tier-1 + 8 Tier-2 = 18 sections. With variants on
+9 remaining Tier-1 + 8 Tier-2 = 17 sections. With variants on
 existing partials, the total Figma component library lands at roughly
-26 section components plus the 8 already-shipped — call it 34.
+25 section components plus the 9 already-shipped — call it 34.
 
 ## Coverage validation
 

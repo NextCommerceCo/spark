@@ -1,6 +1,6 @@
-{# Shared section heading helper. Expects heading, size, and align. #}
+{# Shared section heading helper. Expects heading, size, and align; optional color (inline text colour, else text-slate-800) and id (for aria-labelledby). #}
 {% if heading %}
-<h2 class="{% if size == 'large' %}text-h1 md:text-h1-md{% elif size == 'small' %}text-h3{% else %}text-h2{% endif %} font-semibold text-slate-800 mb-8 {% if align == 'center' %}text-center{% elif align == 'right' %}text-right{% endif %}">
+<h2 {% if id %}id="{{ id }}" {% endif %}class="{% if size == 'large' %}text-h1 md:text-h1-md{% elif size == 'small' %}text-h3{% else %}text-h2{% endif %} font-semibold {% if not color %}text-slate-800 {% endif %}mb-8 {% if align == 'center' %}text-center{% elif align == 'right' %}text-right{% endif %}"{% if color %} style="color: {{ color }};"{% endif %}>
     {{ heading }}
 </h2>
 {% endif %}

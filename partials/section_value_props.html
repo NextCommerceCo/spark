@@ -1,0 +1,44 @@
+{# Spark homepage Value Props: up to six short benefit statements, each with an optional icon or image. Controlled by Homepage > Sections + Value Props settings. #}
+{% if settings.show_value_props %}
+    {% with s1=settings.value_props_item_1_title|yesno:"1,0,0" s2=settings.value_props_item_2_title|yesno:"1,0,0" s3=settings.value_props_item_3_title|yesno:"1,0,0" s4=settings.value_props_item_4_title|yesno:"1,0,0" s5=settings.value_props_item_5_title|yesno:"1,0,0" s6=settings.value_props_item_6_title|yesno:"1,0,0" cols=settings.value_props_columns|stringformat:"s" %}
+    {% with item_count=s1|add:s2|add:s3|add:s4|add:s5|add:s6 %}
+    {% if item_count > 0 %}
+    <section class="py-section-y md:py-section-y-md"
+             {% if settings.value_props_heading %}aria-labelledby="value-props-heading"{% endif %}
+             {% if settings.value_props_bg_color or settings.value_props_text_color %}style="{% if settings.value_props_bg_color %}background-color: {{ settings.value_props_bg_color }};{% endif %}{% if settings.value_props_text_color %} color: {{ settings.value_props_text_color }};{% endif %}"{% endif %}>
+        <div class="container">
+            {% if settings.value_props_eyebrow %}
+                <p class="text-xs font-semibold uppercase tracking-wide break-words {% if settings.value_props_heading %}mb-3{% else %}mb-8{% endif %} {% if settings.value_props_text_color %}opacity-80{% else %}text-slate-500{% endif %} {% if settings.value_props_heading_align == 'center' %}text-center{% elif settings.value_props_heading_align == 'right' %}text-right{% endif %}">{{ settings.value_props_eyebrow }}</p>
+            {% endif %}
+            {% include "partials/section_heading.html" with heading=settings.value_props_heading size=settings.value_props_heading_size align=settings.value_props_heading_align color=settings.value_props_text_color id="value-props-heading" %}
+            <ul role="list" class="grid grid-cols-1 gap-x-content gap-y-content-md md:gap-x-content-md lg:gap-x-content-lg {% if item_count == 1 %}md:grid-cols-1{% else %}md:grid-cols-2{% endif %} {% if item_count == 1 %}lg:grid-cols-1{% elif item_count == 2 or cols == '2' %}lg:grid-cols-2{% elif item_count == 3 or cols == '3' %}lg:grid-cols-3{% else %}lg:grid-cols-4{% endif %}">
+                {% include "partials/value_prop_item.html" with title=settings.value_props_item_1_title body=settings.value_props_item_1_body image=settings.value_props_item_1_image url=settings.value_props_item_1_url media=settings.value_props_media ratio=settings.value_props_image_ratio style=settings.value_props_style align=settings.value_props_align text_color=settings.value_props_text_color %}
+                {% include "partials/value_prop_item.html" with title=settings.value_props_item_2_title body=settings.value_props_item_2_body image=settings.value_props_item_2_image url=settings.value_props_item_2_url media=settings.value_props_media ratio=settings.value_props_image_ratio style=settings.value_props_style align=settings.value_props_align text_color=settings.value_props_text_color %}
+                {% include "partials/value_prop_item.html" with title=settings.value_props_item_3_title body=settings.value_props_item_3_body image=settings.value_props_item_3_image url=settings.value_props_item_3_url media=settings.value_props_media ratio=settings.value_props_image_ratio style=settings.value_props_style align=settings.value_props_align text_color=settings.value_props_text_color %}
+                {% include "partials/value_prop_item.html" with title=settings.value_props_item_4_title body=settings.value_props_item_4_body image=settings.value_props_item_4_image url=settings.value_props_item_4_url media=settings.value_props_media ratio=settings.value_props_image_ratio style=settings.value_props_style align=settings.value_props_align text_color=settings.value_props_text_color %}
+                {% include "partials/value_prop_item.html" with title=settings.value_props_item_5_title body=settings.value_props_item_5_body image=settings.value_props_item_5_image url=settings.value_props_item_5_url media=settings.value_props_media ratio=settings.value_props_image_ratio style=settings.value_props_style align=settings.value_props_align text_color=settings.value_props_text_color %}
+                {% include "partials/value_prop_item.html" with title=settings.value_props_item_6_title body=settings.value_props_item_6_body image=settings.value_props_item_6_image url=settings.value_props_item_6_url media=settings.value_props_media ratio=settings.value_props_image_ratio style=settings.value_props_style align=settings.value_props_align text_color=settings.value_props_text_color %}
+            </ul>
+        </div>
+    </section>
+    {% elif request.is_setting_preview or request.COOKIES.preview_theme %}
+    {# Setup placeholder: Theme Editor and theme preview only. Both bypass the page cache, so a live shopper never receives it. #}
+    <section class="container py-12 md:py-16">
+        <div class="border-2 border-dashed border-slate-200 p-8">
+            <div class="h-5 w-1/3 bg-slate-100 rounded mb-8"></div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-content">
+                {% for i in "1234" %}
+                <div class="border-t border-slate-200 pt-content">
+                    <div class="h-4 w-2/3 bg-slate-100 rounded mb-3"></div>
+                    <div class="h-3 w-full bg-slate-100 rounded mb-2"></div>
+                    <div class="h-3 w-5/6 bg-slate-100 rounded"></div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        <p class="text-center text-xs text-slate-300 mt-4">{% t "homepage.placeholder.value_props" %}</p>
+    </section>
+    {% endif %}
+    {% endwith %}
+    {% endwith %}
+{% endif %}

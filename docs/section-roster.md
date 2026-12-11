@@ -22,9 +22,9 @@ Three inputs shaped this roster:
    / Crave (free D2C-friendly), Impulse / Motion / Prestige (paid).
    Section catalogs across these are the de facto standard for what
    merchants expect to find in a theme editor.
-3. **Spark's existing partials** — 9 homepage sections shipped today
+3. **Spark's existing partials** — 10 homepage sections shipped today
    (hero, featured_product, featured_products, featured_categories,
-   on_sale, promo_banner, image_text, text_block, press_logos). See `figma-section-library-plan.md` for the
+   on_sale, promo_banner, image_text, text_block, press_logos, value_props). See `figma-section-library-plan.md` for the
    current "Current Homepage Section Units" table.
 
 ## Naming and conventions
@@ -39,7 +39,7 @@ Three inputs shaped this roster:
 - Each section gets a spec in `docs/section-specs/<name>.md` following
   the [Section Spec Template](./figma-section-library-plan.md#section-spec-template).
 
-## Tier 0 — already shipped (9)
+## Tier 0 — already shipped (10)
 
 | Section | Partial | Status |
 |---|---|---|
@@ -52,8 +52,9 @@ Three inputs shaped this roster:
 | Image with text | `section_image_text` | First-pass spec |
 | Text block | `section_text_block` | First-pass spec |
 | Press logos | `section_press_logos` | First-pass spec |
+| Value props | `section_value_props` | First-pass spec; also covers `section_benefit_grid` |
 
-## Tier 1 — must-have for D2C parity (9 remaining)
+## Tier 1 — must-have for D2C parity (7 remaining)
 
 These cover the layout patterns that today require either bespoke
 partial work or static HTML in Page content. Each one shows up across
@@ -61,6 +62,12 @@ multiple page types in any premium D2C brand and is also standard in
 Dawn / Sense / Origin.
 
 ### 1. `section_value_props`
+**Status:** Shipped. Spec in [`section-specs/value-props.md`](./section-specs/value-props.md);
+the settings below are the sketch, implemented as an optional eyebrow and
+heading, `value_props_columns` (2–4, default 4), `value_props_media` (none,
+icon, image), `value_props_image_ratio`, `value_props_style` (plain, rule,
+card), `value_props_align`, six `value_props_item_<n>_image` / `_title` /
+`_body` / `_url` slots, and background and text colours.
 **Purpose:** N-column row of icon + headline + body. The benefit/value
 trio every brand opens with.
 **Pattern:** "3 benefit icons below the hero", "5-column contamination
@@ -104,6 +111,8 @@ section; not in Dawn stock.
 **Variants:** 2-col, 3-col, 4-col; with/without highlighted column; light/dark surface.
 
 ### 4. `section_benefit_grid`
+**Status:** Folded into `section_value_props` (`value_props_media = image`,
+`value_props_style = card`); not built as a second partial.
 **Purpose:** Benefit cards in 2x2 or 3x2 grid (richer than `value_props`,
 with image/illustration per card).
 **Pattern:** "Six benefits, one price", "what's included in the box",
@@ -374,9 +383,9 @@ closes the most merchant friction fastest is:
 | 7 | Tier 3 on demand | Lookbook, countdown, instagram_feed if merchants ask. |
 | 8 | Commerce primitives — sticky_atc, quick_view, stock_indicator | PDP polish. |
 
-9 remaining Tier-1 + 8 Tier-2 = 17 sections. With variants on
+7 remaining Tier-1 + 8 Tier-2 = 15 sections. With variants on
 existing partials, the total Figma component library lands at roughly
-25 section components plus the 9 already-shipped — call it 34.
+23 section components plus the 10 already-shipped — call it 33.
 
 ## Coverage validation
 

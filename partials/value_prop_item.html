@@ -1,0 +1,18 @@
+{# One Value Props slot. Expects title, body, image, url, media, ratio, style, align; optional text_color. Renders only with a title; the image is decorative because the title carries the meaning. #}
+{% if title %}
+<li class="min-w-0 {% if style == 'rule' %}border-t border-border pt-content{% elif style == 'card' %}border border-border rounded-card p-content{% endif %}{% if align == 'center' %} text-center{% endif %}">
+    {% if image and media == 'icon' %}
+        <img src="{{ image }}" alt="" class="h-10 w-10 object-contain mb-4{% if align == 'center' %} mx-auto{% endif %}" loading="lazy" />
+    {% elif image and media == 'image' %}
+        <div class="{% if ratio == 'portrait' %}aspect-[4/5]{% elif ratio == 'landscape' %}aspect-[4/3]{% else %}aspect-square{% endif %} overflow-hidden rounded-card bg-slate-100 mb-4">
+            <img src="{{ image }}" alt="" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+    {% endif %}
+    <h3 class="text-h3 font-semibold break-words mb-2{% if not text_color %} text-slate-800{% endif %}"{% if text_color %} style="color: {{ text_color }};"{% endif %}>
+        {% if url %}<a href="{{ url }}" class="underline underline-offset-4 decoration-1 hover:opacity-80" style="color: inherit;{% if text_color %} outline-color: {{ text_color }};{% endif %}">{{ title }}</a>{% else %}{{ title }}{% endif %}
+    </h3>
+    {% if body %}
+        <p class="text-base break-words {% if text_color %}opacity-90{% else %}text-slate-600{% endif %}">{{ body }}</p>
+    {% endif %}
+</li>
+{% endif %}

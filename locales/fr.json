@@ -302,7 +302,8 @@
             "featured_product": "Produit en vedette - Paramètres > Accueil > Produit en vedette",
             "image_text": "Image avec texte - Paramètres > Accueil > Image avec texte",
             "text_block": "Bloc de texte - Paramètres > Accueil > Bloc de texte",
-            "press_logos": "Logos presse - Paramètres > Accueil > Logos presse"
+            "press_logos": "Logos presse - Paramètres > Accueil > Logos presse",
+            "value_props": "Arguments clés - Paramètres > Accueil > Arguments clés"
         }
     }
 }

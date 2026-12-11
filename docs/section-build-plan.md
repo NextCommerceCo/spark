@@ -6,7 +6,7 @@ components that sit outside the roster. Each section ships as its own branch
 and PR, in the order below.
 
 Status: in build, one PR per section, stacked in the order below. Shipped:
-`section_press_logos` (1).
+`section_press_logos` (1), `section_value_props` (2).
 
 ## Ground rules every section follows
 
@@ -156,6 +156,11 @@ per item instead of centred icon circles), and reword rule 1 to ban centred
 icon-circle grids as a default composition, since merchants legitimately need
 a benefits row. The rule change lands in the same PR.
 
+**Decided at build:** the proposed resolution. `DESIGN.md` rule 1 now bans
+centred icon-circle grids as a default composition, and the shipped defaults
+are left-aligned, no media, four columns, and a top rule per item, so the
+item style default is `rule` rather than `plain`.
+
 **Settings (`Homepage > Value Props`).**
 
 | Key | Type | Notes |
@@ -164,7 +169,7 @@ a benefits row. The rule change lands in the same PR.
 | `value_props_columns` | range 2–4, step 1, unit empty, default 4 | Desktop columns; tablet 2, mobile 1. Capped at the rendered item count. |
 | `value_props_media` | select: `none` (default), `icon`, `image` | `icon` renders the image small and inline; `image` renders it as a card-width image at `value_props_image_ratio`. |
 | `value_props_image_ratio` | select: `square`, `landscape`, `portrait` | Used only with `image`. |
-| `value_props_style` | select: `plain` (default), `rule`, `card` | `rule` adds a top border per item, `card` a bordered `rounded-card` box. |
+| `value_props_style` | select: `plain`, `rule` (default), `card` | `rule` adds a top border per item, `card` a bordered `rounded-card` box. |
 | `value_props_align` | select: `left` (default), `center` | |
 | `value_props_item_<n>_image` | image_picker | n = 1..6. |
 | `value_props_item_<n>_title` | text, max 60 | Required for the slot to render. |

@@ -28,7 +28,8 @@ The Value Props section renders a row of short benefit statements, such as free 
 - `value_props_media` decides how item images show. `none` (default) hides them. `icon` renders the image at 40px above the title. `image` renders it full width at `value_props_image_ratio` with `object-cover`. Item images are decorative (`alt=""`): the title carries the meaning.
 - `value_props_style`: `rule` (default) draws a hairline border above each item, `card` a bordered `rounded-card` box with padding, `plain` neither.
 - `value_props_align` (default `left`) aligns item text and centres icons when set to `center`. The eyebrow and heading follow `value_props_heading_align`.
-- A title links to `value_props_item_<n>_url` when set. The link keeps the title colour, is underlined so it reads as a link, and with a text colour set carries it as its focus outline colour.
+- A title links to `value_props_item_<n>_url` when set. The link keeps the title colour, is underlined so it reads as a link, has vertical padding that makes a one-line title a 44px touch target without moving the layout, and with a text colour set carries it as its focus outline colour.
+- Item titles are `h3`s under the section heading, or `h2`s when the heading is empty, so the heading outline never skips a level.
 - The eyebrow and heading are optional and empty by default: there is no default copy and no localized fallback. The heading renders as an `h2` through `partials/section_heading.html` and names the section through `aria-labelledby`.
 - Background colour is applied only when set. Text colour, when set, colours the eyebrow, heading, item titles, and item text; the heading and titles carry it inline because the base stylesheet gives every heading its own colour.
 - There is no client-side behavior and no GraphQL dependency.
@@ -100,13 +101,13 @@ Recommended component properties:
 | Section | `py-section-y md:py-section-y-md`, optional inline background and text colour. |
 | Container | Shared `.container`. |
 | Eyebrow | `text-xs font-semibold uppercase tracking-wide`, `mb-3` above a heading or `mb-8` without one. |
-| Heading | `partials/section_heading.html`: `text-h3`, `text-h2`, or `text-h1 md:text-h1-md` by size, `mb-8`. |
+| Heading | `partials/section_heading.html`: `text-h3`, `text-h2`, or `text-h1 md:text-h1-md` by size, `break-words mb-8`. |
 | Item list | `ul` grid, `gap-x-content gap-y-content-md`, `md:gap-x-content-md`, `lg:gap-x-content-lg`. |
 | Item, `rule` | `border-t border-border pt-content`. |
 | Item, `card` | `border border-border rounded-card p-content`. |
 | Icon | `h-10 w-10 object-contain mb-4`, lazy-loaded. |
 | Card image | Ratio box, `rounded-card overflow-hidden`, `object-cover`, lazy-loaded, `mb-4`. |
-| Title | `h3`, `text-h3 font-semibold break-words mb-2`. |
+| Title | `h3` (`h2` without a section heading), `text-h3 font-semibold break-words mb-2`; a linked title's anchor adds `py-2`. |
 | Item text | `p`, `text-base break-words`. |
 
 ## Required Figma States
@@ -125,10 +126,10 @@ Recommended component properties:
 
 ## Accessibility
 
-- The heading is an `h2` and labels the section; item titles are `h3`s under it. Without a heading the items still form a list with `h3` titles.
+- The heading is an `h2` and labels the section; item titles are `h3`s under it. Without a heading the titles become `h2`s, so the outline goes from the hero's `h1` straight to them.
 - The item list is a `ul` with `role="list"`, so screen readers announce the count even with list styles removed.
 - Item images are decorative and get `alt=""`. A benefit whose meaning lives only in its icon needs a title that says it.
-- Linked titles are underlined, keep the theme's focus-visible outline, and take the text colour as the outline colour when one is set. A dark background therefore needs a light text colour, as in every Spark section with merchant colours.
+- Linked titles are underlined, reach the 44px touch target through vertical padding on the link, keep the theme's focus-visible outline, and take the text colour as the outline colour when one is set. A dark background therefore needs a light text colour, as in every Spark section with merchant colours.
 
 ## Performance
 

@@ -102,7 +102,7 @@ Spark now covers the highest-value Intro Bootstrap controls for quick design wor
 - Featured category tiles support overlay color/opacity and text color.
 - Header supports desktop logo alignment plus light/dark navbar scheme.
 - Homepage and product detail pages support scoped custom CSS.
-- Product/category section headings support size and alignment controls. `partials/section_heading.html` also takes an optional `color` (inline text colour) and `id` (for `aria-labelledby`); Value Props is the first caller to pass them.
+- Product/category section headings support size and alignment controls. `partials/section_heading.html` also takes an optional `heading_color` (inline text colour) and `heading_id` (for `aria-labelledby`); Value Props is the first caller to pass them.
 - Product grids support section-level card background colors.
 - Recommended products gained configurable heading, alignment, columns, background, and card background.
 - Product cards gained an optional border control.

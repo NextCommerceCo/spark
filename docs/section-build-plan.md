@@ -30,7 +30,7 @@ listed once so the per-section entries only state what differs.
 - **Shared helpers.** `partials/section_heading.html` for heading size and
   alignment where the section has a heading row, `partials/cta_button.html`
   for every button. The heading helper hardcodes `text-slate-800`, so the
-  first section that uses it gains an optional `color` argument (inline
+  first section that uses it gains an optional `heading_color` argument (inline
   colour when set, existing class otherwise); existing callers are unchanged.
 - **CTA style.** New sections use the single three-way `*_cta_style` select
   (`primary`, `secondary`, `outline`) that Image with Text introduced. This
@@ -167,7 +167,7 @@ item style default is `rule` rather than `plain`.
 | --- | --- | --- |
 | `value_props_eyebrow`, `value_props_heading` | text | Optional heading row via `section_heading.html` (`value_props_heading_size`, `value_props_heading_align`). |
 | `value_props_columns` | range 2–4, step 1, unit empty, default 4 | Desktop columns; tablet 2, mobile 1. Capped at the rendered item count. |
-| `value_props_media` | select: `none` (default), `icon`, `image` | `icon` renders the image small and inline; `image` renders it as a card-width image at `value_props_image_ratio`. |
+| `value_props_media` | select: `none` (default), `icon`, `image` | `icon` renders the image small (40px) above the title; `image` renders it as a card-width image at `value_props_image_ratio`. |
 | `value_props_image_ratio` | select: `square`, `landscape`, `portrait` | Used only with `image`. |
 | `value_props_style` | select: `plain`, `rule` (default), `card` | `rule` adds a top border per item, `card` a bordered `rounded-card` box. |
 | `value_props_align` | select: `left` (default), `center` | |

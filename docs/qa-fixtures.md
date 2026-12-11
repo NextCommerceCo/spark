@@ -789,8 +789,8 @@ placeholder renders in the Theme Editor and nothing renders live.
 | `show_value_props` | `true` |
 | `value_props_eyebrow`, `value_props_heading` | `Why shop with us`, `Made to last` |
 | `value_props_media`, `value_props_style`, `value_props_align`, `value_props_columns` | shipped defaults: `none`, `rule`, `left`, `4` |
-| `value_props_item_1_title` .. `_4_title` | `Free shipping over $50`, `30-day returns`, `Made in small batches`, `Covered by a two-year warranty on every part we make` |
-| `value_props_item_1_body` .. `_4_body` | one short sentence each; item 4 has a 200-character body |
+| `value_props_item_1_title` .. `_4_title` | `Free shipping over $50`, `30-day returns`, `Made in small batches`, `Covered by a two-year warranty on every single part we make.` |
+| `value_props_item_1_body` .. `_4_body` | one short sentence each; item 4 has a 60-character title and a 200-character body |
 | `value_props_item_2_url` | `/` |
 | `value_props_item_5_*`, `_6_*` | empty |
 

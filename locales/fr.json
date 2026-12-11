@@ -308,11 +308,17 @@
             "faq": "FAQ - Paramètres > Accueil > FAQ",
             "testimonials": "Témoignages - Paramètres > Accueil > Témoignages",
             "cta_band": "Bandeau d'appel à l'action - Paramètres > Accueil > Bandeau d'appel à l'action",
-            "process_steps": "Étapes - Paramètres > Accueil > Étapes"
+            "process_steps": "Étapes - Paramètres > Accueil > Étapes",
+            "comparison_table": "Tableau comparatif - Paramètres > Accueil > Tableau comparatif"
         },
         "testimonials": {
             "list_label": "Avis clients",
             "rating": "Note : {{ rating }} sur 5"
+        },
+        "comparison_table": {
+            "label": "Comparaison",
+            "yes": "Inclus",
+            "no": "Non inclus"
         }
     }
 }

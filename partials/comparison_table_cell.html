@@ -1,0 +1,6 @@
+{# One value cell of the Comparison Table. Expects value, col and hl (the highlighted column number, or none). yes renders a check, no a cross, anything else the text. #}
+{% with v=value|default:""|lower|cut:" " %}
+<td class="p-3 md:p-4 text-center align-middle break-words border-b border-[var(--comparison-table-rule,var(--border-color,#E2E8F0))]{% if hl == col %} relative isolate before:absolute before:inset-0 before:-z-10 before:bg-current before:opacity-[0.06] before:content-['']{% endif %}">
+    {% if v == "yes" %}<span class="inline-flex align-middle" aria-hidden="true">{% include "partials/icons/check.html" %}</span><span class="sr-only">{% t "homepage.comparison_table.yes" %}</span>{% elif v == "no" %}<span class="inline-flex align-middle opacity-60" aria-hidden="true">{% include "partials/icons/close.html" %}</span><span class="sr-only">{% t "homepage.comparison_table.no" %}</span>{% else %}{{ value|default:"" }}{% endif %}
+</td>
+{% endwith %}

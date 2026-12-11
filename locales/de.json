@@ -308,11 +308,17 @@
             "faq": "FAQ - Einstellungen > Homepage > FAQ",
             "testimonials": "Kundenstimmen - Einstellungen > Homepage > Kundenstimmen",
             "cta_band": "CTA-Band - Einstellungen > Homepage > CTA-Band",
-            "process_steps": "Ablaufschritte - Einstellungen > Homepage > Ablaufschritte"
+            "process_steps": "Ablaufschritte - Einstellungen > Homepage > Ablaufschritte",
+            "comparison_table": "Vergleichstabelle - Einstellungen > Homepage > Vergleichstabelle"
         },
         "testimonials": {
             "list_label": "Kundenstimmen",
             "rating": "Bewertet mit {{ rating }} von 5"
+        },
+        "comparison_table": {
+            "label": "Vergleich",
+            "yes": "Enthalten",
+            "no": "Nicht enthalten"
         }
     }
 }

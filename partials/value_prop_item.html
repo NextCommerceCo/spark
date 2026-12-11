@@ -12,7 +12,7 @@
         {% if url %}<a href="{{ url }}" class="py-3 underline underline-offset-4 decoration-1 hover:opacity-80" style="color: inherit;{% if text_color %} outline-color: {{ text_color }};{% endif %}">{{ title }}</a>{% else %}{{ title }}{% endif %}
     </{{ title_tag }}>
     {% if body %}
-        <p class="text-base break-words {% if text_color %}opacity-90{% else %}text-slate-600{% endif %}">{{ body }}</p>
+        <p class="break-words {% if text_color %}opacity-90{% else %}text-slate-600{% endif %}">{{ body }}</p>
     {% endif %}
 </li>
 {% endif %}

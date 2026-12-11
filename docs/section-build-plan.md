@@ -364,6 +364,9 @@ bundle should warn.
 **Effort.** L (component, cart client method, template, tests, drawer
 grouping).
 
+**Design note:** [`bundle-builder-design.md`](./bundle-builder-design.md) answers the open
+questions above and proposes the build; it waits for review before any code.
+
 ### 9. Country/region selector
 
 **What it is.** A combined country, language, and currency switcher that posts

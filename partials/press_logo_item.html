@@ -1,7 +1,7 @@
-{# One Press Logos slot. Expects image, alt, url, grayscale. Renders only with an image; links only when it also has alt text, so every link has an accessible name. #}
+{# One Press Logos slot. Expects image, alt, url, grayscale; optional text_color. Renders only with an image; links only when it also has alt text, so every link has an accessible name. #}
 {% if image %}
 <li class="flex items-center justify-center min-w-0">
-    {% if url and alt %}<a href="{{ url }}" class="flex items-center justify-center w-full min-h-11 transition-opacity hover:opacity-80">{% endif %}
+    {% if url and alt %}<a href="{{ url }}" class="flex items-center justify-center w-full min-h-11 transition-opacity hover:opacity-80"{% if text_color %} style="outline-color: {{ text_color }};"{% endif %}>{% endif %}
     <img src="{{ image }}"
          alt="{% if alt %}{{ alt }}{% endif %}"
          class="h-8 md:h-10 w-auto max-w-full object-contain{% if grayscale %} grayscale{% endif %}"

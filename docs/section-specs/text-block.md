@@ -12,7 +12,7 @@ The Text block section renders a standalone block of copy: eyebrow, heading, and
 | Merchant label | Text Block |
 | Current Interface | Global Theme Settings under `show_text_block` and `text_block_*` |
 | Current Implementation | `partials/section_text_block.html` |
-| Included from | `templates/index.html`, directly after the hero |
+| Included from | `templates/index.html`, after the hero and Press Logos |
 | Settings groups | `Homepage > Sections`, `Homepage > Text Block` |
 | Defaults file | `configs/settings_data.json` |
 | Design references | `text_block-desktop`, `text_block-tablet`, `text_block-mobile` |
@@ -130,7 +130,7 @@ Fixture ids refer to [`docs/qa-fixtures.md`](../qa-fixtures.md). Check the place
 | `text_block_bg_color` | `section.settings.background_color` |
 | `text_block_text_color` | `section.settings.text_color` |
 
-`show_text_block` should become section presence once merchants can add, remove, reorder, and duplicate section instances. Until then the block has one fixed position, directly after the hero.
+`show_text_block` should become section presence once merchants can add, remove, reorder, and duplicate section instances. Until then the block has one fixed position, after the hero and Press Logos.
 
 ## Implementation Gaps Exposed
 

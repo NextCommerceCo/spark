@@ -799,7 +799,7 @@
       "id": "FX-S13",
       "group": "section-settings",
       "name": "press-logos-full-strip",
-      "description": "Press Logos with a heading and all six slots: mixed wordmark, square, and very wide logos; three linked, one linked slot without a name, grayscale on.",
+      "description": "Press Logos with a heading and all six slots: mixed wordmark, square, and very wide logos; two linked logos, plus slot 2 with a URL but no name, which renders unlinked; grayscale on.",
       "fields": {
         "show_press_logos": true,
         "press_logos_heading": "As featured in",

@@ -8,15 +8,15 @@
              {% if settings.press_logos_bg_color or settings.press_logos_text_color %}style="{% if settings.press_logos_bg_color %}background-color: {{ settings.press_logos_bg_color }};{% endif %}{% if settings.press_logos_text_color %} color: {{ settings.press_logos_text_color }};{% endif %}"{% endif %}>
         <div class="container">
             {% if settings.press_logos_heading %}
-                <h2 id="press-logos-heading" class="text-xs font-semibold uppercase tracking-wide mb-6 {% if not settings.press_logos_text_color %}text-slate-500{% endif %}"{% if settings.press_logos_text_color %} style="color: {{ settings.press_logos_text_color }};"{% endif %}>{{ settings.press_logos_heading }}</h2>
+                <h2 id="press-logos-heading" class="text-xs font-semibold uppercase tracking-wide break-words mb-6 {% if not settings.press_logos_text_color %}text-slate-500{% endif %}"{% if settings.press_logos_text_color %} style="color: {{ settings.press_logos_text_color }};"{% endif %}>{{ settings.press_logos_heading }}</h2>
             {% endif %}
             <ul role="list" class="grid items-center gap-x-content gap-y-content-md md:gap-x-content-md lg:gap-x-content-lg {% if logo_count == 1 %}grid-cols-1{% elif logo_count == 2 or logo_count == 4 %}grid-cols-2{% else %}grid-cols-3{% endif %} {% if logo_count == 1 %}md:grid-cols-1{% elif logo_count == 2 %}md:grid-cols-2{% elif logo_count == 3 %}md:grid-cols-3{% elif logo_count == 4 %}md:grid-cols-4{% elif logo_count == 5 %}md:grid-cols-5{% else %}md:grid-cols-6{% endif %}">
-                {% include "partials/press_logo_item.html" with image=settings.press_logos_logo_1_image alt=settings.press_logos_logo_1_alt url=settings.press_logos_logo_1_url grayscale=settings.press_logos_grayscale %}
-                {% include "partials/press_logo_item.html" with image=settings.press_logos_logo_2_image alt=settings.press_logos_logo_2_alt url=settings.press_logos_logo_2_url grayscale=settings.press_logos_grayscale %}
-                {% include "partials/press_logo_item.html" with image=settings.press_logos_logo_3_image alt=settings.press_logos_logo_3_alt url=settings.press_logos_logo_3_url grayscale=settings.press_logos_grayscale %}
-                {% include "partials/press_logo_item.html" with image=settings.press_logos_logo_4_image alt=settings.press_logos_logo_4_alt url=settings.press_logos_logo_4_url grayscale=settings.press_logos_grayscale %}
-                {% include "partials/press_logo_item.html" with image=settings.press_logos_logo_5_image alt=settings.press_logos_logo_5_alt url=settings.press_logos_logo_5_url grayscale=settings.press_logos_grayscale %}
-                {% include "partials/press_logo_item.html" with image=settings.press_logos_logo_6_image alt=settings.press_logos_logo_6_alt url=settings.press_logos_logo_6_url grayscale=settings.press_logos_grayscale %}
+                {% include "partials/press_logo_item.html" with image=settings.press_logos_logo_1_image alt=settings.press_logos_logo_1_alt url=settings.press_logos_logo_1_url grayscale=settings.press_logos_grayscale text_color=settings.press_logos_text_color %}
+                {% include "partials/press_logo_item.html" with image=settings.press_logos_logo_2_image alt=settings.press_logos_logo_2_alt url=settings.press_logos_logo_2_url grayscale=settings.press_logos_grayscale text_color=settings.press_logos_text_color %}
+                {% include "partials/press_logo_item.html" with image=settings.press_logos_logo_3_image alt=settings.press_logos_logo_3_alt url=settings.press_logos_logo_3_url grayscale=settings.press_logos_grayscale text_color=settings.press_logos_text_color %}
+                {% include "partials/press_logo_item.html" with image=settings.press_logos_logo_4_image alt=settings.press_logos_logo_4_alt url=settings.press_logos_logo_4_url grayscale=settings.press_logos_grayscale text_color=settings.press_logos_text_color %}
+                {% include "partials/press_logo_item.html" with image=settings.press_logos_logo_5_image alt=settings.press_logos_logo_5_alt url=settings.press_logos_logo_5_url grayscale=settings.press_logos_grayscale text_color=settings.press_logos_text_color %}
+                {% include "partials/press_logo_item.html" with image=settings.press_logos_logo_6_image alt=settings.press_logos_logo_6_alt url=settings.press_logos_logo_6_url grayscale=settings.press_logos_grayscale text_color=settings.press_logos_text_color %}
             </ul>
         </div>
     </section>

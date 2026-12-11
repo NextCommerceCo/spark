@@ -763,12 +763,13 @@ has a URL but no name, so it renders unlinked with `alt=""`).
 | `press_logos_heading` | empty |
 | `press_logos_logo_1_image`, `_3_image`, `_5_image` | light transparent wordmarks; slots 2, 4, and 6 empty |
 | `press_logos_logo_1_alt`, `_3_alt`, `_5_alt` | `Fixture Daily`, `FX`, `FX Times` |
+| `press_logos_logo_1_url` | `/` |
 | `press_logos_grayscale` | `false` |
 | `press_logos_bg_color`, `press_logos_text_color` | `#1E293B`, `#F8FAFC` |
 
 Exercises: the rendered-count grid in `partials/section_press_logos.html`
 (three logos fill a three-column row with no gaps for the empty slots), the
-no-heading branch, grayscale off, and a dark background.
+no-heading branch, grayscale off, a dark background, and a linked logo's focus outline there.
 
 ### FX-S15 press-logos-heading-only
 

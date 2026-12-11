@@ -106,7 +106,7 @@ Recommended component properties:
 
 - The heading is an `h2` and labels the section; Hero image keeps the homepage `h1`. Without a heading the section is unlabelled, and the logos' alt text carries the meaning.
 - Logo names are the publication names, not "logo of X". An unnamed logo gets `alt=""` and no link.
-- Linked logos keep the theme's focus-visible outline and a 44px minimum touch target. With a text colour set, the outline takes that colour instead of the primary colour, which may match a dark section background.
+- Linked logos keep the theme's focus-visible outline and a 44px minimum touch target. With a text colour set, the outline takes that colour instead of the primary colour, which may match a dark section background. A dark background therefore needs a light text colour: without one the heading, the focus outline, and dark logos all lose contrast, as in every Spark section with merchant colours.
 - Logos are merchant-supplied marks. Spark does not recolour them beyond the optional grayscale filter; on a dark background the merchant supplies light versions.
 
 ## Performance
@@ -121,7 +121,7 @@ Fixture ids refer to [`docs/qa-fixtures.md`](../qa-fixtures.md). Check the place
 - Confirm six logos sit on one row from 768px and on two rows of three below it, and that the very wide logo scales down inside its cell without widening the page (FX-S13).
 - Confirm linked logos with names are links, and that slot 2, which has a URL but no name, renders as a plain image with `alt=""` (FX-S13).
 - Confirm empty slots leave no gap: with logos in slots 1, 3, and 5 only, three logos fill a three-column row (FX-S14).
-- Confirm grayscale applies only when on and the background colour only when set (FX-S14); add a heading to FX-S14 to confirm the text colour reaches it and the focus outline of a linked logo. Default stores render unchanged.
+- Confirm grayscale applies only when on and the background colour only when set (FX-S14); add a heading to FX-S14 to confirm the text colour reaches it, and Tab to the linked first logo to confirm its focus outline takes the text colour. Default stores render unchanged.
 - Confirm the setup placeholder appears in the Theme Editor with the toggle on and only a heading set (FX-S15), and that the live storefront shows nothing in that state.
 
 ## Future Theme Section Migration

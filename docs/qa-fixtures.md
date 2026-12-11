@@ -868,12 +868,12 @@ long-copy wrapping at 375px.
 | `faq_layout` | `split` |
 | `faq_open_first` | `true` |
 | `faq_item_1_question` | `Is this question skipped?`, with no answer |
-| `faq_item_2`, `_4`, `_7` | question and answer |
+| `faq_item_2`, `_4`, `_7` | question and answer; item 4's answer has an `h3` and a link |
 | `faq_bg_color` / `faq_text_color` | `#1E293B` / `#F8FAFC` |
 
 Exercises: the split layout from 768px, the slot predicate (slot 1 is skipped,
 so slot 2 is the first item and opens), and text colour on the heading,
-questions, intro link, and focus outline.
+questions, intro and answer links, the answer heading, and focus outlines.
 
 ### FX-S22 faq-questions-only
 
@@ -882,10 +882,11 @@ questions, intro link, and focus outline.
 | `show_faq` | `true` |
 | `faq_heading` | `Questions` |
 | `faq_item_1_question` .. `_3_question` | three questions |
-| every `faq_item_<n>_answer` | empty |
+| every `faq_item_<n>_answer` | empty, except `faq_item_3_answer` = `<p><br></p>` |
 
-Exercises: the live guard in `partials/section_faq.html`; the setup
-placeholder renders in the Theme Editor and nothing renders live.
+Exercises: the live guard in `partials/section_faq.html`, including an
+editor-empty answer; the setup placeholder renders in the Theme Editor and
+nothing renders live.
 
 ## How to seed a dev store
 

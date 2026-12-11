@@ -84,6 +84,13 @@
                 "type": "checkbox",
                 "default": false,
                 "help_text": "Display customer quotes, as a grid or one large quote. The section shows once one quote is filled in."
+            },
+            {
+                "name": "show_cta_band",
+                "label": "Show CTA Band",
+                "type": "checkbox",
+                "default": false,
+                "help_text": "Display a closing band with a heading and one button at the end of the homepage. The band shows once its heading is filled in."
             }
         ],
         "Hero": [
@@ -2023,6 +2030,121 @@
                 "label": "Text Color",
                 "type": "color",
                 "help_text": "Heading, quote, and name color. Leave blank for the theme default."
+            }
+        ],
+        "CTA Band": [
+            {
+                "name": "cta_band_heading",
+                "label": "Heading",
+                "type": "text",
+                "max_length": 100,
+                "help_text": "The band shows once this is filled in."
+            },
+            {
+                "name": "cta_band_body",
+                "label": "Text",
+                "type": "text",
+                "max_length": 250,
+                "help_text": "Optional line under the heading."
+            },
+            {
+                "name": "cta_band_badge_image",
+                "label": "Badge Image",
+                "type": "image_picker",
+                "help_text": "Optional seal or icon above the heading, such as a guarantee badge."
+            },
+            {
+                "name": "cta_band_badge_alt",
+                "label": "Badge Description",
+                "type": "text",
+                "max_length": 120,
+                "help_text": "What the badge says, for screen readers. Leave blank if the heading already says it."
+            },
+            {
+                "name": "cta_band_bg_image",
+                "label": "Background Image",
+                "type": "image_picker",
+                "help_text": "Optional image behind the band, under the overlay."
+            },
+            {
+                "name": "cta_band_overlay_color",
+                "label": "Overlay Color",
+                "type": "color",
+                "help_text": "Shown over the background image. Leave blank for black."
+            },
+            {
+                "name": "cta_band_overlay_opacity",
+                "label": "Overlay Opacity",
+                "type": "range",
+                "min": 0,
+                "max": 100,
+                "step": 5,
+                "unit": "%",
+                "default": 40,
+                "help_text": "How strongly the overlay covers the background image."
+            },
+            {
+                "name": "cta_band_cta_text",
+                "label": "Button Text",
+                "type": "text",
+                "max_length": 40,
+                "help_text": "Leave blank to use the localized default."
+            },
+            {
+                "name": "cta_band_cta_url",
+                "label": "Button URL",
+                "type": "url",
+                "help_text": "Where the button links to (e.g. /catalogue/). Leave blank to hide the button.",
+                "max_length": 500
+            },
+            {
+                "name": "cta_band_cta_style",
+                "label": "Button Style",
+                "type": "select",
+                "options": [
+                    {
+                        "name": "Primary",
+                        "value": "primary"
+                    },
+                    {
+                        "name": "Secondary",
+                        "value": "secondary"
+                    },
+                    {
+                        "name": "Outline",
+                        "value": "outline"
+                    }
+                ],
+                "default": "outline",
+                "help_text": "Primary fills with your primary color, Secondary is a quiet bordered button, Outline follows the band text color. The band background is your primary color unless you set one, so Primary needs a background color or image."
+            },
+            {
+                "name": "cta_band_align",
+                "label": "Alignment",
+                "type": "select",
+                "options": [
+                    {
+                        "name": "Left",
+                        "value": "left"
+                    },
+                    {
+                        "name": "Center",
+                        "value": "center"
+                    }
+                ],
+                "default": "left"
+            },
+            {
+                "name": "cta_band_bg_color",
+                "label": "Background Color",
+                "type": "color",
+                "help_text": "Leave blank for your primary color."
+            },
+            {
+                "name": "cta_band_text_color",
+                "label": "Text Color",
+                "type": "color",
+                "help_text": "Heading, text, and outline button color. Leave blank for white."
             }
         ],
         "Custom CSS": [

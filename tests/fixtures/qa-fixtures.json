@@ -1403,6 +1403,108 @@
         "partials/section_testimonials.html",
         "partials/testimonial_item.html"
       ]
+    },
+    {
+      "id": "FX-S28",
+      "group": "section-settings",
+      "name": "cta-band-default",
+      "description": "CTA Band with the shipped defaults: primary-colour background, white text, left alignment, heading, one line, and the outline button with its localized label.",
+      "fields": {
+        "show_cta_band": true,
+        "cta_band_heading": "Ready when you are",
+        "cta_band_body": "Free shipping on every order over $50, and returns within 30 days.",
+        "cta_band_badge_image": "",
+        "cta_band_badge_alt": "",
+        "cta_band_bg_image": "",
+        "cta_band_overlay_color": "",
+        "cta_band_overlay_opacity": 40,
+        "cta_band_cta_text": "",
+        "cta_band_cta_url": "/catalogue/",
+        "cta_band_cta_style": "outline",
+        "cta_band_align": "left",
+        "cta_band_bg_color": "",
+        "cta_band_text_color": ""
+      },
+      "exercises": [
+        "partials/section_cta_band.html",
+        "partials/cta_button.html"
+      ]
+    },
+    {
+      "id": "FX-S29",
+      "group": "section-settings",
+      "name": "cta-band-image-centered",
+      "description": "CTA Band centred over a background image with a 60% slate overlay, a badge with alt text, a 100-character heading, a 250-character line, and a primary button with custom text.",
+      "fields": {
+        "show_cta_band": true,
+        "cta_band_heading": "Try it for 30 days at home. Send it back if it is not right for you, and we cover the return labels.",
+        "cta_band_body": "Every order ships within two working days from our own warehouse, and our team answers questions by email seven days a week, all year round. If something arrives damaged, send us a photo and we will replace it the same day, at no cost to you, at all.",
+        "cta_band_badge_image": "<badge 1>",
+        "cta_band_badge_alt": "30 day returns",
+        "cta_band_bg_image": "<card 1>",
+        "cta_band_overlay_color": "#0F172A",
+        "cta_band_overlay_opacity": 60,
+        "cta_band_cta_text": "Shop the collection",
+        "cta_band_cta_url": "/catalogue/",
+        "cta_band_cta_style": "primary",
+        "cta_band_align": "center",
+        "cta_band_bg_color": "",
+        "cta_band_text_color": ""
+      },
+      "exercises": [
+        "partials/section_cta_band.html",
+        "partials/cta_button.html"
+      ]
+    },
+    {
+      "id": "FX-S30",
+      "group": "section-settings",
+      "name": "cta-band-light-no-link",
+      "description": "CTA Band on a light background with dark text, a secondary button style, button text but no URL (so no button renders), and overlay opacity 0 with no image.",
+      "fields": {
+        "show_cta_band": true,
+        "cta_band_heading": "Questions before you order?",
+        "cta_band_body": "",
+        "cta_band_badge_image": "",
+        "cta_band_badge_alt": "",
+        "cta_band_bg_image": "",
+        "cta_band_overlay_color": "",
+        "cta_band_overlay_opacity": 0,
+        "cta_band_cta_text": "Contact us",
+        "cta_band_cta_url": "",
+        "cta_band_cta_style": "secondary",
+        "cta_band_align": "left",
+        "cta_band_bg_color": "#F1F5F9",
+        "cta_band_text_color": "#1E293B"
+      },
+      "exercises": [
+        "partials/section_cta_band.html"
+      ]
+    },
+    {
+      "id": "FX-S31",
+      "group": "section-settings",
+      "name": "cta-band-no-heading",
+      "description": "CTA Band toggled on with a line and a button URL but no heading; the setup placeholder renders in the Theme Editor and nothing renders live.",
+      "fields": {
+        "show_cta_band": true,
+        "cta_band_heading": "",
+        "cta_band_body": "A line with no heading.",
+        "cta_band_badge_image": "",
+        "cta_band_badge_alt": "",
+        "cta_band_bg_image": "",
+        "cta_band_overlay_color": "",
+        "cta_band_overlay_opacity": 40,
+        "cta_band_cta_text": "",
+        "cta_band_cta_url": "/catalogue/",
+        "cta_band_cta_style": "outline",
+        "cta_band_align": "left",
+        "cta_band_bg_color": "",
+        "cta_band_text_color": ""
+      },
+      "exercises": [
+        "partials/section_cta_band.html"
+      ]
     }
   ]
 }

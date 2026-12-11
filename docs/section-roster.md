@@ -22,9 +22,9 @@ Three inputs shaped this roster:
    / Crave (free D2C-friendly), Impulse / Motion / Prestige (paid).
    Section catalogs across these are the de facto standard for what
    merchants expect to find in a theme editor.
-3. **Spark's existing partials** — 12 homepage sections shipped today
+3. **Spark's existing partials** — 13 homepage sections shipped today
    (hero, featured_product, featured_products, featured_categories,
-   on_sale, promo_banner, image_text, text_block, press_logos, value_props, faq, testimonials). See `figma-section-library-plan.md` for the
+   on_sale, promo_banner, image_text, text_block, press_logos, value_props, faq, testimonials, cta_band). See `figma-section-library-plan.md` for the
    current "Current Homepage Section Units" table.
 
 ## Naming and conventions
@@ -39,7 +39,7 @@ Three inputs shaped this roster:
 - Each section gets a spec in `docs/section-specs/<name>.md` following
   the [Section Spec Template](./figma-section-library-plan.md#section-spec-template).
 
-## Tier 0 — already shipped (12)
+## Tier 0 — already shipped (13)
 
 | Section | Partial | Status |
 |---|---|---|
@@ -55,8 +55,9 @@ Three inputs shaped this roster:
 | Value props | `section_value_props` | First-pass spec; also covers `section_benefit_grid` |
 | FAQ | `section_faq` | First-pass spec |
 | Testimonials | `section_testimonials` | First-pass spec; merchant-authored quotes, never labelled verified |
+| CTA band | `section_cta_band` | First-pass spec |
 
-## Tier 1 — must-have for D2C parity (5 remaining)
+## Tier 1 — must-have for D2C parity (4 remaining)
 
 These cover the layout patterns that today require either bespoke
 partial work or static HTML in Page content. Each one shows up across
@@ -225,6 +226,12 @@ Shopify themes by a wide margin.
 
 ### 11. `section_cta_band`
 **Purpose:** Full-bleed CTA band with single headline + button.
+**Status:** Shipped. Spec in [`section-specs/cta-band.md`](./section-specs/cta-band.md);
+the sketch below was built as `cta_band_heading` (required to go live),
+`cta_band_body`, a badge image with alt text, a background image with
+overlay colour and opacity, `cta_band_cta_text` / `_url` / `_style`
+(primary, secondary, outline), `cta_band_align` (left, center), and
+background and text colours.
 **Pattern:** Page-closing CTA, recurring brand statement between
 content blocks.
 **Shopify analog:** Standalone CTA section in most premium themes.
@@ -397,9 +404,9 @@ closes the most merchant friction fastest is:
 | 7 | Tier 3 on demand | Lookbook, countdown, instagram_feed if merchants ask. |
 | 8 | Commerce primitives — sticky_atc, quick_view, stock_indicator | PDP polish. |
 
-5 remaining Tier-1 + 8 Tier-2 = 13 sections. With variants on
+4 remaining Tier-1 + 8 Tier-2 = 12 sections. With variants on
 existing partials, the total Figma component library lands at roughly
-21 section components plus the 12 already-shipped — call it 33.
+20 section components plus the 13 already-shipped — call it 33.
 
 ## Coverage validation
 

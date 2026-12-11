@@ -275,5 +275,19 @@
     "testimonials_item_6_image": "",
     "testimonials_item_6_rating": "none",
     "testimonials_bg_color": "",
-    "testimonials_text_color": ""
+    "testimonials_text_color": "",
+    "show_cta_band": false,
+    "cta_band_heading": "",
+    "cta_band_body": "",
+    "cta_band_badge_image": "",
+    "cta_band_badge_alt": "",
+    "cta_band_bg_image": "",
+    "cta_band_overlay_color": "",
+    "cta_band_overlay_opacity": 40,
+    "cta_band_cta_text": "",
+    "cta_band_cta_url": "",
+    "cta_band_cta_style": "outline",
+    "cta_band_align": "left",
+    "cta_band_bg_color": "",
+    "cta_band_text_color": ""
 }

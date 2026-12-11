@@ -1,0 +1,44 @@
+{# Spark homepage CTA Band: a closing band with one heading, an optional line, an optional badge image, an optional background image under an overlay, and one button. Controlled by Homepage > Sections + CTA Band settings; live when the heading is set. #}
+{% if settings.show_cta_band %}
+    {% if settings.cta_band_heading %}
+    <section aria-labelledby="cta-band-heading" class="relative overflow-hidden py-band-y md:py-band-y-md"
+             style="background-color: {{ settings.cta_band_bg_color|default:'var(--primary-color)' }}; color: {{ settings.cta_band_text_color|default:'#ffffff' }};">
+        {% if settings.cta_band_bg_image %}
+            <img src="{{ settings.cta_band_bg_image }}" alt="" class="absolute inset-0 w-full h-full object-cover" loading="lazy" />
+            <div class="absolute inset-0" aria-hidden="true"
+                 style="background-color: {{ settings.cta_band_overlay_color|default:'#000000' }}; opacity: {% if settings.cta_band_overlay_opacity == 0 %}0{% else %}{{ settings.cta_band_overlay_opacity|default:'40%' }}{% endif %};"></div>
+        {% endif %}
+        <div class="container relative">
+            <div class="max-w-2xl{% if settings.cta_band_align == 'center' %} mx-auto text-center{% endif %}">
+                {% if settings.cta_band_badge_image %}
+                    <img src="{{ settings.cta_band_badge_image }}" alt="{{ settings.cta_band_badge_alt|default:'' }}" class="h-16 md:h-20 w-auto max-w-[10rem] object-contain mb-6{% if settings.cta_band_align == 'center' %} mx-auto{% endif %}" loading="lazy" />
+                {% endif %}
+                <h2 id="cta-band-heading" class="text-h1 md:text-h1-md font-semibold break-words" style="color: {{ settings.cta_band_text_color|default:'#ffffff' }};">{{ settings.cta_band_heading }}</h2>
+                {% if settings.cta_band_body %}
+                    <p class="mt-4 text-base md:text-lg opacity-90 break-words">{{ settings.cta_band_body }}</p>
+                {% endif %}
+                {% if settings.cta_band_cta_url %}
+                    <div class="mt-8">
+                        {% t "homepage.cta.shop_now" as default_shop_now %}
+                        {% if settings.cta_band_cta_style == 'primary' or settings.cta_band_cta_style == 'secondary' %}
+                            {% include "partials/cta_button.html" with href=settings.cta_band_cta_url label=settings.cta_band_cta_text|default:default_shop_now style=settings.cta_band_cta_style %}
+                        {% else %}
+                            {% include "partials/cta_button.html" with href=settings.cta_band_cta_url label=settings.cta_band_cta_text|default:default_shop_now outline=True outline_color=settings.cta_band_text_color|default:"#ffffff" %}
+                        {% endif %}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+    {% elif request.is_setting_preview or request.COOKIES.preview_theme %}
+    {# Setup placeholder: Theme Editor and theme preview only. Both bypass the page cache, so a live shopper never receives it. #}
+    <section class="container py-12 md:py-16">
+        <div class="border-2 border-dashed border-slate-200 p-8 md:p-12">
+            <div class="h-8 w-2/3 bg-slate-100 rounded mb-4"></div>
+            <div class="h-3 w-1/2 bg-slate-100 rounded mb-8"></div>
+            <div class="h-10 w-32 bg-slate-100"></div>
+        </div>
+        <p class="text-center text-xs text-slate-300 mt-4">{% t "homepage.placeholder.cta_band" %}</p>
+    </section>
+    {% endif %}
+{% endif %}

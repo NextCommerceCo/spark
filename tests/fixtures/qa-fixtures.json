@@ -1353,6 +1353,56 @@
       "exercises": [
         "partials/section_testimonials.html"
       ]
+    },
+    {
+      "id": "FX-S27",
+      "group": "section-settings",
+      "name": "testimonials-one-card",
+      "description": "Testimonials with one card on a pale background and no text colour: slot 1 holds only spaces, so slot 4 is the one quote, with a detail line but no name, and two stars. The card fills the row at every width, nothing scrolls, and the unearned stars show as outlines.",
+      "fields": {
+        "show_testimonials": true,
+        "testimonials_heading": "",
+        "testimonials_heading_size": "medium",
+        "testimonials_heading_align": "left",
+        "testimonials_layout": "grid",
+        "testimonials_style": "card",
+        "testimonials_bg_color": "#EEF2FF",
+        "testimonials_text_color": "",
+        "testimonials_item_1_quote": "   ",
+        "testimonials_item_1_author": "Blank R.",
+        "testimonials_item_1_detail": "",
+        "testimonials_item_1_image": "",
+        "testimonials_item_1_rating": "none",
+        "testimonials_item_2_quote": "",
+        "testimonials_item_2_author": "",
+        "testimonials_item_2_detail": "",
+        "testimonials_item_2_image": "",
+        "testimonials_item_2_rating": "none",
+        "testimonials_item_3_quote": "",
+        "testimonials_item_3_author": "",
+        "testimonials_item_3_detail": "",
+        "testimonials_item_3_image": "",
+        "testimonials_item_3_rating": "none",
+        "testimonials_item_4_quote": "Fits well and the stitching has held up after a year.",
+        "testimonials_item_4_author": "",
+        "testimonials_item_4_detail": "Bought the travel bag",
+        "testimonials_item_4_image": "",
+        "testimonials_item_4_rating": "2",
+        "testimonials_item_5_quote": "",
+        "testimonials_item_5_author": "",
+        "testimonials_item_5_detail": "",
+        "testimonials_item_5_image": "",
+        "testimonials_item_5_rating": "none",
+        "testimonials_item_6_quote": "",
+        "testimonials_item_6_author": "",
+        "testimonials_item_6_detail": "",
+        "testimonials_item_6_image": "",
+        "testimonials_item_6_rating": "none"
+      },
+      "exercises": [
+        "partials/section_testimonials.html",
+        "partials/testimonial_item.html"
+      ]
     }
   ]
 }

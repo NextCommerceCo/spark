@@ -939,6 +939,19 @@ Exercises: Testimonials as cards with a large centred heading: two quotes in slo
 
 Exercises: Testimonials toggled on with a heading and names and ratings but no quotes; the setup placeholder renders in the Theme Editor and nothing renders live.
 
+### FX-S27 testimonials-one-card
+
+| Setting | Value |
+| --- | --- |
+| `show_testimonials` | `true` |
+| `testimonials_style` | `card` |
+| `testimonials_bg_color` | `#EEF2FF` |
+| `testimonials_item_1_quote` | three spaces (not rendered) |
+| `testimonials_item_4_quote` / `_detail` / `_rating` | a quote, `Bought the travel bag`, `2` |
+| `testimonials_item_4_author` | empty |
+
+Exercises: Testimonials with one card on a pale background and no text colour: slot 1 holds only spaces, so slot 4 is the one quote, with a detail line but no name, and two stars. The card fills the row at every width, nothing scrolls, and the unearned stars show as outlines.
+
 ## How to seed a dev store
 
 ### Manual, in the dashboard

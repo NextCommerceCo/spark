@@ -1,22 +1,22 @@
-{# One Testimonials slot. Expects n, quote, author, detail, image, rating, style, single (layout is single), first_slot (number of the first slot with a quote), item_count; optional text_color. Renders only with a quote, and in the single layout only for the first slot with one. Merchant-authored: never labelled verified. #}
-{% if quote %}{% if not single or n == first_slot %}
-<li class="min-w-0 {% if not single and item_count > 1 %}snap-start shrink-0 w-[80vw] sm:w-[60vw] md:w-auto{% endif %}{% if style == 'card' %} border border-border rounded-card p-content{% endif %}">
+{# One Testimonials slot. Expects n, quote, author, detail, image, rating, style, single (layout is single), first_slot (number of the first slot with a quote), item_count; optional text_color. Renders only with a quote that has words (the section test), and in the single layout only for the first slot with one. Merchant-authored: never labelled verified. #}
+{% if quote|default:""|wordcount %}{% if not single or n == first_slot %}
+<li class="min-w-0 {% if not single and item_count > 1 %}snap-start shrink-0 w-[80vw] sm:w-[60vw] md:w-auto{% else %}w-full{% endif %}{% if style == 'card' %} border border-border rounded-card p-content{% endif %}">
     <figure class="h-full flex flex-col">
         {% if rating and rating != 'none' %}
             <div class="flex gap-0.5 mb-3{% if not text_color %} text-slate-800{% endif %}" aria-hidden="true">
-                {% for i in "12345" %}<svg class="w-4 h-4{% if i > rating %} opacity-30{% endif %}" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg>{% endfor %}
+                {% for i in "12345" %}<svg class="w-4 h-4" viewBox="0 0 20 20" {% if i > rating %}fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"{% else %}fill="currentColor"{% endif %}><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg>{% endfor %}
             </div>
             <p class="sr-only">{% t "homepage.testimonials.rating" with rating=rating %}</p>
         {% endif %}
         <blockquote class="break-words {% if single %}text-xl md:text-h2 leading-snug{% else %}text-base{% endif %}{% if not text_color %} text-slate-800{% endif %}">
             <p>{{ quote }}</p>
         </blockquote>
-        {% if author or image %}
+        {% if author or detail or image %}
             <figcaption class="mt-auto pt-4 flex items-center gap-3">
                 {% if image %}<img src="{{ image }}" alt="" class="w-12 h-12 object-cover rounded-card shrink-0 bg-slate-100" loading="lazy" />{% endif %}
                 <div class="min-w-0">
                     {% if author %}<p class="font-semibold break-words{% if not text_color %} text-slate-800{% endif %}">{{ author }}</p>{% endif %}
-                    {% if detail %}<p class="text-sm break-words {% if text_color %}opacity-80{% else %}text-slate-500{% endif %}">{{ detail }}</p>{% endif %}
+                    {% if detail %}<p class="text-sm break-words{% if not text_color %} text-slate-600{% endif %}">{{ detail }}</p>{% endif %}
                 </div>
             </figcaption>
         {% endif %}

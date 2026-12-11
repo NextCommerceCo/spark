@@ -172,6 +172,6 @@ Fixture ids refer to [`docs/qa-fixtures.md`](../qa-fixtures.md).
 
 ## Implementation Gaps Exposed
 
-- `image_text_cta_style` uses a single three-way select (`primary`, `secondary`, `outline`) as the roster sketch specifies, while the six earlier sections use a `*_cta_style` (`primary`/`accent`) select plus a `*_cta_outline` checkbox. `partials/cta_button.html` gained a `secondary` style so both models share one helper. Decide before public release whether new sections standardise on the three-way select or the older pair.
+- `image_text_cta_style` uses a single three-way select (`primary`, `secondary`, `outline`) as the roster sketch specifies, while the four earlier sections with CTAs (Hero, Featured Product, Featured Products, Promo Banner) use a `*_cta_style` (`primary`/`accent`) select plus a `*_cta_outline` checkbox. `partials/cta_button.html` gained a `secondary` style so both models share one helper. Decide before public release whether new sections standardise on the three-way select or the older pair.
 - Only one instance is possible until true theme sections exist, so "alternating image/text blocks" from the roster still needs static page content today.
 - The CTA label fallback reuses `homepage.cta.shop_now`. A story section may want a "Learn more" default; that needs a new locale key across every locale file.

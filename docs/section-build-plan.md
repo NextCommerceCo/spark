@@ -33,8 +33,9 @@ listed once so the per-section entries only state what differs.
   colour when set, existing class otherwise); existing callers are unchanged.
 - **CTA style.** New sections use the single three-way `*_cta_style` select
   (`primary`, `secondary`, `outline`) that Image with Text introduced. This
-  settles the open question in `image-text.md`; the six older sections keep
-  their `*_cta_style` + `*_cta_outline` pair until a separate migration.
+  settles the open question in `image-text.md`; the four older sections with
+  CTAs (Hero, Featured Product, Featured Products, Promo Banner) keep their
+  `*_cta_style` + `*_cta_outline` pair until a separate migration.
 - **Colours.** `*_bg_color` and `*_text_color`, applied only when set, with
   the heading carrying the text colour inline (the Image with Text pattern).
 - **Live vs placeholder.** A section goes live only when it has the content
@@ -436,4 +437,4 @@ section as `shipped` before a tagged Spark has it:
 
 Tier 2 and 3 sections, `section_specs_table` and `section_promo_banner_2col`
 (Tier 1 but narrower), section instances, per-product section content, and
-any change to the six older sections' CTA settings.
+any change to the four older sections' CTA settings.

@@ -1,18 +1,19 @@
 {# Spark homepage Process Steps: a numbered sequence of two to five steps as a row, a list, or alternating image and text rows. Controlled by Homepage > Sections + Process Steps settings; live when at least two steps have titles. #}
 {% if settings.show_process_steps %}
     {# A step counts when its title has words; step_count uses the same test as process_step_item.html. #}
-    {% with s1=settings.process_steps_step_1_title|default:""|wordcount|yesno:"1,0,0" s2=settings.process_steps_step_2_title|default:""|wordcount|yesno:"1,0,0" s3=settings.process_steps_step_3_title|default:""|wordcount|yesno:"1,0,0" s4=settings.process_steps_step_4_title|default:""|wordcount|yesno:"1,0,0" s5=settings.process_steps_step_5_title|default:""|wordcount|yesno:"1,0,0" layout=settings.process_steps_layout|default:"row" title_tag=settings.process_steps_heading|yesno:"h3,h2,h2" %}
+    {% with s1=settings.process_steps_step_1_title|default:""|wordcount|yesno:"1,0,0" s2=settings.process_steps_step_2_title|default:""|wordcount|yesno:"1,0,0" s3=settings.process_steps_step_3_title|default:""|wordcount|yesno:"1,0,0" s4=settings.process_steps_step_4_title|default:""|wordcount|yesno:"1,0,0" s5=settings.process_steps_step_5_title|default:""|wordcount|yesno:"1,0,0" layout=settings.process_steps_layout|default:"row" has_heading=settings.process_steps_heading|default:""|wordcount %}
+    {% with title_tag=has_heading|yesno:"h3,h2,h2" %}
     {% with step_count=s1|add:s2|add:s3|add:s4|add:s5 %}
     {% if step_count > 1 %}
-    <section class="py-section-y md:py-section-y-md"{% if settings.process_steps_heading %} aria-labelledby="process-steps-heading"{% endif %}
-             {% if settings.process_steps_bg_color or settings.process_steps_text_color %}style="{% if settings.process_steps_bg_color %}background-color: {{ settings.process_steps_bg_color }};{% endif %}{% if settings.process_steps_text_color %} color: {{ settings.process_steps_text_color }};{% endif %}"{% endif %}>
+    <section class="py-section-y md:py-section-y-md{% if settings.process_steps_text_color %} [&_a]:[outline-color:var(--process-steps-fg)] [&_.btn-secondary]:text-inherit [&_.btn-secondary]:border-current [&_.btn-secondary]:bg-transparent{% endif %}"{% if has_heading %} aria-labelledby="process-steps-heading"{% endif %}
+             {% if settings.process_steps_bg_color or settings.process_steps_text_color %}style="{% if settings.process_steps_bg_color %}background-color: {{ settings.process_steps_bg_color }};{% endif %}{% if settings.process_steps_text_color %} color: {{ settings.process_steps_text_color }}; --process-steps-fg: {{ settings.process_steps_text_color }};{% endif %}"{% endif %}>
         <div class="container">
             {% if settings.process_steps_eyebrow %}
-                <p class="text-xs font-semibold uppercase tracking-wide break-words {% if settings.process_steps_heading %}mb-3{% else %}mb-8{% endif %}{% if not settings.process_steps_text_color %} text-slate-500{% endif %}">{{ settings.process_steps_eyebrow }}</p>
+                <p class="text-xs font-semibold uppercase tracking-wide break-words {% if has_heading %}mb-3{% else %}mb-8{% endif %}{% if not settings.process_steps_text_color %} text-slate-500{% endif %}">{{ settings.process_steps_eyebrow }}</p>
             {% endif %}
-            {% include "partials/section_heading.html" with heading=settings.process_steps_heading size="medium" align="left" heading_color=settings.process_steps_text_color heading_id="process-steps-heading" %}
+            {% if has_heading %}{% include "partials/section_heading.html" with heading=settings.process_steps_heading size="medium" align="left" heading_color=settings.process_steps_text_color heading_id="process-steps-heading" %}{% endif %}
             {% if settings.process_steps_intro %}
-                <p class="max-w-2xl break-words mb-8{% if settings.process_steps_heading %} -mt-4{% endif %}{% if not settings.process_steps_text_color %} text-slate-600{% endif %}">{{ settings.process_steps_intro }}</p>
+                <p class="max-w-2xl break-words mb-8{% if has_heading %} -mt-4{% endif %}{% if not settings.process_steps_text_color %} text-slate-600{% endif %}">{{ settings.process_steps_intro }}</p>
             {% endif %}
             <ol role="list" class="[counter-reset:step] {% if layout == 'list' %}max-w-3xl flex flex-col gap-content-md{% elif layout == 'alternating' %}flex flex-col gap-section-y md:gap-section-y-md md:[&>li:nth-child(even)>.ps-media]:order-2{% else %}grid grid-cols-1 gap-content-md md:gap-content-lg {% if step_count == 2 %}md:grid-cols-2{% else %}md:grid-cols-3{% endif %} {% if step_count == 2 %}lg:grid-cols-2{% elif step_count == 3 %}lg:grid-cols-3{% elif step_count == 4 %}lg:grid-cols-4{% else %}lg:grid-cols-5{% endif %}{% endif %}">
                 {% include "partials/process_step_item.html" with title=settings.process_steps_step_1_title body=settings.process_steps_step_1_body image=settings.process_steps_step_1_image layout=layout ratio=settings.process_steps_image_ratio show_numbers=settings.process_steps_show_numbers title_tag=title_tag text_color=settings.process_steps_text_color %}
@@ -52,4 +53,5 @@
     </section>
     {% endif %}
     {% endwith %}{% endwith %}
+    {% endwith %}
 {% endif %}

@@ -30,9 +30,9 @@ The Process Steps section shows a numbered sequence of two to five steps: how it
   - `list`: a `max-w-3xl` column of steps, each with the number at the left, the title and text in the middle, and the image as a thumbnail at the right (96px wide, 160px from 768px).
   - `alternating`: a step with an image is a two-column row from 768px, image first; every even step puts the image on the right. A step without an image renders as text only. Rows are spaced by the section spacing tokens.
 - `process_steps_image_ratio` (`square` default, `landscape` 4:3, `portrait` 4:5) applies to every step image. Images are decorative (`alt=""`): the title carries the meaning.
-- The heading row is optional: an eyebrow, a heading through the shared heading helper (medium, left), and an intro line. Step titles are `h3` under a heading and `h2` without one.
+- The heading row is optional: an eyebrow, a heading (a heading of only spaces counts as none) through the shared heading helper (medium, left), and an intro line. Step titles are `h3` under a heading and `h2` without one.
 - The button renders under the steps only with `process_steps_cta_url`. Its label is `process_steps_cta_text`, else the localized `homepage.cta.shop_now`. Style is the three-way `primary` (default), `secondary`, `outline`; outline follows the text colour.
-- Background colour and text colour apply only when set. The text colour reaches the heading, eyebrow, numbers, titles and text; the heading and titles carry it inline.
+- Background colour and text colour apply only when set. With a text colour, links in the section draw their focus ring in it (a `--process-steps-fg` custom property), and a `secondary` button takes the text colour on a transparent background, as in CTA Band. A background colour without a text colour keeps the default slate text, so a dark background needs a text colour too. The text colour reaches the heading, eyebrow, numbers, titles and text; the heading and titles carry it inline.
 - There is no client-side behavior and no GraphQL dependency.
 
 ## Figma Component
@@ -137,7 +137,7 @@ Fixture ids refer to [`docs/qa-fixtures.md`](../qa-fixtures.md). Check the place
 - Verify at desktop 1440px, tablet 768px, and mobile 390px and 375px.
 - Confirm the default row: three numbered steps in three columns from 768px, heading, intro, and a primary "Shop now" button (FX-S32).
 - Confirm the list on a dark background: numbers 1 to 4 with no gap for the empty slot 2, landscape thumbnails at the right that keep their ratio at 375px, the 80-character title and 300-character body wrapping, and an outline button in the light text colour (FX-S33).
-- Confirm the alternating layout without numbers: images left on rows 1 and 3 and right on rows 2 and 4 from 768px, step 3 as text only, everything stacked on mobile (FX-S34).
+- Confirm the alternating layout without numbers: from 768px the image on the left of row 1 and on the right of rows 2 and 4, row 3 as text only, everything stacked on mobile (FX-S34).
 - Confirm the setup placeholder appears in the Theme Editor with only one titled step, and that the live storefront shows nothing in that state (FX-S35).
 
 ## Future Theme Section Migration

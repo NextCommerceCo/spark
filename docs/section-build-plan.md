@@ -391,6 +391,9 @@ must submit through a path that runs its own handler (the footer's
 
 **Effort.** M.
 
+**Design note:** [`region-selector-design.md`](./region-selector-design.md) proposes the
+build; it waits for review before any code.
+
 ## Skills and import updates per PR
 
 Each section PR is paired with a small PR in the companion repos once the

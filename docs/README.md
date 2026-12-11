@@ -28,6 +28,7 @@ This directory contains Spark's theme-developer, design-team, and architecture d
 | [cart-drawer-architecture.md](cart-drawer-architecture.md) | Side-cart Module split and public drawer API guidance. |
 | [catalogue-filters.md](catalogue-filters.md) | Category filter rail, always-reachable mobile filter drawer, sticky supplemental opener, and filter pagination state. |
 | [bundle-builder-design.md](bundle-builder-design.md) | Proposed mix-and-match bundle builder: platform answers, cart line shape, and approvals needed before building. |
+| [region-selector-design.md](region-selector-design.md) | Proposed country, language, and currency selector posting to `core:set-storefront`, with its CSRF handling and placement setting. |
 
 ## Platform Path
 

@@ -26,7 +26,7 @@ The Comparison Table section shows a feature matrix: this product against the us
 - With the toggle on and fewer than two columns or no row, the section renders the setup placeholder (dashed border, a heading bar and four rows of blocks, pointer to the settings location), only in the Theme Editor or a theme preview. Live visitors see nothing.
 - The table is a real `<table>`: column labels are `<th scope="col">`, row labels `<th scope="row">`, and the top-left cell is an empty `<td>`.
 - A value of `yes` renders a check icon and `no` a cross icon, each with visually hidden text (`homepage.comparison_table.yes`, "Included", and `homepage.comparison_table.no`, "Not included"). The match ignores case and spaces, so `YES` and ` No ` count. Anything else renders as text; an empty value renders an empty cell.
-- The table sits in a scroll box (`role="region"`, `tabindex="0"`) named by `homepage.comparison_table.label` ("Comparison"); the section itself is named by its heading, so the two landmarks never share a name. Cells wrap long unbroken values (`overflow-wrap: anywhere`), so a model number does not force a two-column table to scroll. Row labels keep at least 8rem and value columns 6rem, so at 375px a two-column table fits and a three-column table scrolls inside the box instead of widening the page. The box is `relative`, so the visually hidden text and the highlight layers stay inside it.
+- The table sits in a scroll box (`role="region"`, `tabindex="0"`) named by `homepage.comparison_table.label` ("Comparison"); the section itself is named by its heading, so the two landmarks have different names unless the heading is that same word. Cells wrap long unbroken values (`overflow-wrap: anywhere`), so a model number does not force a two-column table to scroll. Row labels keep at least 8rem and value columns 6rem, so at 375px a two-column table fits and a three-column table scrolls inside the box instead of widening the page. The box is `relative`, so the visually hidden text and the highlight layers stay inside it.
 - `comparison_table_highlight` (`none` default, `1`, `2`, `3`) tints that column with the text colour at 6% opacity and gives its header a 2px top border in the text colour, else the primary colour. A highlight on a column that does not render shows nowhere.
 - Rules between rows use the theme border colour, or the text colour at 30% when a text colour is set (a `--comparison-table-rule` custom property).
 - The heading row is optional: a heading through the shared heading helper (medium, left; a heading of only spaces counts as none) and an intro line.
@@ -72,7 +72,7 @@ Recommended component properties:
 | Key | Type | Default | Figma Property | Values / Limits | Notes |
 | --- | --- | --- | --- | --- | --- |
 | `show_comparison_table` | `checkbox` | `false` | `show` | `true`, `false` | Lives in `Homepage > Sections`. |
-| `comparison_table_heading` | `text` | empty | `heading` | Max 80 chars | Optional; names the section and the scroll box. |
+| `comparison_table_heading` | `text` | empty | `heading` | Max 80 chars | Optional; names the section. |
 | `comparison_table_intro` | `text` | empty | `intro` | Max 250 chars | |
 | `comparison_table_column_<m>_label` | `text` | empty | `column_<m>_label` | Max 40 chars | m = 1..3. Required for the column to render. |
 | `comparison_table_highlight` | `select` | `none` | `highlight` | `none`, `1`, `2`, `3` | |

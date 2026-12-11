@@ -33,7 +33,7 @@ Do not use this section for dense merchandising, multiple offers, or app-injecte
 - The mobile image is served through a `<source>` at `max-width: 767px`.
 - The image uses `object-cover`, so Figma references must include safe focal areas for cropping.
 - Overlay color and overlay opacity render only when `homepage_hero_overlay_color` has a value.
-- Text color defaults to white.
+- Text color defaults to white and applies to the heading and subheading. The heading sets it inline, because the base stylesheet and the global heading colour setting give every heading its own colour.
 - CTA renders through `partials/cta_button.html`, and only appears when both URL and label are present.
 - There is no client-side behavior and no GraphQL dependency.
 

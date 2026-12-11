@@ -8,6 +8,7 @@ The GitHub release body is a summary, not a copy of the changelog section. Write
 
 ## Unreleased
 
+- Fixed the Hero and Promo Banner headings ignoring the section text colour. Every heading gets an explicit colour from the base stylesheet (or the global heading colour setting), so the Hero heading rendered dark slate instead of the default white, and the Promo Banner heading rendered dark on its default dark background. Both headings now set the section text colour inline, as Image with Text and Text Block already do, and `tests/test_section_heading_color.py` fails when a heading in a section with a text colour setting does not set its colour.
 - Fixed the 404 page for a category that does not exist (a `/catalogue/category/<slug>_<id>/` URL whose id matches no category) returning the store's 500 page. The platform `{% pixels %}` tag raises there because the page has no category, so `templates/404.html` now skips it on that route only. Other 404s still render pixels.
 - `scripts/check-settings-parity.py` accepts the platform `file` setting type, stored as a string like `url`. A theme that adds a `file` setting no longer fails the gate.
 - `scripts/url-name-allowlist.txt` includes `core:set-storefront`, the platform URL a combined country, currency and language switcher posts to.

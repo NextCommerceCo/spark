@@ -307,7 +307,8 @@
             "value_props": "Nutzenversprechen - Einstellungen > Homepage > Nutzenversprechen",
             "faq": "FAQ - Einstellungen > Homepage > FAQ",
             "testimonials": "Kundenstimmen - Einstellungen > Homepage > Kundenstimmen",
-            "cta_band": "CTA-Band - Einstellungen > Homepage > CTA-Band"
+            "cta_band": "CTA-Band - Einstellungen > Homepage > CTA-Band",
+            "process_steps": "Ablaufschritte - Einstellungen > Homepage > Ablaufschritte"
         },
         "testimonials": {
             "list_label": "Kundenstimmen",

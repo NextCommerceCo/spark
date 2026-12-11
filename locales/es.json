@@ -307,7 +307,8 @@
             "value_props": "Propuestas de valor - Configuración > Inicio > Propuestas de valor",
             "faq": "Preguntas frecuentes - Configuración > Inicio > Preguntas frecuentes",
             "testimonials": "Testimonios - Configuración > Inicio > Testimonios",
-            "cta_band": "Banda de llamada a la acción - Configuración > Inicio > Banda de llamada a la acción"
+            "cta_band": "Banda de llamada a la acción - Configuración > Inicio > Banda de llamada a la acción",
+            "process_steps": "Pasos del proceso - Configuración > Inicio > Pasos del proceso"
         },
         "testimonials": {
             "list_label": "Opiniones de clientes",

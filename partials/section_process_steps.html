@@ -1,0 +1,55 @@
+{# Spark homepage Process Steps: a numbered sequence of two to five steps as a row, a list, or alternating image and text rows. Controlled by Homepage > Sections + Process Steps settings; live when at least two steps have titles. #}
+{% if settings.show_process_steps %}
+    {# A step counts when its title has words; step_count uses the same test as process_step_item.html. #}
+    {% with s1=settings.process_steps_step_1_title|default:""|wordcount|yesno:"1,0,0" s2=settings.process_steps_step_2_title|default:""|wordcount|yesno:"1,0,0" s3=settings.process_steps_step_3_title|default:""|wordcount|yesno:"1,0,0" s4=settings.process_steps_step_4_title|default:""|wordcount|yesno:"1,0,0" s5=settings.process_steps_step_5_title|default:""|wordcount|yesno:"1,0,0" layout=settings.process_steps_layout|default:"row" title_tag=settings.process_steps_heading|yesno:"h3,h2,h2" %}
+    {% with step_count=s1|add:s2|add:s3|add:s4|add:s5 %}
+    {% if step_count > 1 %}
+    <section class="py-section-y md:py-section-y-md"{% if settings.process_steps_heading %} aria-labelledby="process-steps-heading"{% endif %}
+             {% if settings.process_steps_bg_color or settings.process_steps_text_color %}style="{% if settings.process_steps_bg_color %}background-color: {{ settings.process_steps_bg_color }};{% endif %}{% if settings.process_steps_text_color %} color: {{ settings.process_steps_text_color }};{% endif %}"{% endif %}>
+        <div class="container">
+            {% if settings.process_steps_eyebrow %}
+                <p class="text-xs font-semibold uppercase tracking-wide break-words {% if settings.process_steps_heading %}mb-3{% else %}mb-8{% endif %}{% if not settings.process_steps_text_color %} text-slate-500{% endif %}">{{ settings.process_steps_eyebrow }}</p>
+            {% endif %}
+            {% include "partials/section_heading.html" with heading=settings.process_steps_heading size="medium" align="left" heading_color=settings.process_steps_text_color heading_id="process-steps-heading" %}
+            {% if settings.process_steps_intro %}
+                <p class="max-w-2xl break-words mb-8{% if settings.process_steps_heading %} -mt-4{% endif %}{% if not settings.process_steps_text_color %} text-slate-600{% endif %}">{{ settings.process_steps_intro }}</p>
+            {% endif %}
+            <ol role="list" class="[counter-reset:step] {% if layout == 'list' %}max-w-3xl flex flex-col gap-content-md{% elif layout == 'alternating' %}flex flex-col gap-section-y md:gap-section-y-md md:[&>li:nth-child(even)>.ps-media]:order-2{% else %}grid grid-cols-1 gap-content-md md:gap-content-lg {% if step_count == 2 %}md:grid-cols-2{% else %}md:grid-cols-3{% endif %} {% if step_count == 2 %}lg:grid-cols-2{% elif step_count == 3 %}lg:grid-cols-3{% elif step_count == 4 %}lg:grid-cols-4{% else %}lg:grid-cols-5{% endif %}{% endif %}">
+                {% include "partials/process_step_item.html" with title=settings.process_steps_step_1_title body=settings.process_steps_step_1_body image=settings.process_steps_step_1_image layout=layout ratio=settings.process_steps_image_ratio show_numbers=settings.process_steps_show_numbers title_tag=title_tag text_color=settings.process_steps_text_color %}
+                {% include "partials/process_step_item.html" with title=settings.process_steps_step_2_title body=settings.process_steps_step_2_body image=settings.process_steps_step_2_image layout=layout ratio=settings.process_steps_image_ratio show_numbers=settings.process_steps_show_numbers title_tag=title_tag text_color=settings.process_steps_text_color %}
+                {% include "partials/process_step_item.html" with title=settings.process_steps_step_3_title body=settings.process_steps_step_3_body image=settings.process_steps_step_3_image layout=layout ratio=settings.process_steps_image_ratio show_numbers=settings.process_steps_show_numbers title_tag=title_tag text_color=settings.process_steps_text_color %}
+                {% include "partials/process_step_item.html" with title=settings.process_steps_step_4_title body=settings.process_steps_step_4_body image=settings.process_steps_step_4_image layout=layout ratio=settings.process_steps_image_ratio show_numbers=settings.process_steps_show_numbers title_tag=title_tag text_color=settings.process_steps_text_color %}
+                {% include "partials/process_step_item.html" with title=settings.process_steps_step_5_title body=settings.process_steps_step_5_body image=settings.process_steps_step_5_image layout=layout ratio=settings.process_steps_image_ratio show_numbers=settings.process_steps_show_numbers title_tag=title_tag text_color=settings.process_steps_text_color %}
+            </ol>
+            {% if settings.process_steps_cta_url %}
+                <div class="mt-10">
+                    {% t "homepage.cta.shop_now" as default_shop_now %}
+                    {% if settings.process_steps_cta_style == 'outline' %}
+                        {% include "partials/cta_button.html" with href=settings.process_steps_cta_url label=settings.process_steps_cta_text|default:default_shop_now outline=True outline_color=settings.process_steps_text_color %}
+                    {% else %}
+                        {% include "partials/cta_button.html" with href=settings.process_steps_cta_url label=settings.process_steps_cta_text|default:default_shop_now style=settings.process_steps_cta_style %}
+                    {% endif %}
+                </div>
+            {% endif %}
+        </div>
+    </section>
+    {% elif request.is_setting_preview or request.COOKIES.preview_theme %}
+    {# Setup placeholder: Theme Editor and theme preview only. Both bypass the page cache, so a live shopper never receives it. #}
+    <section class="container py-12 md:py-16">
+        <div class="border-2 border-dashed border-slate-200 p-8">
+            <div class="h-5 w-1/3 bg-slate-100 rounded mb-8"></div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-content">
+                {% for i in "123" %}
+                <div>
+                    <div class="h-10 w-10 border-2 border-slate-100 mb-4"></div>
+                    <div class="h-4 w-1/2 bg-slate-100 rounded mb-2"></div>
+                    <div class="h-3 w-5/6 bg-slate-100 rounded"></div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        <p class="text-center text-xs text-slate-300 mt-4">{% t "homepage.placeholder.process_steps" %}</p>
+    </section>
+    {% endif %}
+    {% endwith %}{% endwith %}
+{% endif %}

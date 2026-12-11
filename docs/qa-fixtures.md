@@ -1010,6 +1010,61 @@ Exercises: CTA Band on a light background with dark text, a secondary button sty
 
 Exercises: CTA Band toggled on with a line and a button URL but no heading; the setup placeholder renders in the Theme Editor and nothing renders live.
 
+### FX-S32 process-steps-default-row
+
+| Setting | Value |
+| --- | --- |
+| `show_process_steps` | `true` |
+| `process_steps_heading` | `How it works` |
+| `process_steps_intro` | `Three steps from order to your kitchen.` |
+| `process_steps_layout` | `row` |
+| `process_steps_show_numbers` | `true` |
+| `process_steps_step_1_title` .. `_3_title` | three titles, each with a body |
+| `process_steps_cta_url` | `/catalogue/` |
+
+Exercises: Process Steps with the shipped defaults (row, numbers on): heading, intro, three steps without images, and a primary button with the localized label. Three columns from 768px.
+
+### FX-S33 process-steps-list-dark
+
+| Setting | Value |
+| --- | --- |
+| `show_process_steps` | `true` |
+| `process_steps_eyebrow` | `From order to doorstep` |
+| `process_steps_heading` | `How your subscription works` |
+| `process_steps_layout` | `list` |
+| `process_steps_image_ratio` | `landscape` |
+| `process_steps_step_1_image` / `_5_image` | a wide image each |
+| `process_steps_step_2_title` | empty |
+| `process_steps_step_3_title` / `_body` | an 80-character title, a 300-character body |
+| `process_steps_cta_text` / `_url` / `_style` | `Start a subscription`, `/catalogue/`, `outline` |
+| `process_steps_bg_color` / `process_steps_text_color` | `#1E293B` / `#F8FAFC` |
+
+Exercises: Process Steps as a list on a dark background with an eyebrow, landscape thumbnails on two steps, an 80-character title with a 300-character body, and an outline button. Slot 2 is empty, so the numbers run 1 to 4 with no gap.
+
+### FX-S34 process-steps-alternating
+
+| Setting | Value |
+| --- | --- |
+| `show_process_steps` | `true` |
+| `process_steps_layout` | `alternating` |
+| `process_steps_image_ratio` | `landscape` |
+| `process_steps_show_numbers` | `false` |
+| `process_steps_step_1_title` .. `_4_title` | four titles |
+| `process_steps_step_1_image`, `_2_image`, `_4_image` | a wide image each; step 3 has none |
+
+Exercises: Process Steps alternating, no heading, numbers off: four steps, three with images; the image switches sides on even rows from 768px and step 3 has no image, so it renders as text only.
+
+### FX-S35 process-steps-one-step
+
+| Setting | Value |
+| --- | --- |
+| `show_process_steps` | `true` |
+| `process_steps_heading` | `How it works` |
+| `process_steps_step_2_title` | `Pick your set` |
+| `process_steps_step_4_body` | a body with no title |
+
+Exercises: Process Steps toggled on with one titled step and one step with a body but no title; one step is not a process, so the setup placeholder renders in the Theme Editor and nothing renders live.
+
 ## How to seed a dev store
 
 ### Manual, in the dashboard

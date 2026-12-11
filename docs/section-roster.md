@@ -22,9 +22,9 @@ Three inputs shaped this roster:
    / Crave (free D2C-friendly), Impulse / Motion / Prestige (paid).
    Section catalogs across these are the de facto standard for what
    merchants expect to find in a theme editor.
-3. **Spark's existing partials** — 13 homepage sections shipped today
+3. **Spark's existing partials** — 14 homepage sections shipped today
    (hero, featured_product, featured_products, featured_categories,
-   on_sale, promo_banner, image_text, text_block, press_logos, value_props, faq, testimonials, cta_band). See `figma-section-library-plan.md` for the
+   on_sale, promo_banner, image_text, text_block, press_logos, value_props, faq, testimonials, cta_band, process_steps). See `figma-section-library-plan.md` for the
    current "Current Homepage Section Units" table.
 
 ## Naming and conventions
@@ -39,7 +39,7 @@ Three inputs shaped this roster:
 - Each section gets a spec in `docs/section-specs/<name>.md` following
   the [Section Spec Template](./figma-section-library-plan.md#section-spec-template).
 
-## Tier 0 — already shipped (13)
+## Tier 0 — already shipped (14)
 
 | Section | Partial | Status |
 |---|---|---|
@@ -56,8 +56,9 @@ Three inputs shaped this roster:
 | FAQ | `section_faq` | First-pass spec |
 | Testimonials | `section_testimonials` | First-pass spec; merchant-authored quotes, never labelled verified |
 | CTA band | `section_cta_band` | First-pass spec |
+| Process steps | `section_process_steps` | First-pass spec |
 
-## Tier 1 — must-have for D2C parity (4 remaining)
+## Tier 1 — must-have for D2C parity (3 remaining)
 
 These cover the layout patterns that today require either bespoke
 partial work or static HTML in Page content. Each one shows up across
@@ -86,6 +87,12 @@ profile grid", "feature row above the fold on a PDP".
 
 ### 2. `section_process_steps`
 **Purpose:** Numbered sequence with photo + body per step. Technology
+**Status:** Shipped. Spec in [`section-specs/process-steps.md`](./section-specs/process-steps.md);
+the sketch below was built as an optional eyebrow, heading and intro,
+`process_steps_layout` (row, list, alternating), `process_steps_show_numbers`
+(CSS-counted, so empty slots leave no gap), `process_steps_image_ratio`,
+five `process_steps_step_<n>_image` / `_title` / `_body` slots (live with
+two titled steps), an optional button, and background and text colours.
 and process explainers.
 **Pattern:** "Three-stage filtration system", "how the membership
 works in 4 steps", "from order to doorstep".
@@ -404,9 +411,9 @@ closes the most merchant friction fastest is:
 | 7 | Tier 3 on demand | Lookbook, countdown, instagram_feed if merchants ask. |
 | 8 | Commerce primitives — sticky_atc, quick_view, stock_indicator | PDP polish. |
 
-4 remaining Tier-1 + 8 Tier-2 = 12 sections. With variants on
+3 remaining Tier-1 + 8 Tier-2 = 11 sections. With variants on
 existing partials, the total Figma component library lands at roughly
-20 section components plus the 13 already-shipped — call it 33.
+19 section components plus the 14 already-shipped — call it 33.
 
 ## Coverage validation
 

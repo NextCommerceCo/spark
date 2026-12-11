@@ -22,6 +22,7 @@ LOCALIZED_DEFAULT_OVERRIDE_SETTINGS = {
     "membership_detail_text",
     "membership_label",
     "on_sale_header",
+    "process_steps_cta_text",
     "promo_banner_cta_text",
     "promo_banner_heading",
     "recommended_products_header",

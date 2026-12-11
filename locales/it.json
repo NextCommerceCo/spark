@@ -307,7 +307,8 @@
             "value_props": "Value Props - Settings > Homepage > Value Props",
             "faq": "FAQ - Settings > Homepage > FAQ",
             "testimonials": "Testimonials - Settings > Homepage > Testimonials",
-            "cta_band": "CTA Band - Settings > Homepage > CTA Band"
+            "cta_band": "CTA Band - Settings > Homepage > CTA Band",
+            "process_steps": "Process Steps - Settings > Homepage > Process Steps"
         },
         "testimonials": {
             "list_label": "Customer quotes",

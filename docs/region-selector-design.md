@@ -22,13 +22,13 @@ One control that sets country, language, and currency together by posting to `co
 
 ## Proposed shape
 
-- **Rendering rule:** only when `storefront_geos|length > 1`. Otherwise the footer's separate currency and language selects stay as they are.
-- **Markup:** a `<details>` disclosure. The summary shows the active market as text ("United Kingdom · GBP"), and the panel lists every market as a submit button inside one form, each button carrying `name`/`value` pairs through a small hidden-field set per market. No flag images, no icon font, no JavaScript needed to submit.
+- **Rendering rule:** only when `storefront_geos|length > 1`. Otherwise the footer's separate currency and language selects stay as they are. With two or more markets the footer's currency and language selects never render, whatever the placement, because the selector replaces them: the footer gates them on `currencies|length > 1` and `languages_active_storefront|length > 1` today, and gains a `storefront_geos|length < 2` condition. `none` therefore means no market switcher at all; shoppers keep the market the platform assigns.
+- **Markup:** a `<details>` disclosure. The summary shows the active market as text ("United Kingdom · GBP"), and the panel lists every market as its own small form: hidden `country`, `language` and `currency` fields for that market and one submit button. No flag images, no icon font, no JavaScript needed to submit.
 - **Form:** `method="post"` to `{% url 'core:set-storefront' %}` with `{% csrf_token %}` and `next`. One form per market (a few markets at most) keeps each submit self-contained; the active market is marked `aria-current="true"`.
 - **Placement setting:** `region_selector_placement` in Navigation: `header`, `footer`, `both`, `none` (default `footer`, so headers do not change on update). In the header it sits beside the account and cart icons and collapses into the mobile menu below `md`.
-- **CSRF:** the form submits natively, so a submit listener runs. The listener holds the submit until the `/csrf/` refresh has resolved (`spark-platform.js` gains a promise for it), retries the refresh once if it failed, and then submits. Without JavaScript the cached token is used as today.
+- **CSRF:** the form submits natively, so a submit listener runs. The listener holds the submit until the `/csrf/` refresh has settled, retries the refresh once if it failed, and then calls `form.submit()`; each market's values are hidden fields of its own form, so nothing depends on the clicked button. `refreshCSRF()` today catches every error and always resolves, so it must change to resolve `true` after it rewrites the tokens and `false` when the fetch or JSON parse fails, and `spark-platform.js` keeps that promise for the listener to await. Without JavaScript the cached token is used as today.
 - **Cleanup:** remove `initStorefrontSwitcher()` and give the existing footer forms ids so the platform script's auto-submit handlers match, or drop those handlers in favour of the inline submit; pick one in the build PR.
-- **Accessibility:** the summary names the control ("Country and currency"), the panel is a list of buttons, focus returns to the summary on Escape, and the disclosure closes on outside click.
+- **Accessibility:** the summary names the control ("Country, language and currency", since a market change can switch the page language) while showing the active market as visible text, the panel is a list of buttons, focus returns to the summary on Escape, and the disclosure closes on outside click.
 
 ## Verification plan
 
@@ -36,10 +36,12 @@ One control that sets country, language, and currency together by posting to `co
 - Choosing a market: one POST to `core:set-storefront`, the page reloads at the same path in the new language, prices show the new currency, and the summary shows the new market.
 - Cached page with a stale token: the submit waits for the refresh and succeeds.
 - A store with one market: the selector does not render and the footer selects remain.
+- A store with two or more markets: the footer currency and language selects do not render with any placement, and `none` shows no switcher.
+- `/csrf/` failing once: the listener retries, then submits; failing twice: it submits with the cached token.
 
 ## Approvals needed before building
 
-- Agreement with this shape: `<details>` and buttons, default placement `footer`, removal of the dead `initStorefrontSwitcher()`.
+- Agreement with this shape: `<details>` and one form per market, default placement `footer`, the footer currency and language selects hidden on stores with two or more markets (so `none` removes market switching), and removal of the dead `initStorefrontSwitcher()`.
 - A test store with two or more markets configured, if the current one has fewer.
 
 ## Effort

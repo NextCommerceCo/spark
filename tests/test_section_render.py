@@ -156,5 +156,36 @@ class TestimonialsLayout(SectionRenderTestCase):
                 self.assertEqual(html.count('fill="none"'), 3)
 
 
+class CtaBandRender(SectionRenderTestCase):
+    def settings(self, **values):
+        base = {"show_cta_band": True, "cta_band_heading": "Ready when you are",
+                "cta_band_cta_text": "Shop the range", "cta_band_cta_url": "/shop/"}
+        base.update(values)
+        return base
+
+    def test_heading_of_only_spaces_renders_nothing_live(self):
+        html = self.render("section_cta_band.html", self.settings(cta_band_heading="   "))
+        self.assertNotIn("<section", html)
+
+    def test_overlay_opacity_over_a_background_image(self):
+        for saved, expected in ((0, "opacity: 0;"), ("0.0%", "opacity: 0.0%;"), ("60%", "opacity: 60%;"),
+                                (None, "opacity: 40%;")):
+            with self.subTest(saved=saved):
+                html = self.render("section_cta_band.html", self.settings(
+                    cta_band_bg_image="/band.jpg", cta_band_overlay_opacity=saved))
+                self.assertIn(expected, html)
+
+    def test_no_overlay_without_a_background_image(self):
+        html = self.render("section_cta_band.html", self.settings(cta_band_overlay_opacity="60%"))
+        self.assertNotIn("opacity:", html)
+
+    def test_button_text_without_a_url_renders_no_button(self):
+        html = self.render("section_cta_band.html", self.settings(cta_band_cta_url=""))
+        self.assertIn("Ready when you are", html)
+        self.assertNotIn('class="btn', html)
+        html = self.render("section_cta_band.html", self.settings())
+        self.assertIn('href="/shop/"', html)
+
+
 if __name__ == "__main__":
     unittest.main()

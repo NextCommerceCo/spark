@@ -934,8 +934,8 @@ Exercises: Testimonials as cards with a large centred heading: two quotes in slo
 | --- | --- |
 | `show_testimonials` | `true` |
 | `testimonials_heading` | `What customers say` |
-| `testimonials_item_1_author` / `_2_author` | `names, and a `5` rating on item 1` |
-| `every `testimonials_item_<n>_quote` | empty |
+| `testimonials_item_1_author` / `_2_author` | `Sam R.` / `Alex P.`, and a `5` rating on item 1 |
+| every `testimonials_item_<n>_quote` | empty |
 
 Exercises: Testimonials toggled on with a heading and names and ratings but no quotes; the setup placeholder renders in the Theme Editor and nothing renders live.
 
@@ -992,10 +992,9 @@ Exercises: CTA Band centred over a background image with a 60% slate overlay, a 
 | `cta_band_align` | `left` |
 | `cta_band_bg_color` | `#F1F5F9` |
 | `cta_band_text_color` | `#1E293B` |
-| `cta_band_bg_image` | a wide background image |
-| `cta_band_overlay_opacity` | `0` |
+| `cta_band_bg_image` | empty |
 
-Exercises: CTA Band on a light background with dark text, a secondary button style, button text but no URL (so no button renders), and a background image with overlay opacity 0, so the image shows uncovered.
+Exercises: CTA Band on a light background with dark text, a secondary button style, button text but no URL (so no button renders), and no background image, so the light background colour shows. The overlay at opacity 0 over an image is covered by the CTA Band render tests.
 
 ### FX-S31 cta-band-no-heading
 

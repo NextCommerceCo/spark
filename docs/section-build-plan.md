@@ -1,13 +1,12 @@
 # Tier 1 Section Build Plan
 
-Ordered scope for the Tier 1 homepage section partials that are still
+Ordered scope for the Tier 1 homepage section partials that were
 `unshipped` in the [section roster](section-roster.md), plus two commerce
-components that sit outside the roster. Each section ships as its own branch
-and PR, in the order below.
+components that sit outside the roster. Each section shipped as its own
+branch and PR, in the order below.
 
-Status: Wave 1 (rows 1-5) shipped in Spark 1.7.0. Wave 2 (rows 6-7) waits
-for the Theme Editor checkpoint below. Built: `section_process_steps` (6),
-`section_comparison_table` (7).
+Status: Wave 1 (rows 1-5) shipped in Spark 1.7.0 and Wave 2 (rows 6-7) in
+Spark 1.8.0.
 
 ## Ground rules every section follows
 
@@ -114,20 +113,20 @@ section_cta_band           (new, 5)
 Lowest risk and broadest use first. Effort: S is under a day, M is one to two
 days, each including spec, fixtures, and screenshots.
 
-Two waves. The seven sections add about 200 settings to the Homepage group,
-which has 88 today, so the second wave waits for a Theme Editor usability
-check on the first.
+Two waves. The seven sections took the Homepage group from 88 settings to
+289, so the second wave waited for a Theme Editor usability check on the
+first.
 
 - **Before the waves:** the Hero and Featured Categories overlay-opacity fix
   (#92) and the Hero and Promo Banner heading-colour fix (#93), both off
-  `main`.
-- **Wave 1 (rows 1-5), Spark 1.7.0.** Cut the release once all five are
-  merged.
-- **Checkpoint.** Open the Theme Editor on the keer dev theme with all five
-  sections on and judge the Homepage group: length, grouping, labels. Change
-  the Wave 2 specs before building them if it reads badly.
-- **Wave 2 (rows 6-7).** Comparison Table was cut from eight rows to six
-  (43 fields to 35) to keep the Homepage group shorter.
+  `main`, shipped in Spark 1.7.0.
+- **Wave 1 (rows 1-5), Spark 1.7.0.** Released once all five had merged.
+- **Checkpoint.** The Theme Editor on a dev theme with every section on,
+  judged for length, grouping and labels. Saved values survived a reload.
+  The Homepage group reads dense at 289 settings; splitting it into smaller
+  menus is a follow-up.
+- **Wave 2 (rows 6-7), Spark 1.8.0.** Comparison Table was cut from eight
+  rows to six (43 fields to 35) to keep the Homepage group shorter.
 
 | # | Section | Effort | Why this position |
 | --- | --- | --- | --- |

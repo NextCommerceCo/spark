@@ -98,6 +98,13 @@
                 "type": "checkbox",
                 "default": false,
                 "help_text": "Display a numbered sequence such as How it works. The section shows once two steps have titles."
+            },
+            {
+                "name": "show_comparison_table",
+                "label": "Show Comparison Table",
+                "type": "checkbox",
+                "default": false,
+                "help_text": "Display a feature table comparing your product with the alternatives. The section shows once two columns and one row have labels."
             }
         ],
         "Hero": [
@@ -2357,6 +2364,259 @@
                 "label": "Text Color",
                 "type": "color",
                 "help_text": "Heading, step, and number color. Leave blank for the theme default."
+            }
+        ],
+        "Comparison Table": [
+            {
+                "name": "comparison_table_heading",
+                "label": "Heading",
+                "type": "text",
+                "max_length": 80,
+                "help_text": "Optional section heading, such as How we compare."
+            },
+            {
+                "name": "comparison_table_intro",
+                "label": "Intro",
+                "type": "text",
+                "max_length": 250,
+                "help_text": "Optional line under the heading."
+            },
+            {
+                "name": "comparison_table_column_1_label",
+                "label": "Column 1 Label",
+                "type": "text",
+                "max_length": 40,
+                "help_text": "A column shows only with a label. The table needs at least two, such as your brand and the alternative."
+            },
+            {
+                "name": "comparison_table_column_2_label",
+                "label": "Column 2 Label",
+                "type": "text",
+                "max_length": 40
+            },
+            {
+                "name": "comparison_table_column_3_label",
+                "label": "Column 3 Label",
+                "type": "text",
+                "max_length": 40
+            },
+            {
+                "name": "comparison_table_highlight",
+                "label": "Highlighted Column",
+                "type": "select",
+                "options": [
+                    {
+                        "name": "None",
+                        "value": "none"
+                    },
+                    {
+                        "name": "Column 1",
+                        "value": "1"
+                    },
+                    {
+                        "name": "Column 2",
+                        "value": "2"
+                    },
+                    {
+                        "name": "Column 3",
+                        "value": "3"
+                    }
+                ],
+                "default": "none",
+                "help_text": "Tints one column and gives it a top border."
+            },
+            {
+                "name": "comparison_table_row_1_label",
+                "label": "Row 1 Label",
+                "type": "text",
+                "max_length": 80,
+                "help_text": "A row shows only with a label."
+            },
+            {
+                "name": "comparison_table_row_1_col_1",
+                "label": "Row 1 Column 1",
+                "type": "text",
+                "max_length": 40,
+                "help_text": "Type yes for a check, no for a cross, or short text such as 2 years."
+            },
+            {
+                "name": "comparison_table_row_1_col_2",
+                "label": "Row 1 Column 2",
+                "type": "text",
+                "max_length": 40
+            },
+            {
+                "name": "comparison_table_row_1_col_3",
+                "label": "Row 1 Column 3",
+                "type": "text",
+                "max_length": 40
+            },
+            {
+                "name": "comparison_table_row_2_label",
+                "label": "Row 2 Label",
+                "type": "text",
+                "max_length": 80
+            },
+            {
+                "name": "comparison_table_row_2_col_1",
+                "label": "Row 2 Column 1",
+                "type": "text",
+                "max_length": 40
+            },
+            {
+                "name": "comparison_table_row_2_col_2",
+                "label": "Row 2 Column 2",
+                "type": "text",
+                "max_length": 40
+            },
+            {
+                "name": "comparison_table_row_2_col_3",
+                "label": "Row 2 Column 3",
+                "type": "text",
+                "max_length": 40
+            },
+            {
+                "name": "comparison_table_row_3_label",
+                "label": "Row 3 Label",
+                "type": "text",
+                "max_length": 80
+            },
+            {
+                "name": "comparison_table_row_3_col_1",
+                "label": "Row 3 Column 1",
+                "type": "text",
+                "max_length": 40
+            },
+            {
+                "name": "comparison_table_row_3_col_2",
+                "label": "Row 3 Column 2",
+                "type": "text",
+                "max_length": 40
+            },
+            {
+                "name": "comparison_table_row_3_col_3",
+                "label": "Row 3 Column 3",
+                "type": "text",
+                "max_length": 40
+            },
+            {
+                "name": "comparison_table_row_4_label",
+                "label": "Row 4 Label",
+                "type": "text",
+                "max_length": 80
+            },
+            {
+                "name": "comparison_table_row_4_col_1",
+                "label": "Row 4 Column 1",
+                "type": "text",
+                "max_length": 40
+            },
+            {
+                "name": "comparison_table_row_4_col_2",
+                "label": "Row 4 Column 2",
+                "type": "text",
+                "max_length": 40
+            },
+            {
+                "name": "comparison_table_row_4_col_3",
+                "label": "Row 4 Column 3",
+                "type": "text",
+                "max_length": 40
+            },
+            {
+                "name": "comparison_table_row_5_label",
+                "label": "Row 5 Label",
+                "type": "text",
+                "max_length": 80
+            },
+            {
+                "name": "comparison_table_row_5_col_1",
+                "label": "Row 5 Column 1",
+                "type": "text",
+                "max_length": 40
+            },
+            {
+                "name": "comparison_table_row_5_col_2",
+                "label": "Row 5 Column 2",
+                "type": "text",
+                "max_length": 40
+            },
+            {
+                "name": "comparison_table_row_5_col_3",
+                "label": "Row 5 Column 3",
+                "type": "text",
+                "max_length": 40
+            },
+            {
+                "name": "comparison_table_row_6_label",
+                "label": "Row 6 Label",
+                "type": "text",
+                "max_length": 80
+            },
+            {
+                "name": "comparison_table_row_6_col_1",
+                "label": "Row 6 Column 1",
+                "type": "text",
+                "max_length": 40
+            },
+            {
+                "name": "comparison_table_row_6_col_2",
+                "label": "Row 6 Column 2",
+                "type": "text",
+                "max_length": 40
+            },
+            {
+                "name": "comparison_table_row_6_col_3",
+                "label": "Row 6 Column 3",
+                "type": "text",
+                "max_length": 40
+            },
+            {
+                "name": "comparison_table_cta_text",
+                "label": "Button Text",
+                "type": "text",
+                "max_length": 40,
+                "help_text": "Leave blank to use the localized default."
+            },
+            {
+                "name": "comparison_table_cta_url",
+                "label": "Button URL",
+                "type": "url",
+                "help_text": "Where the button links to (e.g. /catalogue/). Leave blank to hide the button.",
+                "max_length": 500
+            },
+            {
+                "name": "comparison_table_cta_style",
+                "label": "Button Style",
+                "type": "select",
+                "options": [
+                    {
+                        "name": "Primary",
+                        "value": "primary"
+                    },
+                    {
+                        "name": "Secondary",
+                        "value": "secondary"
+                    },
+                    {
+                        "name": "Outline",
+                        "value": "outline"
+                    }
+                ],
+                "default": "primary",
+                "help_text": "Primary fills with your primary color, Secondary is a quiet bordered button, Outline follows the section text color."
+            },
+            {
+                "name": "comparison_table_bg_color",
+                "label": "Background Color",
+                "type": "color",
+                "help_text": "Section background. Leave blank for the page background."
+            },
+            {
+                "name": "comparison_table_text_color",
+                "label": "Text Color",
+                "type": "color",
+                "help_text": "Heading, table, and rule color. Set it whenever the background is dark. Leave blank for the theme default."
             }
         ],
         "Custom CSS": [

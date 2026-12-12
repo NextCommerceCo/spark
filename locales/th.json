@@ -308,11 +308,17 @@
             "faq": "FAQ - Settings > Homepage > FAQ",
             "testimonials": "Testimonials - Settings > Homepage > Testimonials",
             "cta_band": "CTA Band - Settings > Homepage > CTA Band",
-            "process_steps": "Process Steps - Settings > Homepage > Process Steps"
+            "process_steps": "Process Steps - Settings > Homepage > Process Steps",
+            "comparison_table": "Comparison Table - Settings > Homepage > Comparison Table"
         },
         "testimonials": {
             "list_label": "Customer quotes",
             "rating": "Rated {{ rating }} out of 5"
+        },
+        "comparison_table": {
+            "label": "การเปรียบเทียบ",
+            "yes": "รวมอยู่ด้วย",
+            "no": "ไม่รวม"
         }
     }
 }

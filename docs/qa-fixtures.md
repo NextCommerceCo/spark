@@ -1064,6 +1064,61 @@ Exercises: Process Steps alternating, no heading, numbers off: four steps, three
 
 Exercises: Process Steps toggled on with one titled step and one step with a body but no title; one step is not a process, so the setup placeholder renders in the Theme Editor and nothing renders live.
 
+### FX-S36 comparison-table-two-columns
+
+| Setting | Value |
+| --- | --- |
+| `show_comparison_table` | `true` |
+| `comparison_table_heading` | `How we compare` |
+| `comparison_table_column_1_label` / `_2_label` | `Keer` / `Typical brands` |
+| `comparison_table_highlight` | `1` |
+| `comparison_table_row_1_label` .. `_5_label` | five rows; values `yes`, `no`, `10 years`, `1 year` |
+| `comparison_table_cta_url` | `/catalogue/` |
+
+Exercises: Comparison Table with two columns, the first highlighted, five rows mixing yes, no and text values, and a primary button with the localized label. Fits 375px without scrolling.
+
+### FX-S37 comparison-table-three-columns-dark
+
+| Setting | Value |
+| --- | --- |
+| `show_comparison_table` | `true` |
+| `comparison_table_heading` | `Keer against the usual options` |
+| `comparison_table_intro` | a 250-character line |
+| `comparison_table_column_1_label` .. `_3_label` | three labels |
+| `comparison_table_highlight` | `2` |
+| `comparison_table_row_1_label` | an 80-character label with a 40-character value |
+| `comparison_table_row_2_label` .. `_6_label` | `five more rows` |
+| `comparison_table_cta_text` / `_url` / `_style` | `Compare sets`, `/catalogue/`, `secondary` |
+| `comparison_table_bg_color` / `comparison_table_text_color` | `#1E293B` / `#F8FAFC` |
+
+Exercises: Comparison Table with three columns, six rows, column 2 highlighted, on a dark background with light text: an 80-character row label, 40-character values and a 250-character intro. At 375px the table scrolls inside its own box. Secondary button.
+
+### FX-S38 comparison-table-gaps
+
+| Setting | Value |
+| --- | --- |
+| `show_comparison_table` | `true` |
+| `comparison_table_heading` | empty |
+| `comparison_table_column_2_label` | three spaces |
+| `comparison_table_highlight` | `2` |
+| `comparison_table_row_1_col_1` .. `_col_3` | `YES`, `yes`, ` No ` |
+| `comparison_table_row_2_label` | three spaces |
+| `comparison_table_row_3_col_3` | empty |
+| `comparison_table_row_6_label` | `Colours` |
+
+Exercises: Comparison Table without a heading: column 2 and row 2 labels are only spaces, so that column and row are skipped and the highlight (column 2) shows nowhere. Values in mixed case and with spaces still read as yes and no; an empty value renders an empty cell. No button.
+
+### FX-S39 comparison-table-one-column
+
+| Setting | Value |
+| --- | --- |
+| `show_comparison_table` | `true` |
+| `comparison_table_heading` | `How we compare` |
+| `comparison_table_column_1_label` | `Keer` |
+| `comparison_table_row_1_label` | `Dishwasher safe` |
+
+Exercises: Comparison Table toggled on with one column label and one row: a comparison needs two columns, so the setup placeholder renders in the Theme Editor and nothing renders live.
+
 ## How to seed a dev store
 
 ### Manual, in the dashboard

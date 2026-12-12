@@ -151,6 +151,15 @@
         border-radius: var(--control-radius, 0.25rem);
         transition: opacity 150ms ease-out;
         cursor: pointer;
+        max-width: 100%;
+        text-align: center;
+        overflow-wrap: break-word;
+    }
+
+    @media (max-width: 767px) {
+        .btn {
+            min-height: 2.75rem;
+        }
     }
 
     .btn:hover {

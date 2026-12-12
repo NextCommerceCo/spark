@@ -5,10 +5,9 @@ Ordered scope for the Tier 1 homepage section partials that are still
 components that sit outside the roster. Each section ships as its own branch
 and PR, in the order below.
 
-Status: in build, one PR per section, stacked in the order below. Shipped:
-`section_press_logos` (1), `section_value_props` (2), `section_faq` (3),
-`section_testimonials` (4), `section_cta_band` (5),
-`section_process_steps` (6), `section_comparison_table` (7).
+Status: Wave 1 (rows 1-5) shipped in Spark 1.7.0. Wave 2 (rows 6-7) waits
+for the Theme Editor checkpoint below. Built: `section_process_steps` (6),
+`section_comparison_table` (7).
 
 ## Ground rules every section follows
 
@@ -36,8 +35,9 @@ listed once so the per-section entries only state what differs.
   colour when set, existing class otherwise); existing callers are unchanged.
 - **CTA style.** New sections use the single three-way `*_cta_style` select
   (`primary`, `secondary`, `outline`) that Image with Text introduced. This
-  settles the open question in `image-text.md`; the six older sections keep
-  their `*_cta_style` + `*_cta_outline` pair until a separate migration.
+  settles the open question in `image-text.md`; the four older sections with
+  CTAs (Hero, Featured Product, Featured Products, Promo Banner) keep their
+  `*_cta_style` + `*_cta_outline` pair until a separate migration.
 - **Colours.** `*_bg_color` and `*_text_color`, applied only when set, with
   the heading carrying the text colour inline (the Image with Text pattern).
 - **Live vs placeholder.** A section goes live only when it has the content
@@ -51,8 +51,13 @@ listed once so the per-section entries only state what differs.
   `tests/test_localization_contracts.py`.
 - **Ranges.** Every `range` setting carries `min`, `max`, a positive `step`,
   and `unit` (empty for counts); `scripts/check-settings-parity.py` rejects
-  one without a step. The platform appends the unit to the stored value, so a
-  template never appends it again.
+  one without a step. The platform appends the unit when it renders the
+  page, to the bare number in `settings_data.json` and to a Theme Editor save
+  alike (a save stores a float, so 30 can render as `30.0%`). A template
+  therefore never appends the unit again, writes `|default` fallbacks with the
+  unit, and handles `0` itself: the platform skips falsy values, so `0`
+  arrives without its unit. `tests/test_range_settings.py` (#92) enforces
+  this.
 - **Alignment.** `DESIGN.md` reserves centred text for empty states and the
   footer. New sections default to `left`; `center` stays an option.
 - **Repeated items are numbered slots.** Spark has no repeating blocks and no
@@ -74,7 +79,11 @@ listed once so the per-section entries only state what differs.
 - **No JavaScript unless stated.** Every section below except the two
   commerce components is server-rendered DTL and CSS.
 - **Gates.** `make verify-theme` green; desktop 1440, tablet 768, and mobile
-  375 and 390 screenshots of the live and placeholder states in the PR.
+  375 and 390 screenshots of the live and placeholder states in the PR. A PR
+  that adds a setting type Spark has not used before, or reads an existing
+  type a new way, also confirms it on the keer dev theme after one real Theme
+  Editor save: pull `configs/settings_data.json` into scratch and check the
+  rendered value, since the platform cleans values at render time.
 
 ## Homepage order
 
@@ -103,7 +112,22 @@ section_cta_band           (new, 5)
 ## Build order
 
 Lowest risk and broadest use first. Effort: S is under a day, M is one to two
-days, L is more, each including spec, fixtures, and screenshots.
+days, each including spec, fixtures, and screenshots.
+
+Two waves. The seven sections add about 200 settings to the Homepage group,
+which has 88 today, so the second wave waits for a Theme Editor usability
+check on the first.
+
+- **Before the waves:** the Hero and Featured Categories overlay-opacity fix
+  (#92) and the Hero and Promo Banner heading-colour fix (#93), both off
+  `main`.
+- **Wave 1 (rows 1-5), Spark 1.7.0.** Cut the release once all five are
+  merged.
+- **Checkpoint.** Open the Theme Editor on the keer dev theme with all five
+  sections on and judge the Homepage group: length, grouping, labels. Change
+  the Wave 2 specs before building them if it reads badly.
+- **Wave 2 (rows 6-7).** Comparison Table has about 43 fields; depending on
+  the checkpoint it drops to five or six rows or is deferred.
 
 | # | Section | Effort | Why this position |
 | --- | --- | --- | --- |
@@ -114,8 +138,9 @@ days, L is more, each including spec, fixtures, and screenshots.
 | 5 | `section_cta_band` | S | Closing CTA and guarantee band; reuses the Promo Banner shape. |
 | 6 | `section_process_steps` | M | Explainer layout with three layouts. |
 | 7 | `section_comparison_table` | M | Largest setting count and the hardest mobile layout. |
-| 8 | Bundle builder | L | Commerce component; separate scope below. |
-| 9 | Country/region selector | M | Commerce chrome; separate scope below. |
+
+The bundle builder and the country/region selector are not in this queue;
+see "Tracked separately" below.
 
 ### 1. `section_press_logos`
 
@@ -324,12 +349,15 @@ instances.
 **Matches** Text Block (heading, colours) and the shared table styles added
 for page content in #85.
 
-## Commerce components (separately scoped)
+## Tracked separately: commerce components
 
-These change cart behaviour, so each gets its own design note and review
-before any code, and each is a component rather than a homepage section.
+These change cart behaviour or site chrome and follow different rules (JS,
+GraphQL cart mutations, CSRF, the cart drawer), so neither is sequenced behind
+the homepage sections. Each gets its own issue, design note, and review before
+any code, and each is a component rather than a homepage section. The scope
+below is the starting point for those issues.
 
-### 8. Bundle builder (mix and match)
+### Bundle builder (mix and match)
 
 **What it is.** A shopper picks N items from a set of products (any mix of
 flavours, kits, or colours) and adds them to the cart together. This is a
@@ -367,7 +395,7 @@ grouping).
 **Design note:** [`bundle-builder-design.md`](./bundle-builder-design.md) answers the open
 questions above and proposes the build; it waits for review before any code.
 
-### 9. Country/region selector
+### Country/region selector
 
 **What it is.** A combined country, language, and currency switcher that posts
 to `core:set-storefront` using the `storefront_geos` global. **Commerce
@@ -391,32 +419,33 @@ must submit through a path that runs its own handler (the footer's
 
 **Effort.** M.
 
-## Skills and import updates per PR
+## Skills and import updates per release
 
-Each section PR is paired with a small PR in the companion repos once the
-Spark PR is approved:
+Section PRs stay self-contained. The companion repos change once per Spark
+release, after the release tag exists, so the public roster never lists a
+section as `shipped` before a tagged Spark has it:
 
-- `NextCommerceCo/skills`: `next-theme-figma/references/spark-section-roster.json`
-  flips the family rows from `unshipped` to `shipped` (tier 0, Spark version
-  bumped), then `render-roster --write` regenerates the markdown twin. For
-  Value Props, `section_benefit_grid` leaves the alternates list because it is
-  folded in.
-- `next-theme-import` crosswalk: method hints move from `build` to `adapt`
-  with a note naming the Spark settings, for `collapsible-content` (FAQ) and
-  `multicolumn` (Value Props). `email-signup-banner` and `newsletter` stay on
-  `bottomcta` but keep `build`: a newsletter form is not a CTA band.
+- `NextCommerceCo/skills`: one PR flips the wave's roster rows in
+  `next-theme-figma/references/spark-section-roster.json` from `unshipped` to
+  `shipped` (tier 0), sets the Spark version, bumps the skill version, and
+  runs `render-roster --write` for the markdown twin. `section_benefit_grid`
+  leaves the alternates list because Value Props absorbs it.
+- `next-theme-import` crosswalk: one PR moves the method hints from `build`
+  to `adapt` with a note naming the Spark settings, for `collapsible-content`
+  (FAQ) and `multicolumn` (Value Props). `email-signup-banner` and
+  `newsletter` stay on `bottomcta` but keep `build`: a newsletter form is not
+  a CTA band.
 
-## Found while planning
+## Fixed before the waves
 
-- Hero overlay opacity: `section_hero.html` appends `%` to
-  `homepage_hero_overlay_opacity`, which the platform already stores with its
-  unit, so a saved 30 renders `opacity: 30%%`. Browsers drop the declaration
-  and the overlay colour renders fully opaque. Featured Categories' overlay
-  has the same pattern. Read from the platform's setting cleaner; confirm on
-  a store after a Theme Editor save, then fix separately.
+- Overlay opacity (#92): Hero and Featured Categories appended `%` to a
+  `range` value the platform had already rendered with its unit, so the page
+  served `opacity: 30%%`, which browsers drop, and the overlay drew solid.
+- Heading colour (#93): Hero and Promo Banner set the text colour on the
+  container, but the global heading colour overrides it on the heading.
 
 ## Out of scope
 
 Tier 2 and 3 sections, `section_specs_table` and `section_promo_banner_2col`
 (Tier 1 but narrower), section instances, per-product section content, and
-any change to the six older sections' CTA settings.
+any change to the four older sections' CTA settings.

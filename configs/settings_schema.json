@@ -315,6 +315,16 @@
                 "help_text": "Display the hero button as an outline button."
             }
         ],
+        "Custom CSS": [
+            {
+                "name": "home_page_css",
+                "label": "Homepage Custom CSS",
+                "type": "css",
+                "help_text": "Add CSS styles that only load on the homepage."
+            }
+        ]
+    },
+    "Homepage Products": {
         "Featured Product": [
             {
                 "name": "featured_product",
@@ -614,72 +624,6 @@
                 "help_text": "Optional background color for product cards in this section."
             }
         ],
-        "Promo Banner": [
-            {
-                "name": "promo_banner_heading",
-                "label": "Heading",
-                "type": "text",
-                "help_text": "Large heading text on the promo banner. Leave blank to use the localized default.",
-                "max_length": 100
-            },
-            {
-                "name": "promo_banner_subheading",
-                "label": "Subheading",
-                "type": "text",
-                "help_text": "Smaller supporting text below the heading.",
-                "max_length": 200
-            },
-            {
-                "name": "promo_banner_cta_text",
-                "label": "Button Text",
-                "type": "text",
-                "help_text": "Optional button text shown in the promo banner. Leave blank to use the localized default.",
-                "max_length": 50
-            },
-            {
-                "name": "promo_banner_cta_url",
-                "label": "Button URL",
-                "type": "url",
-                "help_text": "Where the button links to (e.g. /catalogue/).",
-                "max_length": 500
-            },
-            {
-                "name": "promo_banner_bg_color",
-                "label": "Background Color",
-                "type": "color",
-                "help_text": "Banner background color. Leave blank to use your store's primary color."
-            },
-            {
-                "name": "promo_banner_text_color",
-                "label": "Text Color",
-                "type": "color",
-                "help_text": "Banner text and button color. Leave blank for white."
-            },
-            {
-                "name": "promo_banner_cta_style",
-                "label": "Button Color",
-                "type": "select",
-                "options": [
-                    {
-                        "name": "Primary",
-                        "value": "primary"
-                    },
-                    {
-                        "name": "Accent",
-                        "value": "accent"
-                    }
-                ],
-                "default": "primary",
-                "help_text": "Button color from store branding when outline style is disabled."
-            },
-            {
-                "name": "promo_banner_cta_outline",
-                "label": "Use Outline Button Style",
-                "type": "checkbox",
-                "default": true,
-                "help_text": "Display the promo banner button as an outline button using the banner text color."
-            }
-        ],
         "Featured Categories": [
             {
                 "name": "featured_categories",
@@ -776,7 +720,9 @@
                 "type": "color",
                 "help_text": "Text color for category tile labels. Leave blank for white."
             }
-        ],
+        ]
+    },
+    "Homepage Content": {
         "Image with Text": [
             {
                 "name": "image_text_image",
@@ -973,154 +919,6 @@
                 "label": "Text Color",
                 "type": "color",
                 "help_text": "Eyebrow, heading, and body color. Leave blank for the theme defaults."
-            }
-        ],
-        "Press Logos": [
-            {
-                "name": "press_logos_heading",
-                "label": "Heading",
-                "type": "text",
-                "help_text": "Optional small label above the logos, such as \"As seen in\". Leave blank for no label.",
-                "max_length": 60
-            },
-            {
-                "name": "press_logos_logo_1_image",
-                "label": "Logo 1",
-                "type": "image_picker",
-                "help_text": "Publication logo. A transparent PNG or SVG works best. The logo shows once it has an image."
-            },
-            {
-                "name": "press_logos_logo_1_alt",
-                "label": "Logo 1 Name",
-                "type": "text",
-                "help_text": "Publication name, used as the image's alt text. Needed for the logo to link.",
-                "max_length": 80
-            },
-            {
-                "name": "press_logos_logo_1_url",
-                "label": "Logo 1 Link",
-                "type": "url",
-                "help_text": "Optional link to the article. The logo links only when it also has a name.",
-                "max_length": 500
-            },
-            {
-                "name": "press_logos_logo_2_image",
-                "label": "Logo 2",
-                "type": "image_picker",
-                "help_text": "Publication logo. Leave blank to skip this slot."
-            },
-            {
-                "name": "press_logos_logo_2_alt",
-                "label": "Logo 2 Name",
-                "type": "text",
-                "help_text": "Publication name, used as the image's alt text. Needed for the logo to link.",
-                "max_length": 80
-            },
-            {
-                "name": "press_logos_logo_2_url",
-                "label": "Logo 2 Link",
-                "type": "url",
-                "help_text": "Optional link to the article. The logo links only when it also has a name.",
-                "max_length": 500
-            },
-            {
-                "name": "press_logos_logo_3_image",
-                "label": "Logo 3",
-                "type": "image_picker",
-                "help_text": "Publication logo. Leave blank to skip this slot."
-            },
-            {
-                "name": "press_logos_logo_3_alt",
-                "label": "Logo 3 Name",
-                "type": "text",
-                "help_text": "Publication name, used as the image's alt text. Needed for the logo to link.",
-                "max_length": 80
-            },
-            {
-                "name": "press_logos_logo_3_url",
-                "label": "Logo 3 Link",
-                "type": "url",
-                "help_text": "Optional link to the article. The logo links only when it also has a name.",
-                "max_length": 500
-            },
-            {
-                "name": "press_logos_logo_4_image",
-                "label": "Logo 4",
-                "type": "image_picker",
-                "help_text": "Publication logo. Leave blank to skip this slot."
-            },
-            {
-                "name": "press_logos_logo_4_alt",
-                "label": "Logo 4 Name",
-                "type": "text",
-                "help_text": "Publication name, used as the image's alt text. Needed for the logo to link.",
-                "max_length": 80
-            },
-            {
-                "name": "press_logos_logo_4_url",
-                "label": "Logo 4 Link",
-                "type": "url",
-                "help_text": "Optional link to the article. The logo links only when it also has a name.",
-                "max_length": 500
-            },
-            {
-                "name": "press_logos_logo_5_image",
-                "label": "Logo 5",
-                "type": "image_picker",
-                "help_text": "Publication logo. Leave blank to skip this slot."
-            },
-            {
-                "name": "press_logos_logo_5_alt",
-                "label": "Logo 5 Name",
-                "type": "text",
-                "help_text": "Publication name, used as the image's alt text. Needed for the logo to link.",
-                "max_length": 80
-            },
-            {
-                "name": "press_logos_logo_5_url",
-                "label": "Logo 5 Link",
-                "type": "url",
-                "help_text": "Optional link to the article. The logo links only when it also has a name.",
-                "max_length": 500
-            },
-            {
-                "name": "press_logos_logo_6_image",
-                "label": "Logo 6",
-                "type": "image_picker",
-                "help_text": "Publication logo. Leave blank to skip this slot."
-            },
-            {
-                "name": "press_logos_logo_6_alt",
-                "label": "Logo 6 Name",
-                "type": "text",
-                "help_text": "Publication name, used as the image's alt text. Needed for the logo to link.",
-                "max_length": 80
-            },
-            {
-                "name": "press_logos_logo_6_url",
-                "label": "Logo 6 Link",
-                "type": "url",
-                "help_text": "Optional link to the article. The logo links only when it also has a name.",
-                "max_length": 500
-            },
-            {
-                "name": "press_logos_grayscale",
-                "label": "Grayscale Logos",
-                "type": "checkbox",
-                "default": true,
-                "help_text": "Show every logo in grayscale so mixed brand colors read as one strip."
-            },
-            {
-                "name": "press_logos_bg_color",
-                "label": "Background Color",
-                "type": "color",
-                "help_text": "Section background color. Leave blank for the page background."
-            },
-            {
-                "name": "press_logos_text_color",
-                "label": "Text Color",
-                "type": "color",
-                "help_text": "Heading color. Leave blank for the theme default."
             }
         ],
         "Value Props": [
@@ -1444,721 +1242,6 @@
                 "label": "Text Color",
                 "type": "color",
                 "help_text": "Heading and item text color. Leave blank for the theme default."
-            }
-        ],
-        "FAQ": [
-            {
-                "name": "faq_heading",
-                "label": "Heading",
-                "type": "text",
-                "max_length": 80,
-                "help_text": "Leave blank for \"Frequently asked questions\" in the store's language."
-            },
-            {
-                "name": "faq_intro",
-                "label": "Intro",
-                "type": "richtext",
-                "max_length": 500,
-                "help_text": "Optional text under the heading, such as a link to your contact page."
-            },
-            {
-                "name": "faq_layout",
-                "label": "Layout",
-                "type": "select",
-                "options": [
-                    {
-                        "name": "Stacked",
-                        "value": "stacked"
-                    },
-                    {
-                        "name": "Split",
-                        "value": "split"
-                    }
-                ],
-                "default": "stacked",
-                "help_text": "Split puts the heading and intro beside the questions on tablet and desktop."
-            },
-            {
-                "name": "faq_open_first",
-                "label": "Open First Question",
-                "type": "checkbox",
-                "default": false,
-                "help_text": "Show the first question's answer when the page loads."
-            },
-            {
-                "name": "faq_item_1_question",
-                "label": "Question 1",
-                "type": "text",
-                "max_length": 150,
-                "help_text": "Shows only when it has an answer."
-            },
-            {
-                "name": "faq_item_1_answer",
-                "label": "Answer 1",
-                "type": "richtext",
-                "max_length": 1000
-            },
-            {
-                "name": "faq_item_2_question",
-                "label": "Question 2",
-                "type": "text",
-                "max_length": 150
-            },
-            {
-                "name": "faq_item_2_answer",
-                "label": "Answer 2",
-                "type": "richtext",
-                "max_length": 1000
-            },
-            {
-                "name": "faq_item_3_question",
-                "label": "Question 3",
-                "type": "text",
-                "max_length": 150
-            },
-            {
-                "name": "faq_item_3_answer",
-                "label": "Answer 3",
-                "type": "richtext",
-                "max_length": 1000
-            },
-            {
-                "name": "faq_item_4_question",
-                "label": "Question 4",
-                "type": "text",
-                "max_length": 150
-            },
-            {
-                "name": "faq_item_4_answer",
-                "label": "Answer 4",
-                "type": "richtext",
-                "max_length": 1000
-            },
-            {
-                "name": "faq_item_5_question",
-                "label": "Question 5",
-                "type": "text",
-                "max_length": 150
-            },
-            {
-                "name": "faq_item_5_answer",
-                "label": "Answer 5",
-                "type": "richtext",
-                "max_length": 1000
-            },
-            {
-                "name": "faq_item_6_question",
-                "label": "Question 6",
-                "type": "text",
-                "max_length": 150
-            },
-            {
-                "name": "faq_item_6_answer",
-                "label": "Answer 6",
-                "type": "richtext",
-                "max_length": 1000
-            },
-            {
-                "name": "faq_item_7_question",
-                "label": "Question 7",
-                "type": "text",
-                "max_length": 150
-            },
-            {
-                "name": "faq_item_7_answer",
-                "label": "Answer 7",
-                "type": "richtext",
-                "max_length": 1000
-            },
-            {
-                "name": "faq_item_8_question",
-                "label": "Question 8",
-                "type": "text",
-                "max_length": 150
-            },
-            {
-                "name": "faq_item_8_answer",
-                "label": "Answer 8",
-                "type": "richtext",
-                "max_length": 1000
-            },
-            {
-                "name": "faq_item_9_question",
-                "label": "Question 9",
-                "type": "text",
-                "max_length": 150
-            },
-            {
-                "name": "faq_item_9_answer",
-                "label": "Answer 9",
-                "type": "richtext",
-                "max_length": 1000
-            },
-            {
-                "name": "faq_item_10_question",
-                "label": "Question 10",
-                "type": "text",
-                "max_length": 150
-            },
-            {
-                "name": "faq_item_10_answer",
-                "label": "Answer 10",
-                "type": "richtext",
-                "max_length": 1000
-            },
-            {
-                "name": "faq_bg_color",
-                "label": "Background Color",
-                "type": "color",
-                "help_text": "Section background. Leave blank for the page background."
-            },
-            {
-                "name": "faq_text_color",
-                "label": "Text Color",
-                "type": "color",
-                "help_text": "Heading, question, and answer color. Leave blank for the theme default."
-            }
-        ],
-        "Testimonials": [
-            {
-                "name": "testimonials_heading",
-                "label": "Heading",
-                "type": "text",
-                "max_length": 80,
-                "help_text": "Optional section heading. Leave blank for no heading."
-            },
-            {
-                "name": "testimonials_heading_size",
-                "label": "Heading Size",
-                "type": "select",
-                "options": [
-                    {
-                        "name": "Small",
-                        "value": "small"
-                    },
-                    {
-                        "name": "Medium",
-                        "value": "medium"
-                    },
-                    {
-                        "name": "Large",
-                        "value": "large"
-                    }
-                ],
-                "default": "medium"
-            },
-            {
-                "name": "testimonials_heading_align",
-                "label": "Heading Alignment",
-                "type": "select",
-                "options": [
-                    {
-                        "name": "Left",
-                        "value": "left"
-                    },
-                    {
-                        "name": "Center",
-                        "value": "center"
-                    },
-                    {
-                        "name": "Right",
-                        "value": "right"
-                    }
-                ],
-                "default": "left"
-            },
-            {
-                "name": "testimonials_layout",
-                "label": "Layout",
-                "type": "select",
-                "options": [
-                    {
-                        "name": "Grid",
-                        "value": "grid"
-                    },
-                    {
-                        "name": "Single quote",
-                        "value": "single"
-                    }
-                ],
-                "default": "grid",
-                "help_text": "Grid shows up to three quotes per row and scrolls sideways on mobile. Single quote shows only the first quote, large."
-            },
-            {
-                "name": "testimonials_style",
-                "label": "Quote Style",
-                "type": "select",
-                "options": [
-                    {
-                        "name": "Plain",
-                        "value": "plain"
-                    },
-                    {
-                        "name": "Card",
-                        "value": "card"
-                    }
-                ],
-                "default": "plain"
-            },
-            {
-                "name": "testimonials_item_1_quote",
-                "label": "Quote 1",
-                "type": "text",
-                "max_length": 400,
-                "help_text": "The customer's words. Shows only when filled in. Use real quotes you have permission to publish."
-            },
-            {
-                "name": "testimonials_item_1_author",
-                "label": "Name 1",
-                "type": "text",
-                "max_length": 60
-            },
-            {
-                "name": "testimonials_item_1_detail",
-                "label": "Detail 1",
-                "type": "text",
-                "max_length": 60,
-                "help_text": "Role, location, or product bought."
-            },
-            {
-                "name": "testimonials_item_1_image",
-                "label": "Photo 1",
-                "type": "image_picker",
-                "help_text": "Optional photo of the customer or the product."
-            },
-            {
-                "name": "testimonials_item_1_rating",
-                "label": "Rating 1",
-                "type": "select",
-                "options": [
-                    {
-                        "name": "None",
-                        "value": "none"
-                    },
-                    {
-                        "name": "1 star",
-                        "value": "1"
-                    },
-                    {
-                        "name": "2 stars",
-                        "value": "2"
-                    },
-                    {
-                        "name": "3 stars",
-                        "value": "3"
-                    },
-                    {
-                        "name": "4 stars",
-                        "value": "4"
-                    },
-                    {
-                        "name": "5 stars",
-                        "value": "5"
-                    }
-                ],
-                "default": "none"
-            },
-            {
-                "name": "testimonials_item_2_quote",
-                "label": "Quote 2",
-                "type": "text",
-                "max_length": 400
-            },
-            {
-                "name": "testimonials_item_2_author",
-                "label": "Name 2",
-                "type": "text",
-                "max_length": 60
-            },
-            {
-                "name": "testimonials_item_2_detail",
-                "label": "Detail 2",
-                "type": "text",
-                "max_length": 60
-            },
-            {
-                "name": "testimonials_item_2_image",
-                "label": "Photo 2",
-                "type": "image_picker"
-            },
-            {
-                "name": "testimonials_item_2_rating",
-                "label": "Rating 2",
-                "type": "select",
-                "options": [
-                    {
-                        "name": "None",
-                        "value": "none"
-                    },
-                    {
-                        "name": "1 star",
-                        "value": "1"
-                    },
-                    {
-                        "name": "2 stars",
-                        "value": "2"
-                    },
-                    {
-                        "name": "3 stars",
-                        "value": "3"
-                    },
-                    {
-                        "name": "4 stars",
-                        "value": "4"
-                    },
-                    {
-                        "name": "5 stars",
-                        "value": "5"
-                    }
-                ],
-                "default": "none"
-            },
-            {
-                "name": "testimonials_item_3_quote",
-                "label": "Quote 3",
-                "type": "text",
-                "max_length": 400
-            },
-            {
-                "name": "testimonials_item_3_author",
-                "label": "Name 3",
-                "type": "text",
-                "max_length": 60
-            },
-            {
-                "name": "testimonials_item_3_detail",
-                "label": "Detail 3",
-                "type": "text",
-                "max_length": 60
-            },
-            {
-                "name": "testimonials_item_3_image",
-                "label": "Photo 3",
-                "type": "image_picker"
-            },
-            {
-                "name": "testimonials_item_3_rating",
-                "label": "Rating 3",
-                "type": "select",
-                "options": [
-                    {
-                        "name": "None",
-                        "value": "none"
-                    },
-                    {
-                        "name": "1 star",
-                        "value": "1"
-                    },
-                    {
-                        "name": "2 stars",
-                        "value": "2"
-                    },
-                    {
-                        "name": "3 stars",
-                        "value": "3"
-                    },
-                    {
-                        "name": "4 stars",
-                        "value": "4"
-                    },
-                    {
-                        "name": "5 stars",
-                        "value": "5"
-                    }
-                ],
-                "default": "none"
-            },
-            {
-                "name": "testimonials_item_4_quote",
-                "label": "Quote 4",
-                "type": "text",
-                "max_length": 400
-            },
-            {
-                "name": "testimonials_item_4_author",
-                "label": "Name 4",
-                "type": "text",
-                "max_length": 60
-            },
-            {
-                "name": "testimonials_item_4_detail",
-                "label": "Detail 4",
-                "type": "text",
-                "max_length": 60
-            },
-            {
-                "name": "testimonials_item_4_image",
-                "label": "Photo 4",
-                "type": "image_picker"
-            },
-            {
-                "name": "testimonials_item_4_rating",
-                "label": "Rating 4",
-                "type": "select",
-                "options": [
-                    {
-                        "name": "None",
-                        "value": "none"
-                    },
-                    {
-                        "name": "1 star",
-                        "value": "1"
-                    },
-                    {
-                        "name": "2 stars",
-                        "value": "2"
-                    },
-                    {
-                        "name": "3 stars",
-                        "value": "3"
-                    },
-                    {
-                        "name": "4 stars",
-                        "value": "4"
-                    },
-                    {
-                        "name": "5 stars",
-                        "value": "5"
-                    }
-                ],
-                "default": "none"
-            },
-            {
-                "name": "testimonials_item_5_quote",
-                "label": "Quote 5",
-                "type": "text",
-                "max_length": 400
-            },
-            {
-                "name": "testimonials_item_5_author",
-                "label": "Name 5",
-                "type": "text",
-                "max_length": 60
-            },
-            {
-                "name": "testimonials_item_5_detail",
-                "label": "Detail 5",
-                "type": "text",
-                "max_length": 60
-            },
-            {
-                "name": "testimonials_item_5_image",
-                "label": "Photo 5",
-                "type": "image_picker"
-            },
-            {
-                "name": "testimonials_item_5_rating",
-                "label": "Rating 5",
-                "type": "select",
-                "options": [
-                    {
-                        "name": "None",
-                        "value": "none"
-                    },
-                    {
-                        "name": "1 star",
-                        "value": "1"
-                    },
-                    {
-                        "name": "2 stars",
-                        "value": "2"
-                    },
-                    {
-                        "name": "3 stars",
-                        "value": "3"
-                    },
-                    {
-                        "name": "4 stars",
-                        "value": "4"
-                    },
-                    {
-                        "name": "5 stars",
-                        "value": "5"
-                    }
-                ],
-                "default": "none"
-            },
-            {
-                "name": "testimonials_item_6_quote",
-                "label": "Quote 6",
-                "type": "text",
-                "max_length": 400
-            },
-            {
-                "name": "testimonials_item_6_author",
-                "label": "Name 6",
-                "type": "text",
-                "max_length": 60
-            },
-            {
-                "name": "testimonials_item_6_detail",
-                "label": "Detail 6",
-                "type": "text",
-                "max_length": 60
-            },
-            {
-                "name": "testimonials_item_6_image",
-                "label": "Photo 6",
-                "type": "image_picker"
-            },
-            {
-                "name": "testimonials_item_6_rating",
-                "label": "Rating 6",
-                "type": "select",
-                "options": [
-                    {
-                        "name": "None",
-                        "value": "none"
-                    },
-                    {
-                        "name": "1 star",
-                        "value": "1"
-                    },
-                    {
-                        "name": "2 stars",
-                        "value": "2"
-                    },
-                    {
-                        "name": "3 stars",
-                        "value": "3"
-                    },
-                    {
-                        "name": "4 stars",
-                        "value": "4"
-                    },
-                    {
-                        "name": "5 stars",
-                        "value": "5"
-                    }
-                ],
-                "default": "none"
-            },
-            {
-                "name": "testimonials_bg_color",
-                "label": "Background Color",
-                "type": "color",
-                "help_text": "Section background. Leave blank for the page background."
-            },
-            {
-                "name": "testimonials_text_color",
-                "label": "Text Color",
-                "type": "color",
-                "help_text": "Heading, quote, and name color. Leave blank for the theme default."
-            }
-        ],
-        "CTA Band": [
-            {
-                "name": "cta_band_heading",
-                "label": "Heading",
-                "type": "text",
-                "max_length": 100,
-                "help_text": "The band shows once this is filled in."
-            },
-            {
-                "name": "cta_band_body",
-                "label": "Text",
-                "type": "text",
-                "max_length": 250,
-                "help_text": "Optional line under the heading."
-            },
-            {
-                "name": "cta_band_badge_image",
-                "label": "Badge Image",
-                "type": "image_picker",
-                "help_text": "Optional seal or icon above the heading, such as a guarantee badge."
-            },
-            {
-                "name": "cta_band_badge_alt",
-                "label": "Badge Description",
-                "type": "text",
-                "max_length": 120,
-                "help_text": "What the badge says, for screen readers. Leave blank if the heading already says it."
-            },
-            {
-                "name": "cta_band_bg_image",
-                "label": "Background Image",
-                "type": "image_picker",
-                "help_text": "Optional image behind the band, under the overlay."
-            },
-            {
-                "name": "cta_band_overlay_color",
-                "label": "Overlay Color",
-                "type": "color",
-                "help_text": "Shown over the background image. Leave blank for black."
-            },
-            {
-                "name": "cta_band_overlay_opacity",
-                "label": "Overlay Opacity",
-                "type": "range",
-                "min": 0,
-                "max": 100,
-                "step": 5,
-                "unit": "%",
-                "default": 40,
-                "help_text": "How strongly the overlay covers the background image."
-            },
-            {
-                "name": "cta_band_cta_text",
-                "label": "Button Text",
-                "type": "text",
-                "max_length": 40,
-                "help_text": "Leave blank to use the localized default."
-            },
-            {
-                "name": "cta_band_cta_url",
-                "label": "Button URL",
-                "type": "url",
-                "help_text": "Where the button links to (e.g. /catalogue/). Leave blank to hide the button.",
-                "max_length": 500
-            },
-            {
-                "name": "cta_band_cta_style",
-                "label": "Button Style",
-                "type": "select",
-                "options": [
-                    {
-                        "name": "Primary",
-                        "value": "primary"
-                    },
-                    {
-                        "name": "Secondary",
-                        "value": "secondary"
-                    },
-                    {
-                        "name": "Outline",
-                        "value": "outline"
-                    }
-                ],
-                "default": "outline",
-                "help_text": "Primary fills with your primary color, Secondary is a quiet bordered button, Outline follows the band text color. The band background is your primary color unless you set one, so Primary needs a background color or image."
-            },
-            {
-                "name": "cta_band_align",
-                "label": "Alignment",
-                "type": "select",
-                "options": [
-                    {
-                        "name": "Left",
-                        "value": "left"
-                    },
-                    {
-                        "name": "Center",
-                        "value": "center"
-                    }
-                ],
-                "default": "left"
-            },
-            {
-                "name": "cta_band_bg_color",
-                "label": "Background Color",
-                "type": "color",
-                "help_text": "Leave blank for your primary color."
-            },
-            {
-                "name": "cta_band_text_color",
-                "label": "Text Color",
-                "type": "color",
-                "help_text": "Heading, text, and outline button color. Leave blank for white. If your primary color is light and the band keeps it, set a dark color here so the text stays readable."
             }
         ],
         "Process Steps": [
@@ -2618,13 +1701,938 @@
                 "type": "color",
                 "help_text": "Heading, table, and rule color. Set it whenever the background is dark. Leave blank for the theme default."
             }
-        ],
-        "Custom CSS": [
+        ]
+    },
+    "Homepage Trust": {
+        "Press Logos": [
             {
-                "name": "home_page_css",
-                "label": "Homepage Custom CSS",
-                "type": "css",
-                "help_text": "Add CSS styles that only load on the homepage."
+                "name": "press_logos_heading",
+                "label": "Heading",
+                "type": "text",
+                "help_text": "Optional small label above the logos, such as \"As seen in\". Leave blank for no label.",
+                "max_length": 60
+            },
+            {
+                "name": "press_logos_logo_1_image",
+                "label": "Logo 1",
+                "type": "image_picker",
+                "help_text": "Publication logo. A transparent PNG or SVG works best. The logo shows once it has an image."
+            },
+            {
+                "name": "press_logos_logo_1_alt",
+                "label": "Logo 1 Name",
+                "type": "text",
+                "help_text": "Publication name, used as the image's alt text. Needed for the logo to link.",
+                "max_length": 80
+            },
+            {
+                "name": "press_logos_logo_1_url",
+                "label": "Logo 1 Link",
+                "type": "url",
+                "help_text": "Optional link to the article. The logo links only when it also has a name.",
+                "max_length": 500
+            },
+            {
+                "name": "press_logos_logo_2_image",
+                "label": "Logo 2",
+                "type": "image_picker",
+                "help_text": "Publication logo. Leave blank to skip this slot."
+            },
+            {
+                "name": "press_logos_logo_2_alt",
+                "label": "Logo 2 Name",
+                "type": "text",
+                "help_text": "Publication name, used as the image's alt text. Needed for the logo to link.",
+                "max_length": 80
+            },
+            {
+                "name": "press_logos_logo_2_url",
+                "label": "Logo 2 Link",
+                "type": "url",
+                "help_text": "Optional link to the article. The logo links only when it also has a name.",
+                "max_length": 500
+            },
+            {
+                "name": "press_logos_logo_3_image",
+                "label": "Logo 3",
+                "type": "image_picker",
+                "help_text": "Publication logo. Leave blank to skip this slot."
+            },
+            {
+                "name": "press_logos_logo_3_alt",
+                "label": "Logo 3 Name",
+                "type": "text",
+                "help_text": "Publication name, used as the image's alt text. Needed for the logo to link.",
+                "max_length": 80
+            },
+            {
+                "name": "press_logos_logo_3_url",
+                "label": "Logo 3 Link",
+                "type": "url",
+                "help_text": "Optional link to the article. The logo links only when it also has a name.",
+                "max_length": 500
+            },
+            {
+                "name": "press_logos_logo_4_image",
+                "label": "Logo 4",
+                "type": "image_picker",
+                "help_text": "Publication logo. Leave blank to skip this slot."
+            },
+            {
+                "name": "press_logos_logo_4_alt",
+                "label": "Logo 4 Name",
+                "type": "text",
+                "help_text": "Publication name, used as the image's alt text. Needed for the logo to link.",
+                "max_length": 80
+            },
+            {
+                "name": "press_logos_logo_4_url",
+                "label": "Logo 4 Link",
+                "type": "url",
+                "help_text": "Optional link to the article. The logo links only when it also has a name.",
+                "max_length": 500
+            },
+            {
+                "name": "press_logos_logo_5_image",
+                "label": "Logo 5",
+                "type": "image_picker",
+                "help_text": "Publication logo. Leave blank to skip this slot."
+            },
+            {
+                "name": "press_logos_logo_5_alt",
+                "label": "Logo 5 Name",
+                "type": "text",
+                "help_text": "Publication name, used as the image's alt text. Needed for the logo to link.",
+                "max_length": 80
+            },
+            {
+                "name": "press_logos_logo_5_url",
+                "label": "Logo 5 Link",
+                "type": "url",
+                "help_text": "Optional link to the article. The logo links only when it also has a name.",
+                "max_length": 500
+            },
+            {
+                "name": "press_logos_logo_6_image",
+                "label": "Logo 6",
+                "type": "image_picker",
+                "help_text": "Publication logo. Leave blank to skip this slot."
+            },
+            {
+                "name": "press_logos_logo_6_alt",
+                "label": "Logo 6 Name",
+                "type": "text",
+                "help_text": "Publication name, used as the image's alt text. Needed for the logo to link.",
+                "max_length": 80
+            },
+            {
+                "name": "press_logos_logo_6_url",
+                "label": "Logo 6 Link",
+                "type": "url",
+                "help_text": "Optional link to the article. The logo links only when it also has a name.",
+                "max_length": 500
+            },
+            {
+                "name": "press_logos_grayscale",
+                "label": "Grayscale Logos",
+                "type": "checkbox",
+                "default": true,
+                "help_text": "Show every logo in grayscale so mixed brand colors read as one strip."
+            },
+            {
+                "name": "press_logos_bg_color",
+                "label": "Background Color",
+                "type": "color",
+                "help_text": "Section background color. Leave blank for the page background."
+            },
+            {
+                "name": "press_logos_text_color",
+                "label": "Text Color",
+                "type": "color",
+                "help_text": "Heading color. Leave blank for the theme default."
+            }
+        ],
+        "Testimonials": [
+            {
+                "name": "testimonials_heading",
+                "label": "Heading",
+                "type": "text",
+                "max_length": 80,
+                "help_text": "Optional section heading. Leave blank for no heading."
+            },
+            {
+                "name": "testimonials_heading_size",
+                "label": "Heading Size",
+                "type": "select",
+                "options": [
+                    {
+                        "name": "Small",
+                        "value": "small"
+                    },
+                    {
+                        "name": "Medium",
+                        "value": "medium"
+                    },
+                    {
+                        "name": "Large",
+                        "value": "large"
+                    }
+                ],
+                "default": "medium"
+            },
+            {
+                "name": "testimonials_heading_align",
+                "label": "Heading Alignment",
+                "type": "select",
+                "options": [
+                    {
+                        "name": "Left",
+                        "value": "left"
+                    },
+                    {
+                        "name": "Center",
+                        "value": "center"
+                    },
+                    {
+                        "name": "Right",
+                        "value": "right"
+                    }
+                ],
+                "default": "left"
+            },
+            {
+                "name": "testimonials_layout",
+                "label": "Layout",
+                "type": "select",
+                "options": [
+                    {
+                        "name": "Grid",
+                        "value": "grid"
+                    },
+                    {
+                        "name": "Single quote",
+                        "value": "single"
+                    }
+                ],
+                "default": "grid",
+                "help_text": "Grid shows up to three quotes per row and scrolls sideways on mobile. Single quote shows only the first quote, large."
+            },
+            {
+                "name": "testimonials_style",
+                "label": "Quote Style",
+                "type": "select",
+                "options": [
+                    {
+                        "name": "Plain",
+                        "value": "plain"
+                    },
+                    {
+                        "name": "Card",
+                        "value": "card"
+                    }
+                ],
+                "default": "plain"
+            },
+            {
+                "name": "testimonials_item_1_quote",
+                "label": "Quote 1",
+                "type": "text",
+                "max_length": 400,
+                "help_text": "The customer's words. Shows only when filled in. Use real quotes you have permission to publish."
+            },
+            {
+                "name": "testimonials_item_1_author",
+                "label": "Name 1",
+                "type": "text",
+                "max_length": 60
+            },
+            {
+                "name": "testimonials_item_1_detail",
+                "label": "Detail 1",
+                "type": "text",
+                "max_length": 60,
+                "help_text": "Role, location, or product bought."
+            },
+            {
+                "name": "testimonials_item_1_image",
+                "label": "Photo 1",
+                "type": "image_picker",
+                "help_text": "Optional photo of the customer or the product."
+            },
+            {
+                "name": "testimonials_item_1_rating",
+                "label": "Rating 1",
+                "type": "select",
+                "options": [
+                    {
+                        "name": "None",
+                        "value": "none"
+                    },
+                    {
+                        "name": "1 star",
+                        "value": "1"
+                    },
+                    {
+                        "name": "2 stars",
+                        "value": "2"
+                    },
+                    {
+                        "name": "3 stars",
+                        "value": "3"
+                    },
+                    {
+                        "name": "4 stars",
+                        "value": "4"
+                    },
+                    {
+                        "name": "5 stars",
+                        "value": "5"
+                    }
+                ],
+                "default": "none"
+            },
+            {
+                "name": "testimonials_item_2_quote",
+                "label": "Quote 2",
+                "type": "text",
+                "max_length": 400
+            },
+            {
+                "name": "testimonials_item_2_author",
+                "label": "Name 2",
+                "type": "text",
+                "max_length": 60
+            },
+            {
+                "name": "testimonials_item_2_detail",
+                "label": "Detail 2",
+                "type": "text",
+                "max_length": 60
+            },
+            {
+                "name": "testimonials_item_2_image",
+                "label": "Photo 2",
+                "type": "image_picker"
+            },
+            {
+                "name": "testimonials_item_2_rating",
+                "label": "Rating 2",
+                "type": "select",
+                "options": [
+                    {
+                        "name": "None",
+                        "value": "none"
+                    },
+                    {
+                        "name": "1 star",
+                        "value": "1"
+                    },
+                    {
+                        "name": "2 stars",
+                        "value": "2"
+                    },
+                    {
+                        "name": "3 stars",
+                        "value": "3"
+                    },
+                    {
+                        "name": "4 stars",
+                        "value": "4"
+                    },
+                    {
+                        "name": "5 stars",
+                        "value": "5"
+                    }
+                ],
+                "default": "none"
+            },
+            {
+                "name": "testimonials_item_3_quote",
+                "label": "Quote 3",
+                "type": "text",
+                "max_length": 400
+            },
+            {
+                "name": "testimonials_item_3_author",
+                "label": "Name 3",
+                "type": "text",
+                "max_length": 60
+            },
+            {
+                "name": "testimonials_item_3_detail",
+                "label": "Detail 3",
+                "type": "text",
+                "max_length": 60
+            },
+            {
+                "name": "testimonials_item_3_image",
+                "label": "Photo 3",
+                "type": "image_picker"
+            },
+            {
+                "name": "testimonials_item_3_rating",
+                "label": "Rating 3",
+                "type": "select",
+                "options": [
+                    {
+                        "name": "None",
+                        "value": "none"
+                    },
+                    {
+                        "name": "1 star",
+                        "value": "1"
+                    },
+                    {
+                        "name": "2 stars",
+                        "value": "2"
+                    },
+                    {
+                        "name": "3 stars",
+                        "value": "3"
+                    },
+                    {
+                        "name": "4 stars",
+                        "value": "4"
+                    },
+                    {
+                        "name": "5 stars",
+                        "value": "5"
+                    }
+                ],
+                "default": "none"
+            },
+            {
+                "name": "testimonials_item_4_quote",
+                "label": "Quote 4",
+                "type": "text",
+                "max_length": 400
+            },
+            {
+                "name": "testimonials_item_4_author",
+                "label": "Name 4",
+                "type": "text",
+                "max_length": 60
+            },
+            {
+                "name": "testimonials_item_4_detail",
+                "label": "Detail 4",
+                "type": "text",
+                "max_length": 60
+            },
+            {
+                "name": "testimonials_item_4_image",
+                "label": "Photo 4",
+                "type": "image_picker"
+            },
+            {
+                "name": "testimonials_item_4_rating",
+                "label": "Rating 4",
+                "type": "select",
+                "options": [
+                    {
+                        "name": "None",
+                        "value": "none"
+                    },
+                    {
+                        "name": "1 star",
+                        "value": "1"
+                    },
+                    {
+                        "name": "2 stars",
+                        "value": "2"
+                    },
+                    {
+                        "name": "3 stars",
+                        "value": "3"
+                    },
+                    {
+                        "name": "4 stars",
+                        "value": "4"
+                    },
+                    {
+                        "name": "5 stars",
+                        "value": "5"
+                    }
+                ],
+                "default": "none"
+            },
+            {
+                "name": "testimonials_item_5_quote",
+                "label": "Quote 5",
+                "type": "text",
+                "max_length": 400
+            },
+            {
+                "name": "testimonials_item_5_author",
+                "label": "Name 5",
+                "type": "text",
+                "max_length": 60
+            },
+            {
+                "name": "testimonials_item_5_detail",
+                "label": "Detail 5",
+                "type": "text",
+                "max_length": 60
+            },
+            {
+                "name": "testimonials_item_5_image",
+                "label": "Photo 5",
+                "type": "image_picker"
+            },
+            {
+                "name": "testimonials_item_5_rating",
+                "label": "Rating 5",
+                "type": "select",
+                "options": [
+                    {
+                        "name": "None",
+                        "value": "none"
+                    },
+                    {
+                        "name": "1 star",
+                        "value": "1"
+                    },
+                    {
+                        "name": "2 stars",
+                        "value": "2"
+                    },
+                    {
+                        "name": "3 stars",
+                        "value": "3"
+                    },
+                    {
+                        "name": "4 stars",
+                        "value": "4"
+                    },
+                    {
+                        "name": "5 stars",
+                        "value": "5"
+                    }
+                ],
+                "default": "none"
+            },
+            {
+                "name": "testimonials_item_6_quote",
+                "label": "Quote 6",
+                "type": "text",
+                "max_length": 400
+            },
+            {
+                "name": "testimonials_item_6_author",
+                "label": "Name 6",
+                "type": "text",
+                "max_length": 60
+            },
+            {
+                "name": "testimonials_item_6_detail",
+                "label": "Detail 6",
+                "type": "text",
+                "max_length": 60
+            },
+            {
+                "name": "testimonials_item_6_image",
+                "label": "Photo 6",
+                "type": "image_picker"
+            },
+            {
+                "name": "testimonials_item_6_rating",
+                "label": "Rating 6",
+                "type": "select",
+                "options": [
+                    {
+                        "name": "None",
+                        "value": "none"
+                    },
+                    {
+                        "name": "1 star",
+                        "value": "1"
+                    },
+                    {
+                        "name": "2 stars",
+                        "value": "2"
+                    },
+                    {
+                        "name": "3 stars",
+                        "value": "3"
+                    },
+                    {
+                        "name": "4 stars",
+                        "value": "4"
+                    },
+                    {
+                        "name": "5 stars",
+                        "value": "5"
+                    }
+                ],
+                "default": "none"
+            },
+            {
+                "name": "testimonials_bg_color",
+                "label": "Background Color",
+                "type": "color",
+                "help_text": "Section background. Leave blank for the page background."
+            },
+            {
+                "name": "testimonials_text_color",
+                "label": "Text Color",
+                "type": "color",
+                "help_text": "Heading, quote, and name color. Leave blank for the theme default."
+            }
+        ],
+        "FAQ": [
+            {
+                "name": "faq_heading",
+                "label": "Heading",
+                "type": "text",
+                "max_length": 80,
+                "help_text": "Leave blank for \"Frequently asked questions\" in the store's language."
+            },
+            {
+                "name": "faq_intro",
+                "label": "Intro",
+                "type": "richtext",
+                "max_length": 500,
+                "help_text": "Optional text under the heading, such as a link to your contact page."
+            },
+            {
+                "name": "faq_layout",
+                "label": "Layout",
+                "type": "select",
+                "options": [
+                    {
+                        "name": "Stacked",
+                        "value": "stacked"
+                    },
+                    {
+                        "name": "Split",
+                        "value": "split"
+                    }
+                ],
+                "default": "stacked",
+                "help_text": "Split puts the heading and intro beside the questions on tablet and desktop."
+            },
+            {
+                "name": "faq_open_first",
+                "label": "Open First Question",
+                "type": "checkbox",
+                "default": false,
+                "help_text": "Show the first question's answer when the page loads."
+            },
+            {
+                "name": "faq_item_1_question",
+                "label": "Question 1",
+                "type": "text",
+                "max_length": 150,
+                "help_text": "Shows only when it has an answer."
+            },
+            {
+                "name": "faq_item_1_answer",
+                "label": "Answer 1",
+                "type": "richtext",
+                "max_length": 1000
+            },
+            {
+                "name": "faq_item_2_question",
+                "label": "Question 2",
+                "type": "text",
+                "max_length": 150
+            },
+            {
+                "name": "faq_item_2_answer",
+                "label": "Answer 2",
+                "type": "richtext",
+                "max_length": 1000
+            },
+            {
+                "name": "faq_item_3_question",
+                "label": "Question 3",
+                "type": "text",
+                "max_length": 150
+            },
+            {
+                "name": "faq_item_3_answer",
+                "label": "Answer 3",
+                "type": "richtext",
+                "max_length": 1000
+            },
+            {
+                "name": "faq_item_4_question",
+                "label": "Question 4",
+                "type": "text",
+                "max_length": 150
+            },
+            {
+                "name": "faq_item_4_answer",
+                "label": "Answer 4",
+                "type": "richtext",
+                "max_length": 1000
+            },
+            {
+                "name": "faq_item_5_question",
+                "label": "Question 5",
+                "type": "text",
+                "max_length": 150
+            },
+            {
+                "name": "faq_item_5_answer",
+                "label": "Answer 5",
+                "type": "richtext",
+                "max_length": 1000
+            },
+            {
+                "name": "faq_item_6_question",
+                "label": "Question 6",
+                "type": "text",
+                "max_length": 150
+            },
+            {
+                "name": "faq_item_6_answer",
+                "label": "Answer 6",
+                "type": "richtext",
+                "max_length": 1000
+            },
+            {
+                "name": "faq_item_7_question",
+                "label": "Question 7",
+                "type": "text",
+                "max_length": 150
+            },
+            {
+                "name": "faq_item_7_answer",
+                "label": "Answer 7",
+                "type": "richtext",
+                "max_length": 1000
+            },
+            {
+                "name": "faq_item_8_question",
+                "label": "Question 8",
+                "type": "text",
+                "max_length": 150
+            },
+            {
+                "name": "faq_item_8_answer",
+                "label": "Answer 8",
+                "type": "richtext",
+                "max_length": 1000
+            },
+            {
+                "name": "faq_item_9_question",
+                "label": "Question 9",
+                "type": "text",
+                "max_length": 150
+            },
+            {
+                "name": "faq_item_9_answer",
+                "label": "Answer 9",
+                "type": "richtext",
+                "max_length": 1000
+            },
+            {
+                "name": "faq_item_10_question",
+                "label": "Question 10",
+                "type": "text",
+                "max_length": 150
+            },
+            {
+                "name": "faq_item_10_answer",
+                "label": "Answer 10",
+                "type": "richtext",
+                "max_length": 1000
+            },
+            {
+                "name": "faq_bg_color",
+                "label": "Background Color",
+                "type": "color",
+                "help_text": "Section background. Leave blank for the page background."
+            },
+            {
+                "name": "faq_text_color",
+                "label": "Text Color",
+                "type": "color",
+                "help_text": "Heading, question, and answer color. Leave blank for the theme default."
+            }
+        ]
+    },
+    "Homepage Promotions": {
+        "Promo Banner": [
+            {
+                "name": "promo_banner_heading",
+                "label": "Heading",
+                "type": "text",
+                "help_text": "Large heading text on the promo banner. Leave blank to use the localized default.",
+                "max_length": 100
+            },
+            {
+                "name": "promo_banner_subheading",
+                "label": "Subheading",
+                "type": "text",
+                "help_text": "Smaller supporting text below the heading.",
+                "max_length": 200
+            },
+            {
+                "name": "promo_banner_cta_text",
+                "label": "Button Text",
+                "type": "text",
+                "help_text": "Optional button text shown in the promo banner. Leave blank to use the localized default.",
+                "max_length": 50
+            },
+            {
+                "name": "promo_banner_cta_url",
+                "label": "Button URL",
+                "type": "url",
+                "help_text": "Where the button links to (e.g. /catalogue/).",
+                "max_length": 500
+            },
+            {
+                "name": "promo_banner_bg_color",
+                "label": "Background Color",
+                "type": "color",
+                "help_text": "Banner background color. Leave blank to use your store's primary color."
+            },
+            {
+                "name": "promo_banner_text_color",
+                "label": "Text Color",
+                "type": "color",
+                "help_text": "Banner text and button color. Leave blank for white."
+            },
+            {
+                "name": "promo_banner_cta_style",
+                "label": "Button Color",
+                "type": "select",
+                "options": [
+                    {
+                        "name": "Primary",
+                        "value": "primary"
+                    },
+                    {
+                        "name": "Accent",
+                        "value": "accent"
+                    }
+                ],
+                "default": "primary",
+                "help_text": "Button color from store branding when outline style is disabled."
+            },
+            {
+                "name": "promo_banner_cta_outline",
+                "label": "Use Outline Button Style",
+                "type": "checkbox",
+                "default": true,
+                "help_text": "Display the promo banner button as an outline button using the banner text color."
+            }
+        ],
+        "CTA Band": [
+            {
+                "name": "cta_band_heading",
+                "label": "Heading",
+                "type": "text",
+                "max_length": 100,
+                "help_text": "The band shows once this is filled in."
+            },
+            {
+                "name": "cta_band_body",
+                "label": "Text",
+                "type": "text",
+                "max_length": 250,
+                "help_text": "Optional line under the heading."
+            },
+            {
+                "name": "cta_band_badge_image",
+                "label": "Badge Image",
+                "type": "image_picker",
+                "help_text": "Optional seal or icon above the heading, such as a guarantee badge."
+            },
+            {
+                "name": "cta_band_badge_alt",
+                "label": "Badge Description",
+                "type": "text",
+                "max_length": 120,
+                "help_text": "What the badge says, for screen readers. Leave blank if the heading already says it."
+            },
+            {
+                "name": "cta_band_bg_image",
+                "label": "Background Image",
+                "type": "image_picker",
+                "help_text": "Optional image behind the band, under the overlay."
+            },
+            {
+                "name": "cta_band_overlay_color",
+                "label": "Overlay Color",
+                "type": "color",
+                "help_text": "Shown over the background image. Leave blank for black."
+            },
+            {
+                "name": "cta_band_overlay_opacity",
+                "label": "Overlay Opacity",
+                "type": "range",
+                "min": 0,
+                "max": 100,
+                "step": 5,
+                "unit": "%",
+                "default": 40,
+                "help_text": "How strongly the overlay covers the background image."
+            },
+            {
+                "name": "cta_band_cta_text",
+                "label": "Button Text",
+                "type": "text",
+                "max_length": 40,
+                "help_text": "Leave blank to use the localized default."
+            },
+            {
+                "name": "cta_band_cta_url",
+                "label": "Button URL",
+                "type": "url",
+                "help_text": "Where the button links to (e.g. /catalogue/). Leave blank to hide the button.",
+                "max_length": 500
+            },
+            {
+                "name": "cta_band_cta_style",
+                "label": "Button Style",
+                "type": "select",
+                "options": [
+                    {
+                        "name": "Primary",
+                        "value": "primary"
+                    },
+                    {
+                        "name": "Secondary",
+                        "value": "secondary"
+                    },
+                    {
+                        "name": "Outline",
+                        "value": "outline"
+                    }
+                ],
+                "default": "outline",
+                "help_text": "Primary fills with your primary color, Secondary is a quiet bordered button, Outline follows the band text color. The band background is your primary color unless you set one, so Primary needs a background color or image."
+            },
+            {
+                "name": "cta_band_align",
+                "label": "Alignment",
+                "type": "select",
+                "options": [
+                    {
+                        "name": "Left",
+                        "value": "left"
+                    },
+                    {
+                        "name": "Center",
+                        "value": "center"
+                    }
+                ],
+                "default": "left"
+            },
+            {
+                "name": "cta_band_bg_color",
+                "label": "Background Color",
+                "type": "color",
+                "help_text": "Leave blank for your primary color."
+            },
+            {
+                "name": "cta_band_text_color",
+                "label": "Text Color",
+                "type": "color",
+                "help_text": "Heading, text, and outline button color. Leave blank for white. If your primary color is light and the band keeps it, set a dark color here so the text stays readable."
             }
         ]
     },

@@ -123,8 +123,8 @@ first.
 - **Wave 1 (rows 1-5), Spark 1.7.0.** Released once all five had merged.
 - **Checkpoint.** The Theme Editor on a dev theme with every section on,
   judged for length, grouping and labels. Saved values survived a reload.
-  The Homepage group reads dense at 289 settings; splitting it into smaller
-  menus is a follow-up.
+  The Homepage group read dense at 289 settings, so it was split into five
+  menus of 21 to 115 settings (see `theme-settings-partials.md`).
 - **Wave 2 (rows 6-7), Spark 1.8.0.** Comparison Table was cut from eight
   rows to six (43 fields to 35) to keep the Homepage group shorter.
 
@@ -146,7 +146,7 @@ see "Tracked separately" below.
 **Purpose.** "As seen in" strip of publication or partner logos, usually right
 under the hero.
 
-**Settings (`Homepage > Press Logos`).**
+**Settings (`Homepage Trust > Press Logos`).**
 
 | Key | Type | Notes |
 | --- | --- | --- |
@@ -187,7 +187,7 @@ centred icon-circle grids as a default composition, and the shipped defaults
 are left-aligned, no media, four columns, and a top rule per item, so the
 item style default is `rule` rather than `plain`.
 
-**Settings (`Homepage > Value Props`).**
+**Settings (`Homepage Content > Value Props`).**
 
 | Key | Type | Notes |
 | --- | --- | --- |
@@ -212,7 +212,7 @@ Text (colours, ratio select).
 
 **Purpose.** Accordion of questions and answers.
 
-**Settings (`Homepage > FAQ`).**
+**Settings (`Homepage Trust > FAQ`).**
 
 | Key | Type | Notes |
 | --- | --- | --- |
@@ -241,7 +241,7 @@ the import crosswalk maps Shopify `collapsible-content` to.
 
 **Purpose.** Customer quotes, as a grid or a single featured quote.
 
-**Settings (`Homepage > Testimonials`).**
+**Settings (`Homepage Trust > Testimonials`).**
 
 | Key | Type | Notes |
 | --- | --- | --- |
@@ -274,7 +274,7 @@ background image. It differs from Promo Banner in sitting last, carrying an
 image, and having alignment; it exists as a second band because one Promo
 Banner instance cannot sit in two places.
 
-**Settings (`Homepage > CTA Band`).**
+**Settings (`Homepage Promotions > CTA Band`).**
 
 | Key | Type | Notes |
 | --- | --- | --- |
@@ -297,7 +297,7 @@ Banner instance cannot sit in two places.
 **Purpose.** A numbered sequence: how it works, how the subscription works,
 from order to doorstep.
 
-**Settings (`Homepage > Process Steps`).**
+**Settings (`Homepage Content > Process Steps`).**
 
 | Key | Type | Notes |
 | --- | --- | --- |
@@ -321,7 +321,7 @@ boxes) and Value Props (item slots).
 **Purpose.** A feature matrix: this product against the alternatives, one
 plan against another.
 
-**Settings (`Homepage > Comparison Table`).**
+**Settings (`Homepage Content > Comparison Table`).**
 
 | Key | Type | Notes |
 | --- | --- | --- |

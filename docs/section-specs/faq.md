@@ -13,7 +13,7 @@ The FAQ section renders a list of questions that open to show their answers, wit
 | Current Interface | Global Theme Settings under `show_faq` and `faq_*` |
 | Current Implementation | `partials/section_faq.html`, one slot per `partials/faq_item.html` include |
 | Included from | `templates/index.html`, after On Sale and before Promo Banner |
-| Settings groups | `Homepage > Sections`, `Homepage > FAQ` |
+| Settings groups | `Homepage > Sections`, `Homepage Trust > FAQ` |
 | Defaults file | `configs/settings_data.json` |
 | Design references | `faq-desktop`, `faq-tablet`, `faq-mobile` |
 | Runtime JS | None |

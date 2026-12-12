@@ -1,4 +1,4 @@
-{# Spark homepage press logos section: an "as seen in" strip of up to six publication logos. Controlled by Homepage > Sections + Press Logos settings. #}
+{# Spark homepage press logos section: an "as seen in" strip of up to six publication logos. Controlled by Homepage > Sections + Homepage Trust > Press Logos settings. #}
 {% if settings.show_press_logos %}
     {% with s1=settings.press_logos_logo_1_image|yesno:"1,0,0" s2=settings.press_logos_logo_2_image|yesno:"1,0,0" s3=settings.press_logos_logo_3_image|yesno:"1,0,0" s4=settings.press_logos_logo_4_image|yesno:"1,0,0" s5=settings.press_logos_logo_5_image|yesno:"1,0,0" s6=settings.press_logos_logo_6_image|yesno:"1,0,0" %}
     {% with logo_count=s1|add:s2|add:s3|add:s4|add:s5|add:s6 %}

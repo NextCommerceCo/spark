@@ -13,7 +13,7 @@ The Featured products section renders a merchant-curated product grid with optio
 | Current Interface | Global Theme Settings under `show_featured_products` and `featured_products_*` |
 | Current Implementation | `partials/section_featured_products.html`, `partials/product_grid.html`, and `partials/product_card.html` |
 | Included from | `templates/index.html` |
-| Settings groups | `Homepage > Sections`, `Homepage > Featured Products` |
+| Settings groups | `Homepage > Sections`, `Homepage Products > Featured Products` |
 | Defaults file | `configs/settings_data.json` |
 | Design references | `featured_products-desktop`, `featured_products-tablet`, `featured_products-mobile` |
 | Runtime JS | None |

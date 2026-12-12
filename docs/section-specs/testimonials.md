@@ -13,7 +13,7 @@ The Testimonials section shows customer quotes the merchant has collected, as a 
 | Current Interface | Global Theme Settings under `show_testimonials` and `testimonials_*` |
 | Current Implementation | `partials/section_testimonials.html`, one slot per `partials/testimonial_item.html` include, heading row through `partials/section_heading.html` |
 | Included from | `templates/index.html`, after On Sale and before FAQ |
-| Settings groups | `Homepage > Sections`, `Homepage > Testimonials` |
+| Settings groups | `Homepage > Sections`, `Homepage Trust > Testimonials` |
 | Defaults file | `configs/settings_data.json` |
 | Design references | `testimonials-desktop`, `testimonials-tablet`, `testimonials-mobile` |
 | Runtime JS | None |

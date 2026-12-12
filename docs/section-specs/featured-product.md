@@ -13,7 +13,7 @@ The Featured product section spotlights one product with image, copy, price, and
 | Current Interface | Global Theme Settings under `show_featured_product` and `featured_product_*` |
 | Current Implementation | `partials/section_featured_product.html` |
 | Included from | `templates/index.html` |
-| Settings groups | `Homepage > Sections`, `Homepage > Featured Product` |
+| Settings groups | `Homepage > Sections`, `Homepage Products > Featured Product` |
 | Defaults file | `configs/settings_data.json` |
 | Design references | `featured_product-desktop`, `featured_product-tablet`, `featured_product-mobile` |
 | Runtime JS | None |

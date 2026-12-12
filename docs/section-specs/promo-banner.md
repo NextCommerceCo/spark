@@ -13,7 +13,7 @@ The Promo banner section renders a full-width text offer with optional subheadin
 | Current Interface | Global Theme Settings under `show_promo_banner` and `promo_banner_*` |
 | Current Implementation | `partials/section_promo_banner.html` |
 | Included from | `templates/index.html` |
-| Settings groups | `Homepage > Sections`, `Homepage > Promo Banner` |
+| Settings groups | `Homepage > Sections`, `Homepage Promotions > Promo Banner` |
 | Defaults file | `configs/settings_data.json` |
 | Design references | `promo_banner-desktop`, `promo_banner-tablet`, `promo_banner-mobile` |
 | Runtime JS | None |

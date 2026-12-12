@@ -13,7 +13,7 @@ The Featured categories section renders merchant-selected category image tiles. 
 | Current Interface | Global Theme Settings under `show_featured_categories` and `featured_categories_*` |
 | Current Implementation | `partials/section_featured_categories.html` |
 | Included from | `templates/index.html` |
-| Settings groups | `Homepage > Sections`, `Homepage > Featured Categories` |
+| Settings groups | `Homepage > Sections`, `Homepage Products > Featured Categories` |
 | Defaults file | `configs/settings_data.json` |
 | Design references | `featured_categories-desktop`, `featured_categories-tablet`, `featured_categories-mobile` |
 | Runtime JS | None |

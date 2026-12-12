@@ -13,7 +13,7 @@ The Comparison Table section shows a feature matrix: this product against the us
 | Current Interface | Global Theme Settings under `show_comparison_table` and `comparison_table_*` |
 | Current Implementation | `partials/section_comparison_table.html`; one `partials/comparison_table_head.html` include per column, one `partials/comparison_table_row.html` include per row, one `partials/comparison_table_cell.html` include per value; heading through `partials/section_heading.html`, button through `partials/cta_button.html` |
 | Included from | `templates/index.html`, after Process Steps and before On Sale |
-| Settings groups | `Homepage > Sections`, `Homepage > Comparison Table` |
+| Settings groups | `Homepage > Sections`, `Homepage Content > Comparison Table` |
 | Defaults file | `configs/settings_data.json` |
 | Design references | `comparison-table-desktop`, `comparison-table-tablet`, `comparison-table-mobile` |
 | Runtime JS | None |

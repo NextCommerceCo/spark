@@ -13,7 +13,7 @@ The CTA Band is a closing band for the end of the homepage: one heading, an opti
 | Current Interface | Global Theme Settings under `show_cta_band` and `cta_band_*` |
 | Current Implementation | `partials/section_cta_band.html`, button through `partials/cta_button.html` |
 | Included from | `templates/index.html`, last section, after Promo Banner and before the `home_review_feed` app hook |
-| Settings groups | `Homepage > Sections`, `Homepage > CTA Band` |
+| Settings groups | `Homepage > Sections`, `Homepage Promotions > CTA Band` |
 | Defaults file | `configs/settings_data.json` |
 | Design references | `cta-band-desktop`, `cta-band-tablet`, `cta-band-mobile` |
 | Runtime JS | None |

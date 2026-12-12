@@ -13,7 +13,7 @@ The On Sale section renders a merchant-curated sale product grid. It should shar
 | Current Interface | Global Theme Settings under `show_on_sale` and `on_sale_*` |
 | Current Implementation | `partials/section_on_sale.html`, `partials/product_grid.html`, and `partials/product_card.html` |
 | Included from | `templates/index.html` |
-| Settings groups | `Homepage > Sections`, `Homepage > On Sale` |
+| Settings groups | `Homepage > Sections`, `Homepage Products > On Sale` |
 | Defaults file | `configs/settings_data.json` |
 | Design references | `on_sale-desktop`, `on_sale-tablet`, `on_sale-mobile` |
 | Runtime JS | None |

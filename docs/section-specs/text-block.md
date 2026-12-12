@@ -13,7 +13,7 @@ The Text block section renders a standalone block of copy: eyebrow, heading, and
 | Current Interface | Global Theme Settings under `show_text_block` and `text_block_*` |
 | Current Implementation | `partials/section_text_block.html` |
 | Included from | `templates/index.html`, after the hero and Press Logos |
-| Settings groups | `Homepage > Sections`, `Homepage > Text Block` |
+| Settings groups | `Homepage > Sections`, `Homepage Content > Text Block` |
 | Defaults file | `configs/settings_data.json` |
 | Design references | `text_block-desktop`, `text_block-tablet`, `text_block-mobile` |
 | Runtime JS | None |

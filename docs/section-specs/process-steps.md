@@ -13,7 +13,7 @@ The Process Steps section shows a numbered sequence of two to five steps: how it
 | Current Interface | Global Theme Settings under `show_process_steps` and `process_steps_*` |
 | Current Implementation | `partials/section_process_steps.html`, one slot per `partials/process_step_item.html` include, heading through `partials/section_heading.html`, button through `partials/cta_button.html` |
 | Included from | `templates/index.html`, after Image with Text and before On Sale |
-| Settings groups | `Homepage > Sections`, `Homepage > Process Steps` |
+| Settings groups | `Homepage > Sections`, `Homepage Content > Process Steps` |
 | Defaults file | `configs/settings_data.json` |
 | Design references | `process-steps-desktop`, `process-steps-tablet`, `process-steps-mobile` |
 | Runtime JS | None |

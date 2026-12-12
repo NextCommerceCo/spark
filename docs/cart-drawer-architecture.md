@@ -6,7 +6,7 @@
 
 | Module | Responsibility |
 | --- | --- |
-| `assets/js/spark-cart-loader.js` | Lightweight global loader: badge hydration, drawer stack lazy-loading, and cart event forwarding. |
+| `assets/js/spark-cart-loader.js` | Lightweight global loader: badge hydration, drawer stack lazy-loading (parallel download through preload hints, in-order execution, started on cart-toggle intent), and cart event forwarding. |
 | `assets/js/components/spark-cart-drawer.js` | Web Component Adapter: open/close/toggle, event listeners, mutation orchestration, loading state, focus behavior. |
 | `assets/js/spark-cart-drawer-renderer.js` | Markup renderer for cart lines, vouchers, totals, and empty state. |
 | `assets/js/spark-cart-rewards.js` | Reward and upsell rules: gift line detection, progress updates, active upsell slots, fallback slots, product-in-cart hiding. |

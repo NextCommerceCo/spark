@@ -306,7 +306,8 @@
             "press_logos": "Press Logos - Settings > Homepage > Press Logos",
             "value_props": "Value Props - Settings > Homepage > Value Props",
             "faq": "FAQ - Settings > Homepage > FAQ",
-            "testimonials": "Testimonials - Settings > Homepage > Testimonials"
+            "testimonials": "Testimonials - Settings > Homepage > Testimonials",
+            "cta_band": "CTA Band - Settings > Homepage > CTA Band"
         },
         "testimonials": {
             "list_label": "Customer quotes",

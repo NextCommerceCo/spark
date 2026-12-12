@@ -306,7 +306,8 @@
             "press_logos": "Pressestimmen - Einstellungen > Homepage > Pressestimmen",
             "value_props": "Nutzenversprechen - Einstellungen > Homepage > Nutzenversprechen",
             "faq": "FAQ - Einstellungen > Homepage > FAQ",
-            "testimonials": "Kundenstimmen - Einstellungen > Homepage > Kundenstimmen"
+            "testimonials": "Kundenstimmen - Einstellungen > Homepage > Kundenstimmen",
+            "cta_band": "CTA-Band - Einstellungen > Homepage > CTA-Band"
         },
         "testimonials": {
             "list_label": "Kundenstimmen",

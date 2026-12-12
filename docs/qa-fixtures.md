@@ -952,6 +952,63 @@ Exercises: Testimonials toggled on with a heading and names and ratings but no q
 
 Exercises: Testimonials with one card on a pale background and no text colour: slot 1 holds only spaces, so slot 4 is the one quote, with a detail line but no name, and two stars. The card fills the row at every width, nothing scrolls, and the unearned stars show as outlines.
 
+### FX-S28 cta-band-default
+
+| Setting | Value |
+| --- | --- |
+| `show_cta_band` | `true` |
+| `cta_band_heading` | `Ready when you are` |
+| `cta_band_body` | `Free shipping on every order over $50, and returns within 30 days.` |
+| `cta_band_overlay_opacity` | `40` |
+| `cta_band_cta_url` | `/catalogue/` |
+| `cta_band_cta_style` | `outline` |
+| `cta_band_align` | `left` |
+
+Exercises: CTA Band with the shipped defaults: primary-colour background, white text, left alignment, heading, one line, and the outline button with its localized label.
+
+### FX-S29 cta-band-image-centered
+
+| Setting | Value |
+| --- | --- |
+| `show_cta_band` | `true` |
+| `cta_band_heading` | a 100-character heading |
+| `cta_band_body` | a 250-character line |
+| `cta_band_badge_image` / `_alt` | a square badge image, `30 day returns` |
+| `cta_band_bg_image` | a wide background image |
+| `cta_band_overlay_color` / `_opacity` | `#0F172A` / `60` |
+| `cta_band_cta_text` / `_url` / `_style` | `Shop the collection`, `/catalogue/`, `primary` |
+| `cta_band_align` | `center` |
+
+Exercises: CTA Band centred over a background image with a 60% slate overlay, a badge with alt text, a 100-character heading, a 250-character line, and a primary button with custom text.
+
+### FX-S30 cta-band-light-no-link
+
+| Setting | Value |
+| --- | --- |
+| `show_cta_band` | `true` |
+| `cta_band_heading` | `Questions before you order?` |
+| `cta_band_cta_text` | `Contact us` |
+| `cta_band_cta_style` | `secondary` |
+| `cta_band_align` | `left` |
+| `cta_band_bg_color` | `#F1F5F9` |
+| `cta_band_text_color` | `#1E293B` |
+| `cta_band_bg_image` | empty |
+
+Exercises: CTA Band on a light background with dark text, a secondary button style, button text but no URL (so no button renders), and no background image, so the light background colour shows. The overlay at opacity 0 over an image is covered by the CTA Band render tests.
+
+### FX-S31 cta-band-no-heading
+
+| Setting | Value |
+| --- | --- |
+| `show_cta_band` | `true` |
+| `cta_band_body` | `A line with no heading.` |
+| `cta_band_overlay_opacity` | `40` |
+| `cta_band_cta_url` | `/catalogue/` |
+| `cta_band_cta_style` | `outline` |
+| `cta_band_align` | `left` |
+
+Exercises: CTA Band toggled on with a line and a button URL but no heading; the setup placeholder renders in the Theme Editor and nothing renders live.
+
 ## How to seed a dev store
 
 ### Manual, in the dashboard

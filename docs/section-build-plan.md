@@ -7,7 +7,7 @@ and PR, in the order below.
 
 Status: in build, one PR per section, stacked in the order below. Shipped:
 `section_press_logos` (1), `section_value_props` (2), `section_faq` (3),
-`section_testimonials` (4).
+`section_testimonials` (4), `section_cta_band` (5).
 
 ## Ground rules every section follows
 

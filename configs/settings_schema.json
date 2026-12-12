@@ -2158,7 +2158,7 @@
                 "name": "cta_band_text_color",
                 "label": "Text Color",
                 "type": "color",
-                "help_text": "Heading, text, and outline button color. Leave blank for white."
+                "help_text": "Heading, text, and outline button color. Leave blank for white. If your primary color is light and the band keeps it, set a dark color here so the text stays readable."
             }
         ],
         "Process Steps": [

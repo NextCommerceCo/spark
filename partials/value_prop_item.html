@@ -1,5 +1,5 @@
-{# One Value Props slot. Expects title, body, image, url, media, ratio, style, align, title_tag (h3 under a section heading, else h2); optional text_color. Renders only with a title; the image is decorative because the title carries the meaning. #}
-{% if title %}
+{# One Value Props slot. Expects title, body, image, url, media, ratio, style, align, title_tag (h3 under a section heading, else h2); optional text_color. Renders only with a title that has words (spaces alone do not count); the image is decorative because the title carries the meaning. #}
+{% if title|default:""|wordcount %}
 <li class="min-w-0 {% if style == 'rule' %}border-t border-border pt-content{% elif style == 'card' %}border border-border rounded-card p-content{% endif %}{% if align == 'center' %} text-center{% endif %}">
     {% if image and media == 'icon' %}
         <img src="{{ image }}" alt="" class="h-10 w-10 object-contain mb-4{% if align == 'center' %} mx-auto{% endif %}" loading="lazy" />

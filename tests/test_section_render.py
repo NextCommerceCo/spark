@@ -46,6 +46,22 @@ class SectionRenderTestCase(unittest.TestCase):
         return template.render(Context({"settings": settings, **context}))
 
 
+class PressLogosLinks(SectionRenderTestCase):
+    def render_logo(self, alt):
+        return self.render("press_logo_item.html", {}, image="/logo.png", alt=alt, url="/press/")
+
+    def test_link_needs_alt_text_with_words(self):
+        for alt in ("", None, " ", "   "):
+            with self.subTest(alt=alt):
+                html = self.render_logo(alt)
+                self.assertNotIn("<a ", html)
+                self.assertIn('alt=""', html)
+        html = self.render_logo("The Daily Paper")
+        self.assertIn('<a href="/press/"', html)
+        self.assertIn('alt="The Daily Paper"', html)
+
+
+
 class ValuePropsColumns(SectionRenderTestCase):
     def settings(self, columns):
         values = {"show_value_props": True, "value_props_columns": columns}
@@ -66,6 +82,15 @@ class ValuePropsColumns(SectionRenderTestCase):
     def test_missing_value_uses_four_columns(self):
         html = self.render("section_value_props.html", self.settings(None))
         self.assertEqual(self.desktop_columns(html), ["4"])
+
+    def test_titles_of_only_spaces_count_as_empty(self):
+        settings = self.settings("4")
+        settings["value_props_item_2_title"] = "   "
+        for n in (4, 5, 6):
+            settings[f"value_props_item_{n}_title"] = ""
+        html = self.render("section_value_props.html", settings)
+        self.assertEqual(html.count("<li"), 2)
+        self.assertEqual(self.desktop_columns(html), ["2"])
 
 
 class FaqEmptyAnswers(SectionRenderTestCase):
@@ -90,6 +115,14 @@ class FaqEmptyAnswers(SectionRenderTestCase):
                 self.assertEqual(html.count("<details"), 1)
                 self.assertRegex(html, r"<details[^>]* open>")
 
+    def test_question_of_only_spaces_is_skipped(self):
+        settings = self.settings("<p>An answer.</p>")
+        settings["faq_item_1_question"] = "   "
+        html = self.render("section_faq.html", settings)
+        self.assertEqual(html.count("<details"), 1)
+        self.assertIn("Real question", html)
+        self.assertRegex(html, r"<details[^>]* open>")
+
     def test_all_blank_answers_hide_the_section(self):
         settings = self.settings("<p>&#xa0;</p>")
         settings["faq_item_2_answer"] = "<p>&nbsp;</p>"
@@ -113,6 +146,14 @@ class TestimonialsLayout(SectionRenderTestCase):
         html = self.render("section_testimonials.html", self.settings("single"), single=False)
         self.assertEqual(html.count("<blockquote"), 1)
         self.assertIn("Quote number 1", html)
+
+    def test_star_rating_accepts_a_number_or_a_string(self):
+        for rating in ("2", 2):
+            with self.subTest(rating=rating):
+                html = self.render("testimonial_item.html", {}, n="1", quote="Great", rating=rating,
+                                   first_slot="1", item_count=1)
+                self.assertEqual(html.count('fill="currentColor"'), 2)
+                self.assertEqual(html.count('fill="none"'), 3)
 
 
 if __name__ == "__main__":

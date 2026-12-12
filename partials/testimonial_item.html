@@ -4,7 +4,7 @@
     <figure class="h-full flex flex-col">
         {% if rating and rating != 'none' %}
             <div class="flex gap-0.5 mb-3{% if not text_color %} text-slate-800{% endif %}" aria-hidden="true">
-                {% for i in "12345" %}<svg class="w-4 h-4" viewBox="0 0 20 20" {% if i > rating %}fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"{% else %}fill="currentColor"{% endif %}><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg>{% endfor %}
+                {% with stars=rating|stringformat:"s" %}{% for i in "12345" %}<svg class="w-4 h-4" viewBox="0 0 20 20" {% if i > stars %}fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"{% else %}fill="currentColor"{% endif %}><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"/></svg>{% endfor %}{% endwith %}
             </div>
             <p class="sr-only">{% t "homepage.testimonials.rating" with rating=rating %}</p>
         {% endif %}

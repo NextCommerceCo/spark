@@ -4,6 +4,11 @@
  * Keeps the heavy cart drawer stack off the initial page until the shopper
  * asks for the drawer. Saved carts load only the cart client for badge
  * hydration. The cart page and PDP still keep normal form fallbacks.
+ *
+ * The drawer stack downloads in parallel (preload hints) but still executes
+ * in order, one script after another, so a failed dependency stops the chain
+ * before the drawer upgrades. Loading starts on intent (hover, focus or touch
+ * on a cart toggle), so most first clicks find the stack ready.
  */
 
 (function() {
@@ -11,6 +16,7 @@
 
     var assets = window.SparkCartAssets || {};
     var scriptPromises = {};
+    var preloaded = {};
     var drawerPromise = null;
     var togglePromise = null;
     var queuedToggle = false;
@@ -63,6 +69,27 @@
         return scriptPromises[name];
     }
 
+    // Drawer stack in execution order: [asset name, global it defines].
+    var DRAWER_STACK = [
+        ['cart', 'SparkCartClient'],
+        ['cartRewards', 'SparkCartRewards'],
+        ['cartRenderer', 'SparkCartDrawerRenderer'],
+        ['progressBar'],
+        ['upsellItem'],
+        ['cartDrawer']
+    ];
+
+    function preloadScript(name, globalName) {
+        if (globalName && window[globalName]) return;
+        if (scriptPromises[name] || preloaded[name] || !assets[name]) return;
+        preloaded[name] = true;
+        var link = document.createElement('link');
+        link.rel = 'preload';
+        link.as = 'script';
+        link.href = assets[name];
+        document.head.appendChild(link);
+    }
+
     function loadCartClient() {
         return loadScript('cart', 'SparkCartClient');
     }
@@ -84,12 +111,11 @@
         if (window.SparkSideCart) return Promise.resolve();
         if (drawerPromise) return drawerPromise;
 
-        drawerPromise = loadCartClient()
-            .then(function() { return loadScript('cartRewards', 'SparkCartRewards'); })
-            .then(function() { return loadScript('cartRenderer', 'SparkCartDrawerRenderer'); })
-            .then(function() { return loadScript('progressBar'); })
-            .then(function() { return loadScript('upsellItem'); })
-            .then(function() { return loadScript('cartDrawer'); })
+        DRAWER_STACK.forEach(function(entry) { preloadScript(entry[0], entry[1]); });
+
+        drawerPromise = DRAWER_STACK.slice(1).reduce(function(chain, entry) {
+            return chain.then(function() { return loadScript(entry[0], entry[1]); });
+        }, loadScript(DRAWER_STACK[0][0], DRAWER_STACK[0][1]))
             .then(waitForDrawerUpgrade)
             .catch(function(err) {
                 drawerPromise = null;
@@ -205,6 +231,25 @@
             });
         }, 300);
     }
+
+    // Start loading the drawer stack when the shopper shows intent to open it.
+    var INTENT_EVENTS = ['pointerover', 'focusin', 'touchstart'];
+
+    function onToggleIntent(e) {
+        var target = e.target;
+        if (!target || !target.closest || !target.closest('[data-toggle="side-cart"]')) return;
+        INTENT_EVENTS.forEach(function(type) {
+            document.removeEventListener(type, onToggleIntent, true);
+        });
+        if (window.SparkSideCart) return;
+        ensureDrawer().catch(function(err) {
+            reportError('drawer preload on intent failed', err, 'warn');
+        });
+    }
+
+    INTENT_EVENTS.forEach(function(type) {
+        document.addEventListener(type, onToggleIntent, { capture: true, passive: true });
+    });
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', hydrateBadgeFromSavedCart);

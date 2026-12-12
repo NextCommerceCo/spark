@@ -250,10 +250,16 @@
         function setOverlay(show) {
             try {
                 var overlay = window.parent.document.querySelector('.theme-loading-overlay');
-                if (overlay) overlay.style.display = show ? 'block' : 'none';
+                if (overlay) overlay.style.display = show ? '' : 'none';
             } catch (e) {}
         }
         setOverlay(false);
+        // Cover the preview again only once a navigation really starts (a
+        // download or a cancelled click never fires pagehide), and uncover it
+        // when the browser restores this page from its back/forward cache
+        // without running scripts again.
+        window.addEventListener('pagehide', function() { setOverlay(true); });
+        window.addEventListener('pageshow', function(e) { if (e.persisted) setOverlay(false); });
 
         var src;
         try { src = new URL(frame.src); } catch (e) { return; }
@@ -267,7 +273,7 @@
         function previewUrl(location) {
             var url;
             try { url = new URL(location, window.location.href); } catch (e) { return null; }
-            if (url.hostname !== src.hostname || !/^https?:$/.test(url.protocol)) return null;
+            if (url.origin !== src.origin) return null;
             ids.forEach(function(pair) { url.searchParams.set(pair[0], pair[1]); });
             return url;
         }
@@ -313,7 +319,6 @@
             var here = new URL(window.location.href);
             if (url.hash && url.pathname === here.pathname && url.search === here.search) return;
             link.href = url.href;
-            setOverlay(true);
         });
     }
 

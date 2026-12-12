@@ -57,7 +57,12 @@ function load(options) {
         querySelectorAll(selector) { return selector === 'form' ? forms : []; },
         createElement(tag) { return new FakeNode({ tagName: tag.toUpperCase() }); },
     });
-    const window = { location: { href: opts.page || PAGE } };
+    const windowListeners = {};
+    const window = {
+        location: { href: opts.page || PAGE },
+        addEventListener(name, callback) { (windowListeners[name] = windowListeners[name] || []).push(callback); },
+    };
+    function fire(name, event) { for (const callback of windowListeners[name] || []) callback(event || {}); }
     if (opts.notFramed) {
         window.parent = window;
     } else if (opts.crossOrigin) {
@@ -89,7 +94,7 @@ function load(options) {
         for (const callback of document.listeners.click || []) callback(event);
         return event;
     }
-    return { overlay: overlay, document: document, click: click };
+    return { overlay: overlay, document: document, click: click, fire: fire };
 }
 
 function run(name, fn) {
@@ -125,7 +130,26 @@ run('keeps the preview session id on same-host links', () => {
     assert.equal(url.pathname, '/products/tee/');
     assert.equal(url.searchParams.get('colour'), 'red');
     assert.equal(url.searchParams.get('tspid'), 'abc123');
-    assert.equal(page.overlay.style.display, 'block', 'overlay shows while the next page loads');
+    assert.equal(page.overlay.style.display, 'none', 'a click alone does not cover the preview');
+});
+
+run('covers the preview only when a navigation starts, and uncovers it on a back/forward restore', () => {
+    const page = load();
+    page.fire('pagehide');
+    assert.equal(page.overlay.style.display, '', 'back to the stylesheet display');
+    page.fire('pageshow', { persisted: false });
+    assert.equal(page.overlay.style.display, '');
+    page.fire('pageshow', { persisted: true });
+    assert.equal(page.overlay.style.display, 'none');
+});
+
+run('keeps the id inside the preview origin only', () => {
+    const page = load();
+    for (const href of ['http://shop.example.test/products/', 'https://shop.example.test:8443/products/']) {
+        const link = makeLink(href);
+        page.click(link);
+        assert.equal(link.getAttribute('href'), href);
+    }
 });
 
 run('carries cspid as well as tspid', () => {

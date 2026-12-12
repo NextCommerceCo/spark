@@ -189,3 +189,36 @@ class CtaBandRender(SectionRenderTestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ProcessStepsRender(SectionRenderTestCase):
+    def settings(self, *titles, **extra):
+        values = {"show_process_steps": True, **extra}
+        for n, title in enumerate(titles, 1):
+            values[f"process_steps_step_{n}_title"] = title
+        return values
+
+    def test_section_needs_two_titled_steps(self):
+        for titles in (("Pick",), ("Pick", " "), ("Pick", "   ", "")):
+            with self.subTest(titles=titles):
+                self.assertNotIn("<section", self.render("section_process_steps.html", self.settings(*titles)))
+        html = self.render("section_process_steps.html", self.settings("Pick", " ", "Pack"))
+        self.assertIn("<ol", html)
+        self.assertEqual(html.count("<li"), 2)
+
+    def test_step_titles_are_h3_under_a_heading_and_h2_without(self):
+        html = self.render("section_process_steps.html", self.settings("Pick", "Pack", process_steps_heading="How it works"))
+        self.assertIn('id="process-steps-heading"', html)
+        self.assertEqual(html.count("<h3"), 2)
+        html = self.render("section_process_steps.html", self.settings("Pick", "Pack", process_steps_heading=" "))
+        self.assertNotIn("process-steps-heading", html)
+        self.assertNotIn("<h3", html)
+
+    def test_eyebrow_intro_and_body_of_only_spaces_render_nothing(self):
+        html = self.render("section_process_steps.html", self.settings(
+            "Pick", "Pack", process_steps_eyebrow=" ", process_steps_intro="  ", process_steps_step_1_body=" "))
+        self.assertNotIn("<p", html)
+        html = self.render("section_process_steps.html", self.settings(
+            "Pick", "Pack", process_steps_eyebrow="Simple", process_steps_intro="Three steps.", process_steps_step_1_body="Choose."))
+        self.assertEqual(html.count("<p"), 3)
+

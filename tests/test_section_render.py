@@ -83,6 +83,15 @@ class ValuePropsColumns(SectionRenderTestCase):
         html = self.render("section_value_props.html", self.settings(None))
         self.assertEqual(self.desktop_columns(html), ["4"])
 
+    def test_titles_of_only_spaces_count_as_empty(self):
+        settings = self.settings("4")
+        settings["value_props_item_2_title"] = "   "
+        for n in (4, 5, 6):
+            settings[f"value_props_item_{n}_title"] = ""
+        html = self.render("section_value_props.html", settings)
+        self.assertEqual(html.count("<li"), 2)
+        self.assertEqual(self.desktop_columns(html), ["2"])
+
 
 if __name__ == "__main__":
     unittest.main()

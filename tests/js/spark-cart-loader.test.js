@@ -110,8 +110,31 @@ async function testIntentStartsLoadingOnce() {
 
     h.dispatch('focusin', cartToggleTarget());
     h.dispatch('touchstart', cartToggleTarget());
-    assert.equal(h.preloads().length, 6, 'intent fires once');
-    assert.equal((h.listeners.pointerover || []).length, 0, 'intent listeners are removed');
+    assert.equal(h.preloads().length, 6, 'repeat intent reuses the in-flight load');
+    assert.equal(h.scripts().length, 1, 'repeat intent does not re-request scripts');
+
+    for (const src of ORDER) {
+        h.finish(src);
+        await flush();
+    }
+    await flush();
+    assert.equal((h.listeners.pointerover || []).length, 0, 'intent listeners are removed once the stack loads');
+    assert.deepEqual(h.toggles, [], 'intent loads the drawer without opening it');
+}
+
+async function testFailedIntentLoadRetriesOnNextIntent() {
+    const h = createHarness();
+    h.dispatch('pointerover', cartToggleTarget());
+    h.finish(ASSETS.cart);
+    await flush();
+    h.finish(ASSETS.cartRewards, false);
+    await flush();
+    await flush();
+    assert.equal((h.listeners.pointerover || []).length, 1, 'intent listeners survive a failed load');
+
+    h.dispatch('pointerover', cartToggleTarget());
+    await flush();
+    assert.equal(h.scripts().filter((n) => n.src === ASSETS.cartRewards).length, 2, 'next hover retries the failed script');
 }
 
 async function testFailedDependencyStopsBeforeDrawer() {
@@ -135,6 +158,7 @@ async function testFailedDependencyStopsBeforeDrawer() {
 (async () => {
     await testFirstToggleDownloadsStackInParallel();
     await testIntentStartsLoadingOnce();
+    await testFailedIntentLoadRetriesOnNextIntent();
     await testFailedDependencyStopsBeforeDrawer();
     console.log('spark-cart-loader tests passed');
 })().catch((err) => {

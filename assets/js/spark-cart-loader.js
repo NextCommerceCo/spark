@@ -235,14 +235,22 @@
     // Start loading the drawer stack when the shopper shows intent to open it.
     var INTENT_EVENTS = ['pointerover', 'focusin', 'touchstart'];
 
-    function onToggleIntent(e) {
-        var target = e.target;
-        if (!target || !target.closest || !target.closest('[data-toggle="side-cart"]')) return;
+    function removeIntentListeners() {
         INTENT_EVENTS.forEach(function(type) {
             document.removeEventListener(type, onToggleIntent, true);
         });
-        if (window.SparkSideCart) return;
-        ensureDrawer().catch(function(err) {
+    }
+
+    // Listeners stay until the stack loads, so a failed load is retried on the
+    // next hover, focus or touch. ensureDrawer() reuses an in-flight load.
+    function onToggleIntent(e) {
+        var target = e.target;
+        if (!target || !target.closest || !target.closest('[data-toggle="side-cart"]')) return;
+        if (window.SparkSideCart) {
+            removeIntentListeners();
+            return;
+        }
+        ensureDrawer().then(removeIntentListeners).catch(function(err) {
             reportError('drawer preload on intent failed', err, 'warn');
         });
     }

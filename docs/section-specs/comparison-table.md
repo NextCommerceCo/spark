@@ -2,7 +2,7 @@
 
 Status: first-pass section authoring unit for the Spark Figma component library.
 
-The Comparison Table section shows a feature matrix: this product against the usual alternatives, or one plan against another. Up to three value columns and eight rows; each value is a check, a cross, or short text.
+The Comparison Table section shows a feature matrix: this product against the usual alternatives, or one plan against another. Up to three value columns and six rows; each value is a check, a cross, or short text.
 
 ## Module Summary
 
@@ -76,7 +76,7 @@ Recommended component properties:
 | `comparison_table_intro` | `text` | empty | `intro` | Max 250 chars | |
 | `comparison_table_column_<m>_label` | `text` | empty | `column_<m>_label` | Max 40 chars | m = 1..3. Required for the column to render. |
 | `comparison_table_highlight` | `select` | `none` | `highlight` | `none`, `1`, `2`, `3` | |
-| `comparison_table_row_<n>_label` | `text` | empty | `row_<n>_label` | Max 80 chars | n = 1..8. Required for the row to render. |
+| `comparison_table_row_<n>_label` | `text` | empty | `row_<n>_label` | Max 80 chars | n = 1..6. Required for the row to render. |
 | `comparison_table_row_<n>_col_<m>` | `text` | empty | `row_<n>_col_<m>` | Max 40 chars | `yes`, `no`, or short text. |
 | `comparison_table_cta_text` | `text` | empty | `cta_text` | Max 40 chars | Localized "Shop now" fallback; listed in `LOCALIZED_DEFAULT_OVERRIDE_SETTINGS`. |
 | `comparison_table_cta_url` | `url` | empty | `cta_url` | Max 500 chars | Button hidden without it. |
@@ -104,7 +104,7 @@ Recommended component properties:
 | State | Why It Matters |
 | --- | --- |
 | Two columns, first highlighted | The common "us against them" table; fits mobile without scrolling. |
-| Three columns, eight rows | The largest table; scrolls inside its box on mobile. |
+| Three columns, six rows | The largest table; scrolls inside its box on mobile. |
 | Long row label and long values | Wrapping inside cells. |
 | Dark background with light text | Tint, rules, and button in the text colour. |
 | No heading | The scroll box takes the localized name. |
@@ -119,7 +119,7 @@ Recommended component properties:
 
 ## Performance
 
-- No images and no JavaScript. Up to 24 value cells.
+- No images and no JavaScript. Up to 18 value cells.
 
 ## QA Checklist
 
@@ -127,7 +127,7 @@ Fixture ids refer to [`docs/qa-fixtures.md`](../qa-fixtures.md). Check the place
 
 - Verify at desktop 1440px, tablet 768px, and mobile 390px and 375px.
 - Confirm two columns with column 1 tinted and top-bordered, checks and crosses, text values, and a primary "Shop now" button; at 375px the table fits without scrolling (FX-S36).
-- Confirm three columns and eight rows on a dark background: light text, light rules, column 2 highlighted, the 80-character row label and 40-character values wrapping, a secondary button with a light label; at 375px the table scrolls inside its box and the page does not scroll sideways (FX-S37).
+- Confirm three columns and six rows on a dark background: light text, light rules, column 2 highlighted, the 80-character row label and 40-character values wrapping, a secondary button with a light label; at 375px the table scrolls inside its box and the page does not scroll sideways (FX-S37).
 - Confirm columns 1 and 3 only, rows 1, 3, and 6 only, no highlight, `YES` and ` No ` read as a check and a cross, an empty value in column 3 of row 3 as an empty cell, and the scroll box named "Comparison" (FX-S38).
 - Confirm the setup placeholder appears in the Theme Editor with one column, and that the live storefront shows nothing in that state (FX-S39).
 
@@ -147,7 +147,7 @@ Fixture ids refer to [`docs/qa-fixtures.md`](../qa-fixtures.md). Check the place
 | `comparison_table_bg_color` | `section.settings.background_color` |
 | `comparison_table_text_color` | `section.settings.text_color` |
 
-`show_comparison_table` should become section presence once merchants can add, remove, reorder, and duplicate section instances. Each row becomes one block, so the eight-row cap goes away; the three-column cap stays a design limit. Until then the section has one fixed position, after Process Steps.
+`show_comparison_table` should become section presence once merchants can add, remove, reorder, and duplicate section instances. Each row becomes one block, so the six-row cap goes away; the three-column cap stays a design limit. Until then the section has one fixed position, after Process Steps.
 
 ## Implementation Gaps Exposed
 

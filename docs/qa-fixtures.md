@@ -1087,11 +1087,11 @@ Exercises: Comparison Table with two columns, the first highlighted, five rows m
 | `comparison_table_column_1_label` .. `_3_label` | three labels |
 | `comparison_table_highlight` | `2` |
 | `comparison_table_row_1_label` | an 80-character label with a 40-character value |
-| `comparison_table_row_2_label` .. `_8_label` | `seven more rows` |
+| `comparison_table_row_2_label` .. `_6_label` | `five more rows` |
 | `comparison_table_cta_text` / `_url` / `_style` | `Compare sets`, `/catalogue/`, `secondary` |
 | `comparison_table_bg_color` / `comparison_table_text_color` | `#1E293B` / `#F8FAFC` |
 
-Exercises: Comparison Table with three columns, eight rows, column 2 highlighted, on a dark background with light text: an 80-character row label, 40-character values and a 250-character intro. At 375px the table scrolls inside its own box. Secondary button.
+Exercises: Comparison Table with three columns, six rows, column 2 highlighted, on a dark background with light text: an 80-character row label, 40-character values and a 250-character intro. At 375px the table scrolls inside its own box. Secondary button.
 
 ### FX-S38 comparison-table-gaps
 

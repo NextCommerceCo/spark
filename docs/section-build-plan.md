@@ -5,9 +5,8 @@ Ordered scope for the Tier 1 homepage section partials that are still
 components that sit outside the roster. Each section ships as its own branch
 and PR, in the order below.
 
-Status: Wave 1 (rows 1-5) shipped in Spark 1.7.0. Wave 2 (rows 6-7) waits
-for the Theme Editor checkpoint below. Built: `section_process_steps` (6),
-`section_comparison_table` (7).
+Status: Wave 1 (rows 1-5) shipped in Spark 1.7.0 and Wave 2 (rows 6-7) in
+Spark 1.8.0.
 
 ## Ground rules every section follows
 
@@ -125,8 +124,10 @@ check on the first.
   merged.
 - **Checkpoint.** Open the Theme Editor on the keer dev theme with all five
   sections on and judge the Homepage group: length, grouping, labels. Change
-  the Wave 2 specs before building them if it reads badly.
-- **Wave 2 (rows 6-7).** Comparison Table was cut from eight rows to six
+  the Wave 2 specs before building them if it reads badly. Done: saved
+  values survive a reload, and the Homepage group reads dense at 289
+  settings. Splitting it into smaller menus is a follow-up.
+- **Wave 2 (rows 6-7), Spark 1.8.0.** Comparison Table was cut from eight rows to six
   (43 fields to 35) to keep the Homepage group shorter.
 
 | # | Section | Effort | Why this position |

@@ -22,7 +22,7 @@ The Value Props section renders a row of short benefit statements, such as free 
 ## Current Render Contract
 
 - The section renders only when `settings.show_value_props` is true.
-- An item renders only when its `value_props_item_<n>_title` is set. The same test counts the rendered items, and the grid uses that count, never the slot maximum, so empty slots leave no gap.
+- An item renders only when its `value_props_item_<n>_title` has words; a title of only spaces counts as empty. The same test counts the rendered items, and the grid uses that count, never the slot maximum, so empty slots leave no gap.
 - With the toggle on and no item title set, the section renders the setup placeholder (dashed border, a heading bar and four ruled item blocks, pointer to the settings location), only in the Theme Editor or a theme preview. Live visitors see nothing. A heading alone is not enough to go live.
 - Columns: one per row below 768px; two from 768px (one when only one item renders); from 1024px, `value_props_columns` (2–4), never more than the number of rendered items. The range has no unit, but the platform saves it as a float, so a saved 3 can arrive as `3.0`; the template normalizes it with `floatformat:"0"` before comparing, as `partials/product_grid.html` does.
 - `value_props_media` decides how item images show. `none` (default) hides them. `icon` renders the image at 40px above the title. `image` renders it full width at `value_props_image_ratio` with `object-cover`. Item images are decorative (`alt=""`): the title carries the meaning.

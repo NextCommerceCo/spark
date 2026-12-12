@@ -46,6 +46,22 @@ class SectionRenderTestCase(unittest.TestCase):
         return template.render(Context({"settings": settings, **context}))
 
 
+class PressLogosLinks(SectionRenderTestCase):
+    def render_logo(self, alt):
+        return self.render("press_logo_item.html", {}, image="/logo.png", alt=alt, url="/press/")
+
+    def test_link_needs_alt_text_with_words(self):
+        for alt in ("", None, " ", "   "):
+            with self.subTest(alt=alt):
+                html = self.render_logo(alt)
+                self.assertNotIn("<a ", html)
+                self.assertIn('alt=""', html)
+        html = self.render_logo("The Daily Paper")
+        self.assertIn('<a href="/press/"', html)
+        self.assertIn('alt="The Daily Paper"', html)
+
+
+
 class ValuePropsColumns(SectionRenderTestCase):
     def settings(self, columns):
         values = {"show_value_props": True, "value_props_columns": columns}
@@ -66,6 +82,15 @@ class ValuePropsColumns(SectionRenderTestCase):
     def test_missing_value_uses_four_columns(self):
         html = self.render("section_value_props.html", self.settings(None))
         self.assertEqual(self.desktop_columns(html), ["4"])
+
+    def test_titles_of_only_spaces_count_as_empty(self):
+        settings = self.settings("4")
+        settings["value_props_item_2_title"] = "   "
+        for n in (4, 5, 6):
+            settings[f"value_props_item_{n}_title"] = ""
+        html = self.render("section_value_props.html", settings)
+        self.assertEqual(html.count("<li"), 2)
+        self.assertEqual(self.desktop_columns(html), ["2"])
 
 
 class FaqEmptyAnswers(SectionRenderTestCase):

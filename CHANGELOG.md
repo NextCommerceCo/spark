@@ -8,6 +8,8 @@ The GitHub release body is a summary, not a copy of the changelog section. Write
 
 ## Unreleased
 
+## 1.8.2 - 2026-12-12
+
 - Fixed the Theme Editor preview staying frozen on its first screen. The editor lays an invisible loading overlay over the preview frame and relies on the storefront page to remove it; the platform's `core_js` does that, and Spark, which replaces `core_js`, did not, so the preview could not be scrolled or clicked. `assets/js/spark-platform.js` now removes the overlay when the page loads inside the editor, and carries the editor's preview session id (`tspid`, or `cspid`) on same-origin links and forms, so moving between pages in the preview keeps showing unsaved settings. Links Spark already handles, same-page anchors, other hosts and new-tab links are left alone. New test `tests/js/spark-editor-preview.test.js`.
 
 ## 1.8.1 - 2026-12-12

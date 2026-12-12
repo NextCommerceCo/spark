@@ -118,7 +118,7 @@ Recommended component properties:
 - The background image is decorative; the badge takes its alt text from `cta_band_badge_alt` or is decorative.
 - Text over a background image depends on the overlay for contrast. The default 40% black overlay with white text suits mid-tone photos; a light photo needs a higher opacity.
 - The button is a link with a visible label; its focus ring takes the band text colour.
-- A light brand colour with the default white text gives white on a light band, as Promo Banner does; set a text colour in that case.
+- A light brand colour with the default white text gives white on a light band, as Promo Banner does; set a text colour in that case. The white default does not change on a light primary colour, and the Text Color help text tells merchants to set a dark colour.
 
 ## Performance
 
@@ -131,7 +131,7 @@ Fixture ids refer to [`docs/qa-fixtures.md`](../qa-fixtures.md). Check the place
 - Verify at desktop 1440px, tablet 768px, and mobile 390px and 375px.
 - Confirm the default band: primary-colour background, white heading and line, outline button with the localized label, left aligned (FX-S28).
 - Confirm the image band: background image under a 60% slate overlay, badge with alt text, centred 100-character heading and 250-character line with no overflow at 375px, primary button with custom text (FX-S29).
-- Confirm the light band shows dark text on a light background, the background image uncovered because the overlay opacity is 0, and no button without a URL (FX-S30).
+- Confirm the light band shows dark text on a light background and no button without a URL (FX-S30). An overlay opacity of 0 over a background image is checked by the CTA Band render tests.
 - Confirm the setup placeholder appears in the Theme Editor without a heading, and that the live storefront shows nothing in that state (FX-S31).
 
 ## Future Theme Section Migration

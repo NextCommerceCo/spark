@@ -934,8 +934,8 @@ Exercises: Testimonials as cards with a large centred heading: two quotes in slo
 | --- | --- |
 | `show_testimonials` | `true` |
 | `testimonials_heading` | `What customers say` |
-| `testimonials_item_1_author` / `_2_author` | `names, and a `5` rating on item 1` |
-| `every `testimonials_item_<n>_quote` | empty |
+| `testimonials_item_1_author` / `_2_author` | `Sam R.` / `Alex P.`, and a `5` rating on item 1 |
+| every `testimonials_item_<n>_quote` | empty |
 
 Exercises: Testimonials toggled on with a heading and names and ratings but no quotes; the setup placeholder renders in the Theme Editor and nothing renders live.
 

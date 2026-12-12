@@ -419,6 +419,9 @@ must submit through a path that runs its own handler (the footer's
 
 **Effort.** M.
 
+**Design note:** [`region-selector-design.md`](./region-selector-design.md) proposes the
+build; it waits for review before any code.
+
 ## Skills and import updates per release
 
 Section PRs stay self-contained. The companion repos change once per Spark

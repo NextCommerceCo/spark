@@ -115,6 +115,14 @@ class FaqEmptyAnswers(SectionRenderTestCase):
                 self.assertEqual(html.count("<details"), 1)
                 self.assertRegex(html, r"<details[^>]* open>")
 
+    def test_question_of_only_spaces_is_skipped(self):
+        settings = self.settings("<p>An answer.</p>")
+        settings["faq_item_1_question"] = "   "
+        html = self.render("section_faq.html", settings)
+        self.assertEqual(html.count("<details"), 1)
+        self.assertIn("Real question", html)
+        self.assertRegex(html, r"<details[^>]* open>")
+
     def test_all_blank_answers_hide_the_section(self):
         settings = self.settings("<p>&#xa0;</p>")
         settings["faq_item_2_answer"] = "<p>&nbsp;</p>"

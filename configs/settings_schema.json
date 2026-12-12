@@ -77,6 +77,13 @@
                 "type": "checkbox",
                 "default": false,
                 "help_text": "Display a list of questions that open to show their answers. The section shows once one question has an answer."
+            },
+            {
+                "name": "show_testimonials",
+                "label": "Show Testimonials",
+                "type": "checkbox",
+                "default": false,
+                "help_text": "Display customer quotes, as a grid or one large quote. The section shows once one quote is filled in."
             }
         ],
         "Hero": [
@@ -1589,6 +1596,433 @@
                 "label": "Text Color",
                 "type": "color",
                 "help_text": "Heading, question, and answer color. Leave blank for the theme default."
+            }
+        ],
+        "Testimonials": [
+            {
+                "name": "testimonials_heading",
+                "label": "Heading",
+                "type": "text",
+                "max_length": 80,
+                "help_text": "Optional section heading. Leave blank for no heading."
+            },
+            {
+                "name": "testimonials_heading_size",
+                "label": "Heading Size",
+                "type": "select",
+                "options": [
+                    {
+                        "name": "Small",
+                        "value": "small"
+                    },
+                    {
+                        "name": "Medium",
+                        "value": "medium"
+                    },
+                    {
+                        "name": "Large",
+                        "value": "large"
+                    }
+                ],
+                "default": "medium"
+            },
+            {
+                "name": "testimonials_heading_align",
+                "label": "Heading Alignment",
+                "type": "select",
+                "options": [
+                    {
+                        "name": "Left",
+                        "value": "left"
+                    },
+                    {
+                        "name": "Center",
+                        "value": "center"
+                    },
+                    {
+                        "name": "Right",
+                        "value": "right"
+                    }
+                ],
+                "default": "left"
+            },
+            {
+                "name": "testimonials_layout",
+                "label": "Layout",
+                "type": "select",
+                "options": [
+                    {
+                        "name": "Grid",
+                        "value": "grid"
+                    },
+                    {
+                        "name": "Single quote",
+                        "value": "single"
+                    }
+                ],
+                "default": "grid",
+                "help_text": "Grid shows up to three quotes per row and scrolls sideways on mobile. Single quote shows only the first quote, large."
+            },
+            {
+                "name": "testimonials_style",
+                "label": "Quote Style",
+                "type": "select",
+                "options": [
+                    {
+                        "name": "Plain",
+                        "value": "plain"
+                    },
+                    {
+                        "name": "Card",
+                        "value": "card"
+                    }
+                ],
+                "default": "plain"
+            },
+            {
+                "name": "testimonials_item_1_quote",
+                "label": "Quote 1",
+                "type": "text",
+                "max_length": 400,
+                "help_text": "The customer's words. Shows only when filled in. Use real quotes you have permission to publish."
+            },
+            {
+                "name": "testimonials_item_1_author",
+                "label": "Name 1",
+                "type": "text",
+                "max_length": 60
+            },
+            {
+                "name": "testimonials_item_1_detail",
+                "label": "Detail 1",
+                "type": "text",
+                "max_length": 60,
+                "help_text": "Role, location, or product bought."
+            },
+            {
+                "name": "testimonials_item_1_image",
+                "label": "Photo 1",
+                "type": "image_picker",
+                "help_text": "Optional photo of the customer or the product."
+            },
+            {
+                "name": "testimonials_item_1_rating",
+                "label": "Rating 1",
+                "type": "select",
+                "options": [
+                    {
+                        "name": "None",
+                        "value": "none"
+                    },
+                    {
+                        "name": "1 star",
+                        "value": "1"
+                    },
+                    {
+                        "name": "2 stars",
+                        "value": "2"
+                    },
+                    {
+                        "name": "3 stars",
+                        "value": "3"
+                    },
+                    {
+                        "name": "4 stars",
+                        "value": "4"
+                    },
+                    {
+                        "name": "5 stars",
+                        "value": "5"
+                    }
+                ],
+                "default": "none"
+            },
+            {
+                "name": "testimonials_item_2_quote",
+                "label": "Quote 2",
+                "type": "text",
+                "max_length": 400
+            },
+            {
+                "name": "testimonials_item_2_author",
+                "label": "Name 2",
+                "type": "text",
+                "max_length": 60
+            },
+            {
+                "name": "testimonials_item_2_detail",
+                "label": "Detail 2",
+                "type": "text",
+                "max_length": 60
+            },
+            {
+                "name": "testimonials_item_2_image",
+                "label": "Photo 2",
+                "type": "image_picker"
+            },
+            {
+                "name": "testimonials_item_2_rating",
+                "label": "Rating 2",
+                "type": "select",
+                "options": [
+                    {
+                        "name": "None",
+                        "value": "none"
+                    },
+                    {
+                        "name": "1 star",
+                        "value": "1"
+                    },
+                    {
+                        "name": "2 stars",
+                        "value": "2"
+                    },
+                    {
+                        "name": "3 stars",
+                        "value": "3"
+                    },
+                    {
+                        "name": "4 stars",
+                        "value": "4"
+                    },
+                    {
+                        "name": "5 stars",
+                        "value": "5"
+                    }
+                ],
+                "default": "none"
+            },
+            {
+                "name": "testimonials_item_3_quote",
+                "label": "Quote 3",
+                "type": "text",
+                "max_length": 400
+            },
+            {
+                "name": "testimonials_item_3_author",
+                "label": "Name 3",
+                "type": "text",
+                "max_length": 60
+            },
+            {
+                "name": "testimonials_item_3_detail",
+                "label": "Detail 3",
+                "type": "text",
+                "max_length": 60
+            },
+            {
+                "name": "testimonials_item_3_image",
+                "label": "Photo 3",
+                "type": "image_picker"
+            },
+            {
+                "name": "testimonials_item_3_rating",
+                "label": "Rating 3",
+                "type": "select",
+                "options": [
+                    {
+                        "name": "None",
+                        "value": "none"
+                    },
+                    {
+                        "name": "1 star",
+                        "value": "1"
+                    },
+                    {
+                        "name": "2 stars",
+                        "value": "2"
+                    },
+                    {
+                        "name": "3 stars",
+                        "value": "3"
+                    },
+                    {
+                        "name": "4 stars",
+                        "value": "4"
+                    },
+                    {
+                        "name": "5 stars",
+                        "value": "5"
+                    }
+                ],
+                "default": "none"
+            },
+            {
+                "name": "testimonials_item_4_quote",
+                "label": "Quote 4",
+                "type": "text",
+                "max_length": 400
+            },
+            {
+                "name": "testimonials_item_4_author",
+                "label": "Name 4",
+                "type": "text",
+                "max_length": 60
+            },
+            {
+                "name": "testimonials_item_4_detail",
+                "label": "Detail 4",
+                "type": "text",
+                "max_length": 60
+            },
+            {
+                "name": "testimonials_item_4_image",
+                "label": "Photo 4",
+                "type": "image_picker"
+            },
+            {
+                "name": "testimonials_item_4_rating",
+                "label": "Rating 4",
+                "type": "select",
+                "options": [
+                    {
+                        "name": "None",
+                        "value": "none"
+                    },
+                    {
+                        "name": "1 star",
+                        "value": "1"
+                    },
+                    {
+                        "name": "2 stars",
+                        "value": "2"
+                    },
+                    {
+                        "name": "3 stars",
+                        "value": "3"
+                    },
+                    {
+                        "name": "4 stars",
+                        "value": "4"
+                    },
+                    {
+                        "name": "5 stars",
+                        "value": "5"
+                    }
+                ],
+                "default": "none"
+            },
+            {
+                "name": "testimonials_item_5_quote",
+                "label": "Quote 5",
+                "type": "text",
+                "max_length": 400
+            },
+            {
+                "name": "testimonials_item_5_author",
+                "label": "Name 5",
+                "type": "text",
+                "max_length": 60
+            },
+            {
+                "name": "testimonials_item_5_detail",
+                "label": "Detail 5",
+                "type": "text",
+                "max_length": 60
+            },
+            {
+                "name": "testimonials_item_5_image",
+                "label": "Photo 5",
+                "type": "image_picker"
+            },
+            {
+                "name": "testimonials_item_5_rating",
+                "label": "Rating 5",
+                "type": "select",
+                "options": [
+                    {
+                        "name": "None",
+                        "value": "none"
+                    },
+                    {
+                        "name": "1 star",
+                        "value": "1"
+                    },
+                    {
+                        "name": "2 stars",
+                        "value": "2"
+                    },
+                    {
+                        "name": "3 stars",
+                        "value": "3"
+                    },
+                    {
+                        "name": "4 stars",
+                        "value": "4"
+                    },
+                    {
+                        "name": "5 stars",
+                        "value": "5"
+                    }
+                ],
+                "default": "none"
+            },
+            {
+                "name": "testimonials_item_6_quote",
+                "label": "Quote 6",
+                "type": "text",
+                "max_length": 400
+            },
+            {
+                "name": "testimonials_item_6_author",
+                "label": "Name 6",
+                "type": "text",
+                "max_length": 60
+            },
+            {
+                "name": "testimonials_item_6_detail",
+                "label": "Detail 6",
+                "type": "text",
+                "max_length": 60
+            },
+            {
+                "name": "testimonials_item_6_image",
+                "label": "Photo 6",
+                "type": "image_picker"
+            },
+            {
+                "name": "testimonials_item_6_rating",
+                "label": "Rating 6",
+                "type": "select",
+                "options": [
+                    {
+                        "name": "None",
+                        "value": "none"
+                    },
+                    {
+                        "name": "1 star",
+                        "value": "1"
+                    },
+                    {
+                        "name": "2 stars",
+                        "value": "2"
+                    },
+                    {
+                        "name": "3 stars",
+                        "value": "3"
+                    },
+                    {
+                        "name": "4 stars",
+                        "value": "4"
+                    },
+                    {
+                        "name": "5 stars",
+                        "value": "5"
+                    }
+                ],
+                "default": "none"
+            },
+            {
+                "name": "testimonials_bg_color",
+                "label": "Background Color",
+                "type": "color",
+                "help_text": "Section background. Leave blank for the page background."
+            },
+            {
+                "name": "testimonials_text_color",
+                "label": "Text Color",
+                "type": "color",
+                "help_text": "Heading, quote, and name color. Leave blank for the theme default."
             }
         ],
         "Custom CSS": [

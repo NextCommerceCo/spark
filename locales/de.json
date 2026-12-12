@@ -305,7 +305,12 @@
             "text_block": "Textblock - Einstellungen > Homepage > Textblock",
             "press_logos": "Pressestimmen - Einstellungen > Homepage > Pressestimmen",
             "value_props": "Nutzenversprechen - Einstellungen > Homepage > Nutzenversprechen",
-            "faq": "FAQ - Einstellungen > Homepage > FAQ"
+            "faq": "FAQ - Einstellungen > Homepage > FAQ",
+            "testimonials": "Kundenstimmen - Einstellungen > Homepage > Kundenstimmen"
+        },
+        "testimonials": {
+            "list_label": "Kundenstimmen",
+            "rating": "Bewertet mit {{ rating }} von 5"
         }
     }
 }

@@ -302,7 +302,8 @@
             "featured_product": "Producto destacado - Configuración > Inicio > Producto destacado",
             "image_text": "Imagen con texto - Configuración > Inicio > Imagen con texto",
             "text_block": "Bloque de texto - Configuración > Inicio > Bloque de texto",
-            "press_logos": "Logos de prensa - Configuración > Inicio > Logos de prensa"
+            "press_logos": "Logos de prensa - Configuración > Inicio > Logos de prensa",
+            "value_props": "Propuestas de valor - Configuración > Inicio > Propuestas de valor"
         }
     }
 }

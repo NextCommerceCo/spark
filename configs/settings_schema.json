@@ -63,6 +63,13 @@
                 "type": "checkbox",
                 "default": false,
                 "help_text": "Display a strip of press or publication logos below the hero."
+            },
+            {
+                "name": "show_value_props",
+                "label": "Show Value Props",
+                "type": "checkbox",
+                "default": false,
+                "help_text": "Display a row of short benefit statements, such as free shipping or how the product is made."
             }
         ],
         "Hero": [
@@ -1079,6 +1086,329 @@
                 "label": "Text Color",
                 "type": "color",
                 "help_text": "Heading color. Leave blank for the theme default."
+            }
+        ],
+        "Value Props": [
+            {
+                "name": "value_props_eyebrow",
+                "label": "Eyebrow",
+                "type": "text",
+                "max_length": 40,
+                "help_text": "Optional small label above the heading."
+            },
+            {
+                "name": "value_props_heading",
+                "label": "Heading",
+                "type": "text",
+                "max_length": 80,
+                "help_text": "Optional section heading. Leave blank for no heading."
+            },
+            {
+                "name": "value_props_heading_size",
+                "label": "Heading Size",
+                "type": "select",
+                "options": [
+                    {
+                        "name": "Small",
+                        "value": "small"
+                    },
+                    {
+                        "name": "Medium",
+                        "value": "medium"
+                    },
+                    {
+                        "name": "Large",
+                        "value": "large"
+                    }
+                ],
+                "default": "medium",
+                "help_text": "Size of the section heading."
+            },
+            {
+                "name": "value_props_heading_align",
+                "label": "Heading Alignment",
+                "type": "select",
+                "options": [
+                    {
+                        "name": "Left",
+                        "value": "left"
+                    },
+                    {
+                        "name": "Center",
+                        "value": "center"
+                    },
+                    {
+                        "name": "Right",
+                        "value": "right"
+                    }
+                ],
+                "default": "left",
+                "help_text": "Alignment of the eyebrow and heading."
+            },
+            {
+                "name": "value_props_columns",
+                "label": "Columns (Desktop)",
+                "type": "range",
+                "min": 2,
+                "max": 4,
+                "step": 1,
+                "unit": "",
+                "default": 4,
+                "help_text": "Items per row on desktop. Tablet shows two, mobile one. Never more columns than items."
+            },
+            {
+                "name": "value_props_media",
+                "label": "Item Media",
+                "type": "select",
+                "options": [
+                    {
+                        "name": "None",
+                        "value": "none"
+                    },
+                    {
+                        "name": "Icon",
+                        "value": "icon"
+                    },
+                    {
+                        "name": "Image",
+                        "value": "image"
+                    }
+                ],
+                "default": "none",
+                "help_text": "Icon shows each item's image small above its title. Image shows it full width as a card image. None hides item images."
+            },
+            {
+                "name": "value_props_image_ratio",
+                "label": "Image Ratio",
+                "type": "select",
+                "options": [
+                    {
+                        "name": "Square",
+                        "value": "square"
+                    },
+                    {
+                        "name": "Landscape",
+                        "value": "landscape"
+                    },
+                    {
+                        "name": "Portrait",
+                        "value": "portrait"
+                    }
+                ],
+                "default": "square",
+                "help_text": "Shape of item images when Item Media is Image."
+            },
+            {
+                "name": "value_props_style",
+                "label": "Item Style",
+                "type": "select",
+                "options": [
+                    {
+                        "name": "Plain",
+                        "value": "plain"
+                    },
+                    {
+                        "name": "Top Rule",
+                        "value": "rule"
+                    },
+                    {
+                        "name": "Card",
+                        "value": "card"
+                    }
+                ],
+                "default": "rule",
+                "help_text": "Top Rule adds a thin line above each item. Card draws a border around each item."
+            },
+            {
+                "name": "value_props_align",
+                "label": "Item Alignment",
+                "type": "select",
+                "options": [
+                    {
+                        "name": "Left",
+                        "value": "left"
+                    },
+                    {
+                        "name": "Center",
+                        "value": "center"
+                    }
+                ],
+                "default": "left",
+                "help_text": "Alignment of item text."
+            },
+            {
+                "name": "value_props_item_1_image",
+                "label": "Item 1 Image",
+                "type": "image_picker",
+                "help_text": "Icon or image. Shown only when Item Media is Icon or Image."
+            },
+            {
+                "name": "value_props_item_1_title",
+                "label": "Item 1 Title",
+                "type": "text",
+                "max_length": 60,
+                "help_text": "Required for the item to show."
+            },
+            {
+                "name": "value_props_item_1_body",
+                "label": "Item 1 Text",
+                "type": "text",
+                "max_length": 200,
+                "help_text": "One or two short sentences."
+            },
+            {
+                "name": "value_props_item_1_url",
+                "label": "Item 1 Link",
+                "type": "url",
+                "max_length": 500,
+                "help_text": "Optional. Links the item title."
+            },
+            {
+                "name": "value_props_item_2_image",
+                "label": "Item 2 Image",
+                "type": "image_picker",
+                "help_text": "Icon or image. Shown only when Item Media is Icon or Image."
+            },
+            {
+                "name": "value_props_item_2_title",
+                "label": "Item 2 Title",
+                "type": "text",
+                "max_length": 60,
+                "help_text": "Required for the item to show."
+            },
+            {
+                "name": "value_props_item_2_body",
+                "label": "Item 2 Text",
+                "type": "text",
+                "max_length": 200,
+                "help_text": "One or two short sentences."
+            },
+            {
+                "name": "value_props_item_2_url",
+                "label": "Item 2 Link",
+                "type": "url",
+                "max_length": 500,
+                "help_text": "Optional. Links the item title."
+            },
+            {
+                "name": "value_props_item_3_image",
+                "label": "Item 3 Image",
+                "type": "image_picker",
+                "help_text": "Icon or image. Shown only when Item Media is Icon or Image."
+            },
+            {
+                "name": "value_props_item_3_title",
+                "label": "Item 3 Title",
+                "type": "text",
+                "max_length": 60,
+                "help_text": "Required for the item to show."
+            },
+            {
+                "name": "value_props_item_3_body",
+                "label": "Item 3 Text",
+                "type": "text",
+                "max_length": 200,
+                "help_text": "One or two short sentences."
+            },
+            {
+                "name": "value_props_item_3_url",
+                "label": "Item 3 Link",
+                "type": "url",
+                "max_length": 500,
+                "help_text": "Optional. Links the item title."
+            },
+            {
+                "name": "value_props_item_4_image",
+                "label": "Item 4 Image",
+                "type": "image_picker",
+                "help_text": "Icon or image. Shown only when Item Media is Icon or Image."
+            },
+            {
+                "name": "value_props_item_4_title",
+                "label": "Item 4 Title",
+                "type": "text",
+                "max_length": 60,
+                "help_text": "Required for the item to show."
+            },
+            {
+                "name": "value_props_item_4_body",
+                "label": "Item 4 Text",
+                "type": "text",
+                "max_length": 200,
+                "help_text": "One or two short sentences."
+            },
+            {
+                "name": "value_props_item_4_url",
+                "label": "Item 4 Link",
+                "type": "url",
+                "max_length": 500,
+                "help_text": "Optional. Links the item title."
+            },
+            {
+                "name": "value_props_item_5_image",
+                "label": "Item 5 Image",
+                "type": "image_picker",
+                "help_text": "Icon or image. Shown only when Item Media is Icon or Image."
+            },
+            {
+                "name": "value_props_item_5_title",
+                "label": "Item 5 Title",
+                "type": "text",
+                "max_length": 60,
+                "help_text": "Required for the item to show."
+            },
+            {
+                "name": "value_props_item_5_body",
+                "label": "Item 5 Text",
+                "type": "text",
+                "max_length": 200,
+                "help_text": "One or two short sentences."
+            },
+            {
+                "name": "value_props_item_5_url",
+                "label": "Item 5 Link",
+                "type": "url",
+                "max_length": 500,
+                "help_text": "Optional. Links the item title."
+            },
+            {
+                "name": "value_props_item_6_image",
+                "label": "Item 6 Image",
+                "type": "image_picker",
+                "help_text": "Icon or image. Shown only when Item Media is Icon or Image."
+            },
+            {
+                "name": "value_props_item_6_title",
+                "label": "Item 6 Title",
+                "type": "text",
+                "max_length": 60,
+                "help_text": "Required for the item to show."
+            },
+            {
+                "name": "value_props_item_6_body",
+                "label": "Item 6 Text",
+                "type": "text",
+                "max_length": 200,
+                "help_text": "One or two short sentences."
+            },
+            {
+                "name": "value_props_item_6_url",
+                "label": "Item 6 Link",
+                "type": "url",
+                "max_length": 500,
+                "help_text": "Optional. Links the item title."
+            },
+            {
+                "name": "value_props_bg_color",
+                "label": "Background Color",
+                "type": "color",
+                "help_text": "Leave blank for the page background."
+            },
+            {
+                "name": "value_props_text_color",
+                "label": "Text Color",
+                "type": "color",
+                "help_text": "Heading and item text color. Leave blank for the theme default."
             }
         ],
         "Custom CSS": [

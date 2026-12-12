@@ -302,7 +302,8 @@
             "featured_product": "Ausgewähltes Produkt - Einstellungen > Homepage > Ausgewähltes Produkt",
             "image_text": "Bild mit Text - Einstellungen > Homepage > Bild mit Text",
             "text_block": "Textblock - Einstellungen > Homepage > Textblock",
-            "press_logos": "Pressestimmen - Einstellungen > Homepage > Pressestimmen"
+            "press_logos": "Pressestimmen - Einstellungen > Homepage > Pressestimmen",
+            "value_props": "Nutzenversprechen - Einstellungen > Homepage > Nutzenversprechen"
         }
     }
 }

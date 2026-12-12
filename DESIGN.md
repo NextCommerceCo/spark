@@ -353,7 +353,7 @@ JS in base.html measures `--primary-color` luminance. If light (>0.6), adds `dat
 
 These patterns are banned. If you see them in a PR, reject it.
 
-1. **3-column icon feature grids** — generic SaaS layout. Products are the feature.
+1. **Centred icon-circle feature grids as a default** — the generic SaaS three-up of icons in circles over centred copy. Products are the feature. A benefits row is allowed: Value Props ships left-aligned, with no icons and a hairline rule above each item, and icons or centring stay merchant choices, never defaults.
 2. **Centered-everything layout** — left-align text. Only center: empty states, footer copyright.
 3. **Generic hero text** — "Welcome to our store." The hero IS a product image.
 4. **Decorative gradients or blobs** — zero decorative elements.

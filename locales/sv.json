@@ -302,7 +302,8 @@
             "featured_product": "Featured Product - Settings > Homepage > Featured Product",
             "image_text": "Image with Text - Settings > Homepage > Image with Text",
             "text_block": "Text Block - Settings > Homepage > Text Block",
-            "press_logos": "Press Logos - Settings > Homepage > Press Logos"
+            "press_logos": "Press Logos - Settings > Homepage > Press Logos",
+            "value_props": "Value Props - Settings > Homepage > Value Props"
         }
     }
 }

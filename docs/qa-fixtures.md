@@ -782,6 +782,66 @@ no-heading branch, grayscale off, a dark background, and a linked logo's focus o
 Exercises: the live guard in `partials/section_press_logos.html`; the setup
 placeholder renders in the Theme Editor and nothing renders live.
 
+### FX-S16 value-props-default-row
+
+| Setting | Value |
+| --- | --- |
+| `show_value_props` | `true` |
+| `value_props_eyebrow`, `value_props_heading` | `Why shop with us`, `Made to last` |
+| `value_props_media`, `value_props_style`, `value_props_align`, `value_props_columns` | shipped defaults: `none`, `rule`, `left`, `4` |
+| `value_props_item_1_title` .. `_4_title` | `Free shipping over $50`, `30-day returns`, `Made in small batches`, `Covered by a two-year warranty on every single part we make.` |
+| `value_props_item_1_body` .. `_4_body` | one short sentence each; item 4 has a 60-character title and a 200-character body |
+| `value_props_item_2_url` | `/` |
+| `value_props_item_5_*`, `_6_*` | empty |
+
+Exercises: the default composition in `partials/section_value_props.html`
+(four left-aligned items with a top rule on one desktop row, two per row at
+768px, one per row below it), the eyebrow and heading row through
+`partials/section_heading.html`, long-copy wrapping, and a linked title in
+`partials/value_prop_item.html`.
+
+### FX-S17 value-props-image-cards
+
+| Setting | Value |
+| --- | --- |
+| `show_value_props` | `true` |
+| `value_props_eyebrow`, `value_props_heading` | empty |
+| `value_props_media`, `value_props_image_ratio`, `value_props_style`, `value_props_columns` | `image`, `landscape`, `card`, `3` |
+| `value_props_item_1_*`, `_3_*`, `_5_*` | landscape image, title, and body; slots 2, 4, and 6 empty |
+| `value_props_item_1_url` | `/` |
+| `value_props_bg_color`, `value_props_text_color` | `#1E293B`, `#F8FAFC` |
+
+Exercises: the rendered-count grid (three items fill a three-column row with
+no gaps for the empty slots), the card style with landscape images, the
+no-heading branch, and the light text colour and focus outline on a dark
+background.
+
+### FX-S18 value-props-centered-icons
+
+| Setting | Value |
+| --- | --- |
+| `show_value_props` | `true` |
+| `value_props_heading`, `value_props_heading_size`, `value_props_heading_align` | `Why it works`, `small`, `center` |
+| `value_props_media`, `value_props_style`, `value_props_align`, `value_props_columns` | `icon`, `plain`, `center`, `4` |
+| `value_props_item_2_*` | square icon, title, and body |
+| `value_props_item_6_title` | `Made in small batches`, with no icon and no body |
+| other slots | empty |
+
+Exercises: the column cap (two items with four columns set render two desktop
+columns), centred icons, an item without an icon or body, and the small
+centred heading.
+
+### FX-S19 value-props-heading-only
+
+| Setting | Value |
+| --- | --- |
+| `show_value_props` | `true` |
+| `value_props_heading` | `Made to last` |
+| `value_props_item_1_title` .. `_6_title` | empty |
+
+Exercises: the live guard in `partials/section_value_props.html`; the setup
+placeholder renders in the Theme Editor and nothing renders live.
+
 ## How to seed a dev store
 
 ### Manual, in the dashboard

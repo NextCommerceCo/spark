@@ -24,6 +24,7 @@ These are the primary design blocks for quick storefront builds. They are includ
 | `partials/section_promo_banner.html` | Homepage > Promo Banner | Full-width text and CTA promotion band. | `show_promo_banner`, `promo_banner_heading`, `promo_banner_subheading`, `promo_banner_cta_text`, `promo_banner_cta_url`, `promo_banner_bg_color`, `promo_banner_text_color`, `promo_banner_cta_style`, `promo_banner_cta_outline` |
 | `partials/section_image_text.html` | Homepage > Image with Text | 50/50 image and text split with eyebrow, heading, rich-text body, and CTA. | `show_image_text`, `image_text_image`, `image_text_image_alt`, `image_text_image_position`, `image_text_image_ratio`, `image_text_eyebrow`, `image_text_heading`, `image_text_body`, `image_text_cta_text`, `image_text_cta_url`, `image_text_cta_style`, `image_text_bg_color`, `image_text_text_color` |
 | `partials/section_press_logos.html` | Homepage > Press Logos | "As seen in" strip of up to six publication logos below the hero, optionally linked, with a grayscale option. One slot per `partials/press_logo_item.html` include. | `show_press_logos`, `press_logos_heading`, `press_logos_logo_<n>_image`, `press_logos_logo_<n>_alt`, `press_logos_logo_<n>_url` (n = 1..6), `press_logos_grayscale`, `press_logos_bg_color`, `press_logos_text_color` |
+| `partials/section_value_props.html` | Homepage > Value Props | Row of up to six short benefit statements, each with an optional icon or card image and link, after the Text Block. One slot per `partials/value_prop_item.html` include. | `show_value_props`, `value_props_eyebrow`, `value_props_heading`, `value_props_heading_size`, `value_props_heading_align`, `value_props_columns`, `value_props_media`, `value_props_image_ratio`, `value_props_style`, `value_props_align`, `value_props_item_<n>_image`, `value_props_item_<n>_title`, `value_props_item_<n>_body`, `value_props_item_<n>_url` (n = 1..6), `value_props_bg_color`, `value_props_text_color` |
 | `partials/section_text_block.html` | Homepage > Text Block | Standalone eyebrow, heading, and rich-text body below the hero, with alignment and width options. | `show_text_block`, `text_block_eyebrow`, `text_block_heading`, `text_block_body`, `text_block_align`, `text_block_width`, `text_block_bg_color`, `text_block_text_color` |
 
 ## Global Partials
@@ -101,7 +102,7 @@ Spark now covers the highest-value Intro Bootstrap controls for quick design wor
 - Featured category tiles support overlay color/opacity and text color.
 - Header supports desktop logo alignment plus light/dark navbar scheme.
 - Homepage and product detail pages support scoped custom CSS.
-- Product/category section headings support size and alignment controls.
+- Product/category section headings support size and alignment controls. `partials/section_heading.html` also takes an optional `heading_color` (inline text colour) and `heading_id` (for `aria-labelledby`); Value Props is the first caller to pass them.
 - Product grids support section-level card background colors.
 - Recommended products gained configurable heading, alignment, columns, background, and card background.
 - Product cards gained an optional border control.

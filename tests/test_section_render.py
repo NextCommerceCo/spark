@@ -4,6 +4,7 @@ Each test class renders a real partial with values a store can save.
 """
 
 import importlib.util
+import re
 import unittest
 from pathlib import Path
 
@@ -56,6 +57,40 @@ class PressLogosLinks(SectionRenderTestCase):
         html = self.render_logo("The Daily Paper")
         self.assertIn('<a href="/press/"', html)
         self.assertIn('alt="The Daily Paper"', html)
+
+
+
+class ValuePropsColumns(SectionRenderTestCase):
+    """The platform saves a range value as a float, so a saved 3 with no unit arrives as `3.0`."""
+
+    def settings(self, columns):
+        values = {"show_value_props": True, "value_props_columns": columns}
+        for n in range(1, 7):
+            values[f"value_props_item_{n}_title"] = f"Benefit {n}"
+        return values
+
+    def desktop_columns(self, html):
+        grid = re.search(r'<ul role="list" class="([^"]*)"', html).group(1)
+        return re.findall(r"lg:grid-cols-(\d)", grid)
+
+    def test_saved_values_set_the_desktop_columns(self):
+        for saved, expected in (("2", "2"), ("2.0", "2"), ("3", "3"), ("3.0", "3"), ("4.0", "4"), (3.0, "3")):
+            with self.subTest(saved=saved):
+                html = self.render("section_value_props.html", self.settings(saved))
+                self.assertEqual(self.desktop_columns(html), [expected])
+
+    def test_missing_value_uses_four_columns(self):
+        html = self.render("section_value_props.html", self.settings(None))
+        self.assertEqual(self.desktop_columns(html), ["4"])
+
+    def test_titles_of_only_spaces_count_as_empty(self):
+        settings = self.settings("4")
+        settings["value_props_item_2_title"] = "   "
+        for n in (4, 5, 6):
+            settings[f"value_props_item_{n}_title"] = ""
+        html = self.render("section_value_props.html", settings)
+        self.assertEqual(html.count("<li"), 2)
+        self.assertEqual(self.desktop_columns(html), ["2"])
 
 
 if __name__ == "__main__":

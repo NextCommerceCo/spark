@@ -110,7 +110,7 @@ Use snake_case for exported properties. If Figma display labels need to be short
 | Testimonials | `partials/section_testimonials.html` | optional heading with size and alignment, layout (grid, single), style (plain, card), six numbered quote slots (quote, name, detail, photo, rating), colors | First-pass spec in `docs/section-specs/testimonials.md`. Needs the grid with three or more quotes, the mobile scroll row, one and two quotes, a 400-character quote, the single layout, cards, and a dark background state. |
 | Text block | `partials/section_text_block.html` | text, rich text, alignment and width selects, colors | First-pass spec in `docs/section-specs/text-block.md`. Needs left/center states, three width states, heading-only and body-only states, and a long multi-paragraph body state. |
 
-These are enough for the first Figma library pass. The full roster of section partials Spark needs to ship to fully cover D2C storefronts — including FAQ, comparison table, process steps, press logos, testimonials, value props, and the rest of the Tier 1/2/3 catalog — lives in [`section-roster.md`](./section-roster.md). New section ideas should follow the section authoring unit pattern below.
+These are enough for the first Figma library pass. The full roster of section partials for D2C storefronts, with which ones ship today and which Tier 1/2/3 sections are still planned, lives in [`section-roster.md`](./section-roster.md). New section ideas should follow the section authoring unit pattern below.
 
 ## Section Spec Template
 

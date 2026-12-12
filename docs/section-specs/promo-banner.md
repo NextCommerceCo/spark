@@ -24,7 +24,7 @@ The Promo banner section renders a full-width text offer with optional subheadin
 - The section renders only when `settings.show_promo_banner` is true and `settings.promo_banner_heading` has a value.
 - The section is centered and full width.
 - Background color defaults to `var(--primary-color)` when unset.
-- Text color defaults to white when unset.
+- Text color defaults to white when unset and applies to the heading and subheading. The heading sets it inline, because the base stylesheet and the global heading colour setting give every heading its own colour.
 - Subheading renders only when present.
 - CTA renders only when `promo_banner_cta_url` is present.
 - CTA renders through `partials/cta_button.html` with a local outline color.

@@ -187,10 +187,6 @@ class CtaBandRender(SectionRenderTestCase):
         self.assertIn('href="/shop/"', html)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class ProcessStepsRender(SectionRenderTestCase):
     def settings(self, *titles, **extra):
         values = {"show_process_steps": True, **extra}
@@ -270,3 +266,6 @@ class ComparisonTableRender(SectionRenderTestCase):
         self.assertNotIn("<p", self.table(("Us", "Them"), ("Price",), comparison_table_intro="  "))
         self.assertIn("<p", self.table(("Us", "Them"), ("Price",), comparison_table_intro="How we compare."))
 
+
+if __name__ == "__main__":
+    unittest.main()

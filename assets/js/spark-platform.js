@@ -12,6 +12,8 @@
  * - core.delete_confirmation.init() - Delete confirmation dialogs
  * - core.cart.init() - Cart page quantity/frequency auto-submit and line removal
  * - funnel.init() / funnel.basket.init() - Cart open on add, basket callbacks
+ * - core.theme_settings_preview - Theme Editor preview: hides the editor's
+ *   loading overlay and carries the preview session id on links and forms
  *
  * What was already vanilla in platform and is NOT replaced:
  * - side_cart.js uses vanilla JS + GraphQL internally
@@ -20,7 +22,6 @@
  * What is intentionally dropped:
  * - jquery.validate.min.js - Use HTML5 validation instead
  * - core.variant.init() - Was empty function, Spark has its own variant picker
- * - core.theme_settings_preview - Theme-editor iframe behavior remains platform-owned
  *
  * Preview-session visibility is provided separately by spark-preview.js.
  */
@@ -228,8 +229,103 @@
         });
     }
 
+    // --- Theme Editor Preview ---
+    // Replaces core.theme_settings_preview. The Theme Editor frames the
+    // storefront in #iframePreviewTheme and lays a .theme-loading-overlay
+    // over it that only the framed page removes; while it stays, the preview
+    // cannot be scrolled or clicked. The editor's iframe src carries the
+    // preview session id (tspid, or cspid for checkout) that shows unsaved
+    // settings; every same-host link and form inside the preview keeps it so
+    // navigating does not fall back to the saved settings.
+    function initThemeEditorPreview() {
+        var frame;
+        try {
+            if (window.parent === window) return;
+            frame = window.parent.document.getElementById('iframePreviewTheme');
+        } catch (e) {
+            return; // parent on another origin: not the Theme Editor
+        }
+        if (!frame) return;
+
+        function setOverlay(show) {
+            try {
+                var overlay = window.parent.document.querySelector('.theme-loading-overlay');
+                if (overlay) overlay.style.display = show ? '' : 'none';
+            } catch (e) {}
+        }
+        setOverlay(false);
+        // Cover the preview again only once a navigation really starts (a
+        // download or a cancelled click never fires pagehide), and uncover it
+        // when the browser restores this page from its back/forward cache
+        // without running scripts again.
+        window.addEventListener('pagehide', function() { setOverlay(true); });
+        window.addEventListener('pageshow', function(e) { if (e.persisted) setOverlay(false); });
+
+        var src;
+        try { src = new URL(frame.src); } catch (e) { return; }
+        var ids = [];
+        ['tspid', 'cspid'].forEach(function(name) {
+            var value = src.searchParams.get(name);
+            if (value) ids.push([name, value]);
+        });
+        if (!ids.length) return;
+
+        function previewUrl(location) {
+            var url;
+            try { url = new URL(location, window.location.href); } catch (e) { return null; }
+            if (url.origin !== src.origin) return null;
+            ids.forEach(function(pair) { url.searchParams.set(pair[0], pair[1]); });
+            return url;
+        }
+
+        // Forms: a GET form replaces the action's query string with its own
+        // fields, so it carries the ids as hidden inputs; other forms carry
+        // them in the action.
+        document.querySelectorAll('form').forEach(function(form) {
+            var method = (form.getAttribute('method') || 'get').toLowerCase();
+            if (method === 'get') {
+                if (!previewUrl(form.getAttribute('action') || window.location.href)) return;
+                ids.forEach(function(pair) {
+                    if (form.querySelector('input[name="' + pair[0] + '"]')) return;
+                    var input = document.createElement('input');
+                    input.type = 'hidden';
+                    input.name = pair[0];
+                    input.value = pair[1];
+                    form.appendChild(input);
+                });
+            } else {
+                var url = previewUrl(form.getAttribute('action') || window.location.href);
+                if (url) form.setAttribute('action', url.href);
+            }
+        });
+
+        // Links: rewrite the href as the click goes through, after every other
+        // handler has had its say, so links that Spark handles itself (the
+        // cart drawer, menus) and same-page anchors are left alone. The
+        // composed path reaches links inside shadow roots.
+        document.addEventListener('click', function(e) {
+            if (e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            var path = e.composedPath ? e.composedPath() : [e.target];
+            var link = null;
+            for (var i = 0; i < path.length; i++) {
+                if (path[i] && path[i].tagName === 'A' && path[i].hasAttribute('href')) { link = path[i]; break; }
+            }
+            if (!link || link.hasAttribute('download')) return;
+            if (link.target && link.target !== '_self') return;
+            var href = link.getAttribute('href');
+            if (!href || href.charAt(0) === '#') return;
+            var url = previewUrl(link.href);
+            if (!url) return;
+            var here = new URL(window.location.href);
+            if (url.hash && url.pathname === here.pathname && url.search === here.search) return;
+            link.href = url.href;
+        });
+    }
+
     // --- Init ---
     // Run after DOM is ready (this script loads after the DOM)
+    // First, so a failure further down never leaves the editor preview frozen.
+    initThemeEditorPreview();
     refreshCSRF();
     initLanguageSwitcher();
     initCurrencySwitcher();

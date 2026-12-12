@@ -147,6 +147,14 @@ class TestimonialsLayout(SectionRenderTestCase):
         self.assertEqual(html.count("<blockquote"), 1)
         self.assertIn("Quote number 1", html)
 
+    def test_star_rating_accepts_a_number_or_a_string(self):
+        for rating in ("2", 2):
+            with self.subTest(rating=rating):
+                html = self.render("testimonial_item.html", {}, n="1", quote="Great", rating=rating,
+                                   first_slot="1", item_count=1)
+                self.assertEqual(html.count('fill="currentColor"'), 2)
+                self.assertEqual(html.count('fill="none"'), 3)
+
 
 if __name__ == "__main__":
     unittest.main()

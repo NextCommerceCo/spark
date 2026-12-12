@@ -1705,15 +1705,7 @@
         "comparison_table_row_6_label": "",
         "comparison_table_row_6_col_1": "",
         "comparison_table_row_6_col_2": "",
-        "comparison_table_row_6_col_3": "",
-        "comparison_table_row_7_label": "",
-        "comparison_table_row_7_col_1": "",
-        "comparison_table_row_7_col_2": "",
-        "comparison_table_row_7_col_3": "",
-        "comparison_table_row_8_label": "",
-        "comparison_table_row_8_col_1": "",
-        "comparison_table_row_8_col_2": "",
-        "comparison_table_row_8_col_3": ""
+        "comparison_table_row_6_col_3": ""
       },
       "exercises": [
         "partials/section_comparison_table.html",
@@ -1728,7 +1720,7 @@
       "id": "FX-S37",
       "group": "section-settings",
       "name": "comparison-table-three-columns-dark",
-      "description": "Comparison Table with three columns, eight rows, column 2 highlighted, on a dark background with light text: an 80-character row label, 40-character values and a 250-character intro. At 375px the table scrolls inside its own box. Secondary button.",
+      "description": "Comparison Table with three columns, six rows, column 2 highlighted, on a dark background with light text: an 80-character row label, 40-character values and a 250-character intro. At 375px the table scrolls inside its own box. Secondary button.",
       "fields": {
         "show_comparison_table": true,
         "comparison_table_heading": "Keer against the usual options",
@@ -1765,15 +1757,7 @@
         "comparison_table_row_6_label": "Feature 6",
         "comparison_table_row_6_col_1": "yes",
         "comparison_table_row_6_col_2": "no",
-        "comparison_table_row_6_col_3": "yes",
-        "comparison_table_row_7_label": "Feature 7",
-        "comparison_table_row_7_col_1": "yes",
-        "comparison_table_row_7_col_2": "no",
-        "comparison_table_row_7_col_3": "yes",
-        "comparison_table_row_8_label": "Feature 8",
-        "comparison_table_row_8_col_1": "yes",
-        "comparison_table_row_8_col_2": "no",
-        "comparison_table_row_8_col_3": "yes"
+        "comparison_table_row_6_col_3": "yes"
       },
       "exercises": [
         "partials/section_comparison_table.html",
@@ -1824,15 +1808,7 @@
         "comparison_table_row_6_label": "Colours",
         "comparison_table_row_6_col_1": "4",
         "comparison_table_row_6_col_2": "",
-        "comparison_table_row_6_col_3": "2",
-        "comparison_table_row_7_label": "",
-        "comparison_table_row_7_col_1": "",
-        "comparison_table_row_7_col_2": "",
-        "comparison_table_row_7_col_3": "",
-        "comparison_table_row_8_label": "",
-        "comparison_table_row_8_col_1": "",
-        "comparison_table_row_8_col_2": "",
-        "comparison_table_row_8_col_3": ""
+        "comparison_table_row_6_col_3": "2"
       },
       "exercises": [
         "partials/section_comparison_table.html",
@@ -1881,15 +1857,7 @@
         "comparison_table_row_6_label": "",
         "comparison_table_row_6_col_1": "",
         "comparison_table_row_6_col_2": "",
-        "comparison_table_row_6_col_3": "",
-        "comparison_table_row_7_label": "",
-        "comparison_table_row_7_col_1": "",
-        "comparison_table_row_7_col_2": "",
-        "comparison_table_row_7_col_3": "",
-        "comparison_table_row_8_label": "",
-        "comparison_table_row_8_col_1": "",
-        "comparison_table_row_8_col_2": "",
-        "comparison_table_row_8_col_3": ""
+        "comparison_table_row_6_col_3": ""
       },
       "exercises": [
         "partials/section_comparison_table.html"

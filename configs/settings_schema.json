@@ -2572,54 +2572,6 @@
                 "max_length": 40
             },
             {
-                "name": "comparison_table_row_7_label",
-                "label": "Row 7 Label",
-                "type": "text",
-                "max_length": 80
-            },
-            {
-                "name": "comparison_table_row_7_col_1",
-                "label": "Row 7 Column 1",
-                "type": "text",
-                "max_length": 40
-            },
-            {
-                "name": "comparison_table_row_7_col_2",
-                "label": "Row 7 Column 2",
-                "type": "text",
-                "max_length": 40
-            },
-            {
-                "name": "comparison_table_row_7_col_3",
-                "label": "Row 7 Column 3",
-                "type": "text",
-                "max_length": 40
-            },
-            {
-                "name": "comparison_table_row_8_label",
-                "label": "Row 8 Label",
-                "type": "text",
-                "max_length": 80
-            },
-            {
-                "name": "comparison_table_row_8_col_1",
-                "label": "Row 8 Column 1",
-                "type": "text",
-                "max_length": 40
-            },
-            {
-                "name": "comparison_table_row_8_col_2",
-                "label": "Row 8 Column 2",
-                "type": "text",
-                "max_length": 40
-            },
-            {
-                "name": "comparison_table_row_8_col_3",
-                "label": "Row 8 Column 3",
-                "type": "text",
-                "max_length": 40
-            },
-            {
                 "name": "comparison_table_cta_text",
                 "label": "Button Text",
                 "type": "text",

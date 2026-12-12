@@ -126,8 +126,8 @@ check on the first.
 - **Checkpoint.** Open the Theme Editor on the keer dev theme with all five
   sections on and judge the Homepage group: length, grouping, labels. Change
   the Wave 2 specs before building them if it reads badly.
-- **Wave 2 (rows 6-7).** Comparison Table has about 43 fields; depending on
-  the checkpoint it drops to five or six rows or is deferred.
+- **Wave 2 (rows 6-7).** Comparison Table was cut from eight rows to six
+  (43 fields to 35) to keep the Homepage group shorter.
 
 | # | Section | Effort | Why this position |
 | --- | --- | --- | --- |
@@ -329,7 +329,7 @@ plan against another.
 | `comparison_table_heading`, `comparison_table_intro` | text | Optional heading row. |
 | `comparison_table_column_<m>_label` | text, max 40 | m = 1..3 value columns. A column renders when its label is set; at least two are needed. |
 | `comparison_table_highlight` | select: none, 1, 2, 3 | Gives one column the highlight treatment (tinted background and a top border in the primary colour, or in the text colour when one is set; decided at build). |
-| `comparison_table_row_<n>_label` | text, max 80 | n = 1..8. Required for the row to render. |
+| `comparison_table_row_<n>_label` | text, max 80 | n = 1..6. Required for the row to render. |
 | `comparison_table_row_<n>_col_<m>` | text, max 40 | `yes` renders a check icon, `no` a cross icon (both with visually hidden text), anything else renders as text (for "2 years", "$0"). |
 | `comparison_table_cta_text`, `comparison_table_cta_url`, `comparison_table_cta_style` | | Optional button under the table. |
 | `comparison_table_bg_color`, `comparison_table_text_color` | color | |
@@ -342,7 +342,7 @@ focusable scroll wrapper like the one page-content tables use. Values wrap
 three-column table with long values scrolls inside its own box instead of
 widening the page.
 
-**Cost note.** 8 rows by 3 columns is 24 value fields plus labels, the
+**Cost note.** 6 rows by 3 columns is 18 value fields plus labels, the
 largest group in the theme. The slot limits are not raised without section
 instances.
 

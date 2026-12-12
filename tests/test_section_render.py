@@ -96,5 +96,24 @@ class FaqEmptyAnswers(SectionRenderTestCase):
         self.assertNotIn("<section", self.render("section_faq.html", settings))
 
 
+class TestimonialsLayout(SectionRenderTestCase):
+    def settings(self, layout):
+        values = {"show_testimonials": True, "testimonials_layout": layout}
+        for n in range(1, 5):
+            values[f"testimonials_item_{n}_quote"] = f"Quote number {n}"
+        return values
+
+    def test_grid_ignores_a_single_variable_from_the_caller(self):
+        for inherited in (None, True, "1"):
+            with self.subTest(inherited=inherited):
+                html = self.render("section_testimonials.html", self.settings("grid"), single=inherited)
+                self.assertEqual(html.count("<blockquote"), 4)
+
+    def test_single_layout_shows_the_first_quote(self):
+        html = self.render("section_testimonials.html", self.settings("single"), single=False)
+        self.assertEqual(html.count("<blockquote"), 1)
+        self.assertIn("Quote number 1", html)
+
+
 if __name__ == "__main__":
     unittest.main()

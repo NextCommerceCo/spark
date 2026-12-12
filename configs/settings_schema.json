@@ -91,6 +91,13 @@
                 "type": "checkbox",
                 "default": false,
                 "help_text": "Display a closing band with a heading and one button at the end of the homepage. The band shows once its heading is filled in."
+            },
+            {
+                "name": "show_process_steps",
+                "label": "Show Process Steps",
+                "type": "checkbox",
+                "default": false,
+                "help_text": "Display a numbered sequence such as How it works. The section shows once two steps have titles."
             }
         ],
         "Hero": [
@@ -2145,6 +2152,211 @@
                 "label": "Text Color",
                 "type": "color",
                 "help_text": "Heading, text, and outline button color. Leave blank for white. If your primary color is light and the band keeps it, set a dark color here so the text stays readable."
+            }
+        ],
+        "Process Steps": [
+            {
+                "name": "process_steps_eyebrow",
+                "label": "Eyebrow",
+                "type": "text",
+                "max_length": 60,
+                "help_text": "Optional small label above the heading."
+            },
+            {
+                "name": "process_steps_heading",
+                "label": "Heading",
+                "type": "text",
+                "max_length": 80,
+                "help_text": "Optional section heading, such as How it works."
+            },
+            {
+                "name": "process_steps_intro",
+                "label": "Intro",
+                "type": "text",
+                "max_length": 250,
+                "help_text": "Optional line under the heading."
+            },
+            {
+                "name": "process_steps_layout",
+                "label": "Layout",
+                "type": "select",
+                "options": [
+                    {
+                        "name": "Row",
+                        "value": "row"
+                    },
+                    {
+                        "name": "List",
+                        "value": "list"
+                    },
+                    {
+                        "name": "Alternating",
+                        "value": "alternating"
+                    }
+                ],
+                "default": "row",
+                "help_text": "Row puts the steps side by side from tablet width. List stacks them with the number at the side. Alternating gives each step a row with its image, switching sides. Every layout stacks on mobile."
+            },
+            {
+                "name": "process_steps_show_numbers",
+                "label": "Show Step Numbers",
+                "type": "checkbox",
+                "default": true,
+                "help_text": "Numbers count the steps that show, so an empty slot leaves no gap."
+            },
+            {
+                "name": "process_steps_image_ratio",
+                "label": "Image Ratio",
+                "type": "select",
+                "options": [
+                    {
+                        "name": "Square",
+                        "value": "square"
+                    },
+                    {
+                        "name": "Landscape",
+                        "value": "landscape"
+                    },
+                    {
+                        "name": "Portrait",
+                        "value": "portrait"
+                    }
+                ],
+                "default": "square"
+            },
+            {
+                "name": "process_steps_step_1_image",
+                "label": "Step 1 Image",
+                "type": "image_picker",
+                "help_text": "Optional photo for the step."
+            },
+            {
+                "name": "process_steps_step_1_title",
+                "label": "Step 1 Title",
+                "type": "text",
+                "max_length": 80,
+                "help_text": "The step shows only with a title. The section needs at least two."
+            },
+            {
+                "name": "process_steps_step_1_body",
+                "label": "Step 1 Text",
+                "type": "text",
+                "max_length": 300
+            },
+            {
+                "name": "process_steps_step_2_image",
+                "label": "Step 2 Image",
+                "type": "image_picker"
+            },
+            {
+                "name": "process_steps_step_2_title",
+                "label": "Step 2 Title",
+                "type": "text",
+                "max_length": 80
+            },
+            {
+                "name": "process_steps_step_2_body",
+                "label": "Step 2 Text",
+                "type": "text",
+                "max_length": 300
+            },
+            {
+                "name": "process_steps_step_3_image",
+                "label": "Step 3 Image",
+                "type": "image_picker"
+            },
+            {
+                "name": "process_steps_step_3_title",
+                "label": "Step 3 Title",
+                "type": "text",
+                "max_length": 80
+            },
+            {
+                "name": "process_steps_step_3_body",
+                "label": "Step 3 Text",
+                "type": "text",
+                "max_length": 300
+            },
+            {
+                "name": "process_steps_step_4_image",
+                "label": "Step 4 Image",
+                "type": "image_picker"
+            },
+            {
+                "name": "process_steps_step_4_title",
+                "label": "Step 4 Title",
+                "type": "text",
+                "max_length": 80
+            },
+            {
+                "name": "process_steps_step_4_body",
+                "label": "Step 4 Text",
+                "type": "text",
+                "max_length": 300
+            },
+            {
+                "name": "process_steps_step_5_image",
+                "label": "Step 5 Image",
+                "type": "image_picker"
+            },
+            {
+                "name": "process_steps_step_5_title",
+                "label": "Step 5 Title",
+                "type": "text",
+                "max_length": 80
+            },
+            {
+                "name": "process_steps_step_5_body",
+                "label": "Step 5 Text",
+                "type": "text",
+                "max_length": 300
+            },
+            {
+                "name": "process_steps_cta_text",
+                "label": "Button Text",
+                "type": "text",
+                "max_length": 40,
+                "help_text": "Leave blank to use the localized default."
+            },
+            {
+                "name": "process_steps_cta_url",
+                "label": "Button URL",
+                "type": "url",
+                "help_text": "Where the button links to (e.g. /catalogue/). Leave blank to hide the button.",
+                "max_length": 500
+            },
+            {
+                "name": "process_steps_cta_style",
+                "label": "Button Style",
+                "type": "select",
+                "options": [
+                    {
+                        "name": "Primary",
+                        "value": "primary"
+                    },
+                    {
+                        "name": "Secondary",
+                        "value": "secondary"
+                    },
+                    {
+                        "name": "Outline",
+                        "value": "outline"
+                    }
+                ],
+                "default": "primary",
+                "help_text": "Primary fills with your primary color, Secondary is a quiet bordered button, Outline follows the section text color."
+            },
+            {
+                "name": "process_steps_bg_color",
+                "label": "Background Color",
+                "type": "color",
+                "help_text": "Section background. Leave blank for the page background."
+            },
+            {
+                "name": "process_steps_text_color",
+                "label": "Text Color",
+                "type": "color",
+                "help_text": "Heading, step, and number color. Leave blank for the theme default."
             }
         ],
         "Custom CSS": [

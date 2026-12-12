@@ -8,6 +8,8 @@ The GitHub release body is a summary, not a copy of the changelog section. Write
 
 ## Unreleased
 
+- Added the Process Steps homepage section (`partials/section_process_steps.html`, Theme Settings > Homepage > Process Steps, toggle `show_process_steps`, off by default): a numbered sequence of two to five steps, each with a title, optional text, and an optional image, after Image with Text. It goes live once two steps have titles. Steps sit in a row, stack as a list with the number at the side and a thumbnail, or alternate image and text rows; every layout stacks on mobile. Numbers come from a CSS counter over the steps that render, so an empty slot leaves no gap, and can be turned off. An optional eyebrow, heading, intro, button (three-way style, localized "Shop now" fallback), and background and text colours complete it. New locale key `homepage.placeholder.process_steps` is in all eleven locale files. QA fixtures FX-S32 to FX-S35. `assets/main.css` grows from 56,734 to 57,844 bytes.
+
 ## 1.7.0 - 2026-12-12
 
 - Fixed section buttons so a long label wraps inside its container instead of widening or clipping the page: `.btn` is capped at its container and wraps between words, and the shared section button (`partials/cta_button.html`) also breaks a long unbroken label, which form buttons beside an input do not, so they keep their width. Buttons are at least 44px tall below 768px, the touch-target minimum in `DESIGN.md`; desktop buttons keep their 40px height. `assets/main.css` grows from 56,574 to 56,734 bytes.

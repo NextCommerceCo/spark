@@ -1,0 +1,27 @@
+{# One Process Steps slot. Expects title, body, image, layout (row, list, alternating), ratio, show_numbers, title_tag; optional text_color. Renders only with a title that has words (the section test). Numbers come from a CSS counter on the list, so skipped slots never leave a gap; the image is decorative because the title carries the meaning. #}
+{% if title|default:""|wordcount %}
+<li class="min-w-0 [counter-increment:step]{% if layout == 'list' %} flex gap-content{% elif layout == 'alternating' and image %} grid grid-cols-1 md:grid-cols-2 gap-content-md md:gap-content-lg items-center{% endif %}">
+    {% if image and layout != 'list' %}
+        <div class="ps-media {% if ratio == 'portrait' %}aspect-[4/5]{% elif ratio == 'landscape' %}aspect-[4/3]{% else %}aspect-square{% endif %} overflow-hidden rounded-card bg-slate-100{% if layout == 'row' %} mb-4{% endif %}">
+            <img src="{{ image }}" alt="" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+    {% endif %}
+    {% if show_numbers and layout == 'list' %}
+        <span class="shrink-0 inline-flex items-center justify-center w-10 h-10 border border-current text-base font-semibold tabular-nums before:content-[counter(step)]{% if not text_color %} text-slate-800{% endif %}" aria-hidden="true"></span>
+    {% endif %}
+    <div class="min-w-0{% if layout == 'list' %} flex-1{% endif %}">
+        {% if show_numbers and layout != 'list' %}
+            <span class="inline-flex items-center justify-center w-10 h-10 mb-4 border border-current text-base font-semibold tabular-nums before:content-[counter(step)]{% if not text_color %} text-slate-800{% endif %}" aria-hidden="true"></span>
+        {% endif %}
+        <{{ title_tag }} class="text-h3 font-semibold break-words mb-2{% if not text_color %} text-slate-800{% endif %}"{% if text_color %} style="color: {{ text_color }};"{% endif %}>{{ title }}</{{ title_tag }}>
+        {% if body|default:""|wordcount %}
+            <p class="break-words{% if not text_color %} text-slate-600{% endif %}">{{ body }}</p>
+        {% endif %}
+    </div>
+    {% if image and layout == 'list' %}
+        <div class="shrink-0 self-start w-24 md:w-40 {% if ratio == 'portrait' %}aspect-[4/5]{% elif ratio == 'landscape' %}aspect-[4/3]{% else %}aspect-square{% endif %} overflow-hidden rounded-card bg-slate-100">
+            <img src="{{ image }}" alt="" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+    {% endif %}
+</li>
+{% endif %}

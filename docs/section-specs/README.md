@@ -21,6 +21,7 @@ Each spec should describe one merchant-configurable section across Figma, Theme 
 | [FAQ](faq.md) | First pass | `partials/section_faq.html` |
 | [Testimonials](testimonials.md) | First pass | `partials/section_testimonials.html` |
 | [CTA band](cta-band.md) | First pass | `partials/section_cta_band.html` |
+| [Process steps](process-steps.md) | First pass | `partials/section_process_steps.html` |
 
 Use `docs/figma-section-library-plan.md` for the overall workflow and library structure, and [`docs/section-roster.md`](../section-roster.md) for the full Tier 1/2/3 partial roster Spark should ship to fully cover modern D2C storefronts.
 

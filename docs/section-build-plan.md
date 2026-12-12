@@ -6,7 +6,7 @@ components that sit outside the roster. Each section ships as its own branch
 and PR, in the order below.
 
 Status: Wave 1 (rows 1-5) shipped in Spark 1.7.0. Wave 2 (rows 6-7) waits
-for the Theme Editor checkpoint below.
+for the Theme Editor checkpoint below. Built: `section_process_steps` (6).
 
 ## Ground rules every section follows
 

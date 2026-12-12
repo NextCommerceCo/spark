@@ -24,7 +24,7 @@ The Press Logos section renders an "as seen in" strip: an optional small label a
 - The section renders only when `settings.show_press_logos` is true.
 - A slot renders only when its `press_logos_logo_<n>_image` is set. The same test counts the rendered logos, and the grid uses that count, never the slot maximum, so an empty slot leaves no gap.
 - With the toggle on and no logo image set, the section renders the setup placeholder (dashed border, a row of neutral blocks, pointer to the settings location), only in the Theme Editor or a theme preview. Live visitors see nothing. A heading alone is not enough to go live.
-- A logo links to `press_logos_logo_<n>_url` only when it also has alt text (`press_logos_logo_<n>_alt`), so every link has an accessible name. Without alt text the logo renders unlinked with `alt=""`, which marks it decorative.
+- A logo links to `press_logos_logo_<n>_url` only when it also has alt text (`press_logos_logo_<n>_alt`) with words, so alt text of only spaces counts as none and every link has an accessible name. Without alt text the logo renders unlinked with `alt=""`, which marks it decorative.
 - Logos keep their own proportions: each renders at a fixed height (2rem, 2.5rem from 768px) and never wider than its grid cell, scaled with `object-contain`. Spark does not crop logos into boxes.
 - `press_logos_grayscale` (on by default) applies the `grayscale` filter to every logo so mixed brand colours read as one strip.
 - The heading renders as a small uppercase `h2` and names the section through `aria-labelledby`. It is empty by default: there is no default copy and no localized fallback.

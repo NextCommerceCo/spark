@@ -26,6 +26,7 @@ The Featured categories section renders merchant-selected category image tiles. 
 - Category tiles link to `category.get_absolute_url`.
 - Category images use `category.image.url`; when missing, Spark renders a quiet fixed-height placeholder.
 - Overlay color and opacity apply to every tile.
+- The platform returns the saved opacity with its `%` unit, so the template prints it as is. An opacity of 0 renders `opacity: 0`; a missing value falls back to `20%`.
 - Text color applies to every category label.
 - There is no client-side behavior and no GraphQL dependency.
 

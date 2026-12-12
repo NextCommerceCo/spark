@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 TEXT_COLOR = re.compile(r"settings\.(\w+_text_color)")
 HEADING_TAG = re.compile(r"<h[1-6]\b[^>]*>", re.S)
+COLOR_DECLARATION = re.compile(r"(?<![-\w])color\s*:")
 
 
 class SectionHeadingColorTests(unittest.TestCase):
@@ -28,10 +29,17 @@ class SectionHeadingColorTests(unittest.TestCase):
                 checked += 1
                 with self.subTest(template=str(path.relative_to(ROOT)), tag=tag[:80]):
                     self.assertTrue(
-                        any(setting in tag for setting in settings) or "color:" in tag,
+                        any(setting in tag for setting in settings) or COLOR_DECLARATION.search(tag),
                         "heading ignores the section text colour",
                     )
         self.assertGreater(checked, 0)
+
+    def test_only_a_color_declaration_counts(self):
+        self.assertTrue(COLOR_DECLARATION.search('<h2 style="color: #fff;">'))
+        self.assertTrue(COLOR_DECLARATION.search('<h2 style="font-weight: 600;color:#fff">'))
+        self.assertFalse(COLOR_DECLARATION.search('<h2 style="background-color: #fff;">'))
+        self.assertFalse(COLOR_DECLARATION.search('<h2 style="border-color: #fff;">'))
+        self.assertFalse(COLOR_DECLARATION.search('<h2 class="text-color-accent">'))
 
 
 if __name__ == "__main__":

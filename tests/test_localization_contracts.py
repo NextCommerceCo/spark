@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LOCALIZED_DEFAULT_OVERRIDE_SETTINGS = {
     "ab_link_text",
     "cart_header_title",
+    "faq_heading",
     "featured_categories_header",
     "featured_product_header",
     "featured_product_cta_text",

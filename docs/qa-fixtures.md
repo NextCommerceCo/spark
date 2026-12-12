@@ -842,6 +842,52 @@ centred heading.
 Exercises: the live guard in `partials/section_value_props.html`; the setup
 placeholder renders in the Theme Editor and nothing renders live.
 
+### FX-S20 faq-default-stacked
+
+| Setting | Value |
+| --- | --- |
+| `show_faq` | `true` |
+| `faq_heading` | empty (the localized "Frequently asked questions" shows) |
+| `faq_intro` | `<p>Still stuck? <a href="/">Contact us</a> and we reply within a day.</p>` |
+| `faq_layout` | `stacked` |
+| `faq_open_first` | `false` |
+| `faq_item_1` .. `_5` | five questions with short one-paragraph answers |
+| `faq_item_3_question`, `faq_item_3_answer` | a 150-character question and a 1000-character answer with a list and a link |
+
+Exercises: the shipped defaults in `partials/section_faq.html` and
+`partials/faq_item.html`: the heading fallback, intro link, closed items, and
+long-copy wrapping at 375px.
+
+### FX-S21 faq-split-dark-open-first
+
+| Setting | Value |
+| --- | --- |
+| `show_faq` | `true` |
+| `faq_heading` | `Questions before you buy` |
+| `faq_intro` | `<p>Anything else? <a href="/">Write to us</a>.</p>` |
+| `faq_layout` | `split` |
+| `faq_open_first` | `true` |
+| `faq_item_1_question` | `Is this question skipped?`, with no answer |
+| `faq_item_2`, `_4`, `_7` | question and answer; item 4's answer has an `h3` and a link |
+| `faq_bg_color` / `faq_text_color` | `#1E293B` / `#F8FAFC` |
+
+Exercises: the split layout from 768px, the slot predicate (slot 1 is skipped,
+so slot 2 is the first item and opens), and text colour on the heading,
+questions, intro and answer links, the answer heading, and focus outlines.
+
+### FX-S22 faq-questions-only
+
+| Setting | Value |
+| --- | --- |
+| `show_faq` | `true` |
+| `faq_heading` | `Questions` |
+| `faq_item_1_question` .. `_3_question` | three questions |
+| every `faq_item_<n>_answer` | empty, except `faq_item_3_answer` = `<p><br></p>` |
+
+Exercises: the live guard in `partials/section_faq.html`, including an
+editor-empty answer; the setup placeholder renders in the Theme Editor and
+nothing renders live.
+
 ## How to seed a dev store
 
 ### Manual, in the dashboard

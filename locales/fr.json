@@ -291,7 +291,8 @@
             "featured_products": "Produits en vedette",
             "featured_categories": "Acheter par catégorie",
             "promo_banner": "Offre à durée limitée",
-            "featured_product": "Produit en vedette"
+            "featured_product": "Produit en vedette",
+            "faq": "Questions fréquentes"
         },
         "placeholder": {
             "hero_image": "Image principale",
@@ -303,7 +304,8 @@
             "image_text": "Image avec texte - Paramètres > Accueil > Image avec texte",
             "text_block": "Bloc de texte - Paramètres > Accueil > Bloc de texte",
             "press_logos": "Logos presse - Paramètres > Accueil > Logos presse",
-            "value_props": "Arguments clés - Paramètres > Accueil > Arguments clés"
+            "value_props": "Arguments clés - Paramètres > Accueil > Arguments clés",
+            "faq": "FAQ - Paramètres > Accueil > FAQ"
         }
     }
 }

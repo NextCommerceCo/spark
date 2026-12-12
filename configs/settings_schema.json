@@ -70,6 +70,13 @@
                 "type": "checkbox",
                 "default": false,
                 "help_text": "Display a row of short benefit statements, such as free shipping or how the product is made."
+            },
+            {
+                "name": "show_faq",
+                "label": "Show FAQ",
+                "type": "checkbox",
+                "default": false,
+                "help_text": "Display a list of questions that open to show their answers. The section shows once one question has an answer."
             }
         ],
         "Hero": [
@@ -1409,6 +1416,179 @@
                 "label": "Text Color",
                 "type": "color",
                 "help_text": "Heading and item text color. Leave blank for the theme default."
+            }
+        ],
+        "FAQ": [
+            {
+                "name": "faq_heading",
+                "label": "Heading",
+                "type": "text",
+                "max_length": 80,
+                "help_text": "Leave blank for \"Frequently asked questions\" in the store's language."
+            },
+            {
+                "name": "faq_intro",
+                "label": "Intro",
+                "type": "richtext",
+                "max_length": 500,
+                "help_text": "Optional text under the heading, such as a link to your contact page."
+            },
+            {
+                "name": "faq_layout",
+                "label": "Layout",
+                "type": "select",
+                "options": [
+                    {
+                        "name": "Stacked",
+                        "value": "stacked"
+                    },
+                    {
+                        "name": "Split",
+                        "value": "split"
+                    }
+                ],
+                "default": "stacked",
+                "help_text": "Split puts the heading and intro beside the questions on tablet and desktop."
+            },
+            {
+                "name": "faq_open_first",
+                "label": "Open First Question",
+                "type": "checkbox",
+                "default": false,
+                "help_text": "Show the first question's answer when the page loads."
+            },
+            {
+                "name": "faq_item_1_question",
+                "label": "Question 1",
+                "type": "text",
+                "max_length": 150,
+                "help_text": "Shows only when it has an answer."
+            },
+            {
+                "name": "faq_item_1_answer",
+                "label": "Answer 1",
+                "type": "richtext",
+                "max_length": 1000
+            },
+            {
+                "name": "faq_item_2_question",
+                "label": "Question 2",
+                "type": "text",
+                "max_length": 150
+            },
+            {
+                "name": "faq_item_2_answer",
+                "label": "Answer 2",
+                "type": "richtext",
+                "max_length": 1000
+            },
+            {
+                "name": "faq_item_3_question",
+                "label": "Question 3",
+                "type": "text",
+                "max_length": 150
+            },
+            {
+                "name": "faq_item_3_answer",
+                "label": "Answer 3",
+                "type": "richtext",
+                "max_length": 1000
+            },
+            {
+                "name": "faq_item_4_question",
+                "label": "Question 4",
+                "type": "text",
+                "max_length": 150
+            },
+            {
+                "name": "faq_item_4_answer",
+                "label": "Answer 4",
+                "type": "richtext",
+                "max_length": 1000
+            },
+            {
+                "name": "faq_item_5_question",
+                "label": "Question 5",
+                "type": "text",
+                "max_length": 150
+            },
+            {
+                "name": "faq_item_5_answer",
+                "label": "Answer 5",
+                "type": "richtext",
+                "max_length": 1000
+            },
+            {
+                "name": "faq_item_6_question",
+                "label": "Question 6",
+                "type": "text",
+                "max_length": 150
+            },
+            {
+                "name": "faq_item_6_answer",
+                "label": "Answer 6",
+                "type": "richtext",
+                "max_length": 1000
+            },
+            {
+                "name": "faq_item_7_question",
+                "label": "Question 7",
+                "type": "text",
+                "max_length": 150
+            },
+            {
+                "name": "faq_item_7_answer",
+                "label": "Answer 7",
+                "type": "richtext",
+                "max_length": 1000
+            },
+            {
+                "name": "faq_item_8_question",
+                "label": "Question 8",
+                "type": "text",
+                "max_length": 150
+            },
+            {
+                "name": "faq_item_8_answer",
+                "label": "Answer 8",
+                "type": "richtext",
+                "max_length": 1000
+            },
+            {
+                "name": "faq_item_9_question",
+                "label": "Question 9",
+                "type": "text",
+                "max_length": 150
+            },
+            {
+                "name": "faq_item_9_answer",
+                "label": "Answer 9",
+                "type": "richtext",
+                "max_length": 1000
+            },
+            {
+                "name": "faq_item_10_question",
+                "label": "Question 10",
+                "type": "text",
+                "max_length": 150
+            },
+            {
+                "name": "faq_item_10_answer",
+                "label": "Answer 10",
+                "type": "richtext",
+                "max_length": 1000
+            },
+            {
+                "name": "faq_bg_color",
+                "label": "Background Color",
+                "type": "color",
+                "help_text": "Section background. Leave blank for the page background."
+            },
+            {
+                "name": "faq_text_color",
+                "label": "Text Color",
+                "type": "color",
+                "help_text": "Heading, question, and answer color. Leave blank for the theme default."
             }
         ],
         "Custom CSS": [

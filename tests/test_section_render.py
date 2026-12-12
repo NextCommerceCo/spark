@@ -93,5 +93,41 @@ class ValuePropsColumns(SectionRenderTestCase):
         self.assertEqual(self.desktop_columns(html), ["2"])
 
 
+class FaqEmptyAnswers(SectionRenderTestCase):
+    BLANKS = ("", None, "<p><br></p>", "<p>&nbsp;</p>", "<p>&#160;</p>", "<p>&#xA0;</p>",
+              "<p>&#xa0;</p>", "<p>&#Xa0;</p>", "<p>&NBSP;</p>", "<p>\u00a0</p>")
+
+    def settings(self, first_answer):
+        return {
+            "show_faq": True,
+            "faq_open_first": True,
+            "faq_item_1_question": "Blank question",
+            "faq_item_1_answer": first_answer,
+            "faq_item_2_question": "Real question",
+            "faq_item_2_answer": "<p>A real answer.</p>",
+        }
+
+    def test_blank_answers_are_skipped_and_the_first_real_answer_opens(self):
+        for blank in self.BLANKS:
+            with self.subTest(answer=blank):
+                html = self.render("section_faq.html", self.settings(blank))
+                self.assertNotIn("Blank question", html)
+                self.assertEqual(html.count("<details"), 1)
+                self.assertRegex(html, r"<details[^>]* open>")
+
+    def test_question_of_only_spaces_is_skipped(self):
+        settings = self.settings("<p>An answer.</p>")
+        settings["faq_item_1_question"] = "   "
+        html = self.render("section_faq.html", settings)
+        self.assertEqual(html.count("<details"), 1)
+        self.assertIn("Real question", html)
+        self.assertRegex(html, r"<details[^>]* open>")
+
+    def test_all_blank_answers_hide_the_section(self):
+        settings = self.settings("<p>&#xa0;</p>")
+        settings["faq_item_2_answer"] = "<p>&nbsp;</p>"
+        self.assertNotIn("<section", self.render("section_faq.html", settings))
+
+
 if __name__ == "__main__":
     unittest.main()

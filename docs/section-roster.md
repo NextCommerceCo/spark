@@ -111,7 +111,7 @@ this stock.
 **Purpose:** Side-by-side feature matrix with check/x indicators.
 **Status:** Shipped. Spec in [`section-specs/comparison-table.md`](./section-specs/comparison-table.md);
 the sketch below was built to the build plan instead: up to three value
-columns (`comparison_table_column_<m>_label`) and eight rows
+columns (`comparison_table_column_<m>_label`) and six rows
 (`comparison_table_row_<n>_label`, `comparison_table_row_<n>_col_<m>`, where
 `yes` and `no` render a check and a cross), a `comparison_table_highlight`
 select, an optional button, and background and text colours.

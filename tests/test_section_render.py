@@ -1,8 +1,6 @@
-"""Render homepage section partials with saved Theme Settings values.
+"""Render homepage section partials with Theme Settings values and check the markup.
 
-The platform stores a `range` value as a float and returns it as a string
-with its unit appended, so a saved 3 with no unit reaches the template as
-`3.0`. These tests render the real partials with those values.
+Each test class renders a real partial with values a store can save.
 """
 
 import importlib.util
@@ -63,6 +61,8 @@ class PressLogosLinks(SectionRenderTestCase):
 
 
 class ValuePropsColumns(SectionRenderTestCase):
+    """The platform saves a range value as a float, so a saved 3 with no unit arrives as `3.0`."""
+
     def settings(self, columns):
         values = {"show_value_props": True, "value_props_columns": columns}
         for n in range(1, 7):

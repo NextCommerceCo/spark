@@ -14,7 +14,7 @@
             <span class="inline-flex items-center justify-center w-10 h-10 mb-4 border border-current text-base font-semibold tabular-nums before:content-[counter(step)]{% if not text_color %} text-slate-800{% endif %}" aria-hidden="true"></span>
         {% endif %}
         <{{ title_tag }} class="text-h3 font-semibold break-words mb-2{% if not text_color %} text-slate-800{% endif %}"{% if text_color %} style="color: {{ text_color }};"{% endif %}>{{ title }}</{{ title_tag }}>
-        {% if body %}
+        {% if body|default:""|wordcount %}
             <p class="break-words{% if not text_color %} text-slate-600{% endif %}">{{ body }}</p>
         {% endif %}
     </div>

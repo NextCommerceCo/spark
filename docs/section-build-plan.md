@@ -5,9 +5,8 @@ Ordered scope for the Tier 1 homepage section partials that are still
 components that sit outside the roster. Each section ships as its own branch
 and PR, in the order below.
 
-Status: in build, one PR per section, stacked in the order below. Shipped:
-`section_press_logos` (1), `section_value_props` (2), `section_faq` (3),
-`section_testimonials` (4), `section_cta_band` (5).
+Status: Wave 1 (rows 1-5) shipped in Spark 1.7.0. Wave 2 (rows 6-7) waits
+for the Theme Editor checkpoint below.
 
 ## Ground rules every section follows
 

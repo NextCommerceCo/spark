@@ -187,8 +187,6 @@ class CtaBandRender(SectionRenderTestCase):
         self.assertIn('href="/shop/"', html)
 
 
-if __name__ == "__main__":
-    unittest.main()
 
 
 class ProcessStepsRender(SectionRenderTestCase):
@@ -222,3 +220,6 @@ class ProcessStepsRender(SectionRenderTestCase):
             "Pick", "Pack", process_steps_eyebrow="Simple", process_steps_intro="Three steps.", process_steps_step_1_body="Choose."))
         self.assertEqual(html.count("<p"), 3)
 
+
+if __name__ == "__main__":
+    unittest.main()

@@ -87,13 +87,13 @@ profile grid", "feature row above the fold on a PDP".
 
 ### 2. `section_process_steps`
 **Purpose:** Numbered sequence with photo + body per step. Technology
+and process explainers.
 **Status:** Shipped. Spec in [`section-specs/process-steps.md`](./section-specs/process-steps.md);
 the sketch below was built as an optional eyebrow, heading and intro,
 `process_steps_layout` (row, list, alternating), `process_steps_show_numbers`
 (CSS-counted, so empty slots leave no gap), `process_steps_image_ratio`,
 five `process_steps_step_<n>_image` / `_title` / `_body` slots (live with
 two titled steps), an optional button, and background and text colours.
-and process explainers.
 **Pattern:** "Three-stage filtration system", "how the membership
 works in 4 steps", "from order to doorstep".
 **Shopify analog:** Origin-theme process step block; Dawn doesn't ship

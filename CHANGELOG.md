@@ -8,6 +8,8 @@ The GitHub release body is a summary, not a copy of the changelog section. Write
 
 ## Unreleased
 
+## 1.8.1 - 2026-12-12
+
 - Split the Homepage Theme Settings menu, which had grown to 289 settings in 17 groups, into five menus: Homepage (section toggles, Hero, Custom CSS), Homepage Products (Featured Product, Featured Products, On Sale, Featured Categories), Homepage Content (Image with Text, Text Block, Value Props, Process Steps, Comparison Table), Homepage Trust (Press Logos, Testimonials, FAQ), and Homepage Promotions (Promo Banner, CTA Band). No setting was renamed or changed, and saved values stay where they are, because settings are saved by name rather than by menu. The section placeholders in all eleven locale files, the section specs and the partial comments name the new menus.
 
 ## 1.8.0 - 2026-12-12

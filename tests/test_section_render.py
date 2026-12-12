@@ -189,3 +189,84 @@ class CtaBandRender(SectionRenderTestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ProcessStepsRender(SectionRenderTestCase):
+    def settings(self, *titles, **extra):
+        values = {"show_process_steps": True, **extra}
+        for n, title in enumerate(titles, 1):
+            values[f"process_steps_step_{n}_title"] = title
+        return values
+
+    def test_section_needs_two_titled_steps(self):
+        for titles in (("Pick",), ("Pick", " "), ("Pick", "   ", "")):
+            with self.subTest(titles=titles):
+                self.assertNotIn("<section", self.render("section_process_steps.html", self.settings(*titles)))
+        html = self.render("section_process_steps.html", self.settings("Pick", " ", "Pack"))
+        self.assertIn("<ol", html)
+        self.assertEqual(html.count("<li"), 2)
+
+    def test_step_titles_are_h3_under_a_heading_and_h2_without(self):
+        html = self.render("section_process_steps.html", self.settings("Pick", "Pack", process_steps_heading="How it works"))
+        self.assertIn('id="process-steps-heading"', html)
+        self.assertEqual(html.count("<h3"), 2)
+        html = self.render("section_process_steps.html", self.settings("Pick", "Pack", process_steps_heading=" "))
+        self.assertNotIn("process-steps-heading", html)
+        self.assertNotIn("<h3", html)
+
+    def test_eyebrow_intro_and_body_of_only_spaces_render_nothing(self):
+        html = self.render("section_process_steps.html", self.settings(
+            "Pick", "Pack", process_steps_eyebrow=" ", process_steps_intro="  ", process_steps_step_1_body=" "))
+        self.assertNotIn("<p", html)
+        html = self.render("section_process_steps.html", self.settings(
+            "Pick", "Pack", process_steps_eyebrow="Simple", process_steps_intro="Three steps.", process_steps_step_1_body="Choose."))
+        self.assertEqual(html.count("<p"), 3)
+
+
+class ComparisonTableRender(SectionRenderTestCase):
+    def settings(self, columns, rows, **extra):
+        values = {"show_comparison_table": True, **extra}
+        for n, label in enumerate(columns, 1):
+            values[f"comparison_table_column_{n}_label"] = label
+        for n, label in enumerate(rows, 1):
+            values[f"comparison_table_row_{n}_label"] = label
+        return values
+
+    def table(self, *args, **extra):
+        return self.render("section_comparison_table.html", self.settings(*args, **extra))
+
+    def test_section_needs_two_columns_and_one_row(self):
+        for columns, rows in ((("Us",), ("Price",)), (("Us", "Them"), ()), (("Us", " "), ("Price",)), (("Us", "Them"), (" ",))):
+            with self.subTest(columns=columns, rows=rows):
+                self.assertNotIn("<section", self.table(columns, rows))
+        html = self.table(("Us", " ", "Them"), ("Price", "  ", "Shipping"))
+        self.assertEqual(html.count('<th scope="col"'), 2)
+        self.assertEqual(html.count('<th scope="row"'), 2)
+
+    def test_yes_and_no_render_icons_and_other_values_render_as_text(self):
+        html = self.table(("Us", "Them"), ("Price",), comparison_table_row_1_col_1=" Yes ",
+                          comparison_table_row_1_col_2="no")
+        self.assertEqual(html.count('class="sr-only"'), 2)
+        html = self.table(("Us", "Them"), ("Price",), comparison_table_row_1_col_1="$20",
+                          comparison_table_row_1_col_2="Yes, with fees")
+        self.assertNotIn('class="sr-only"', html)
+        self.assertIn("$20", html)
+        self.assertIn("Yes, with fees", html)
+
+    def test_highlight_accepts_a_number_or_a_string(self):
+        for saved in ("2", 2):
+            with self.subTest(saved=saved):
+                html = self.table(("Us", "Them"), ("Price", "Speed"), comparison_table_highlight=saved)
+                self.assertEqual(html.count("bg-[var(--comparison-table-tint)]"), 3)
+        html = self.table(("Us", "Them"), ("Price",), comparison_table_highlight="none")
+        self.assertNotIn("bg-[var(--comparison-table-tint)]", html)
+
+    def test_highlight_uses_no_positioned_cells(self):
+        html = self.table(("Us", "Them"), ("Price",), comparison_table_highlight="1")
+        self.assertNotIn("before:", html)
+        self.assertNotIn("isolate", html)
+
+    def test_intro_of_only_spaces_renders_nothing(self):
+        self.assertNotIn("<p", self.table(("Us", "Them"), ("Price",), comparison_table_intro="  "))
+        self.assertIn("<p", self.table(("Us", "Them"), ("Price",), comparison_table_intro="How we compare."))
+

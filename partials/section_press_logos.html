@@ -1,0 +1,42 @@
+{# Spark homepage press logos section: an "as seen in" strip of up to six publication logos. Controlled by Homepage > Sections + Press Logos settings. #}
+{% if settings.show_press_logos %}
+    {% with s1=settings.press_logos_logo_1_image|yesno:"1,0,0" s2=settings.press_logos_logo_2_image|yesno:"1,0,0" s3=settings.press_logos_logo_3_image|yesno:"1,0,0" s4=settings.press_logos_logo_4_image|yesno:"1,0,0" s5=settings.press_logos_logo_5_image|yesno:"1,0,0" s6=settings.press_logos_logo_6_image|yesno:"1,0,0" %}
+    {% with logo_count=s1|add:s2|add:s3|add:s4|add:s5|add:s6 %}
+    {% if logo_count > 0 %}
+    <section class="py-section-y md:py-section-y-md"
+             {% if settings.press_logos_heading %}aria-labelledby="press-logos-heading"{% endif %}
+             {% if settings.press_logos_bg_color or settings.press_logos_text_color %}style="{% if settings.press_logos_bg_color %}background-color: {{ settings.press_logos_bg_color }};{% endif %}{% if settings.press_logos_text_color %} color: {{ settings.press_logos_text_color }};{% endif %}"{% endif %}>
+        <div class="container">
+            {% if settings.press_logos_heading %}
+                <h2 id="press-logos-heading" class="text-xs font-semibold uppercase tracking-wide break-words mb-6 {% if not settings.press_logos_text_color %}text-slate-500{% endif %}"{% if settings.press_logos_text_color %} style="color: {{ settings.press_logos_text_color }};"{% endif %}>{{ settings.press_logos_heading }}</h2>
+            {% endif %}
+            <ul role="list" class="grid items-center gap-x-content gap-y-content-md md:gap-x-content-md lg:gap-x-content-lg {% if logo_count == 1 %}grid-cols-1{% elif logo_count == 2 or logo_count == 4 %}grid-cols-2{% else %}grid-cols-3{% endif %} {% if logo_count == 1 %}md:grid-cols-1{% elif logo_count == 2 %}md:grid-cols-2{% elif logo_count == 3 %}md:grid-cols-3{% elif logo_count == 4 %}md:grid-cols-4{% elif logo_count == 5 %}md:grid-cols-5{% else %}md:grid-cols-6{% endif %}">
+                {% include "partials/press_logo_item.html" with image=settings.press_logos_logo_1_image alt=settings.press_logos_logo_1_alt url=settings.press_logos_logo_1_url grayscale=settings.press_logos_grayscale text_color=settings.press_logos_text_color %}
+                {% include "partials/press_logo_item.html" with image=settings.press_logos_logo_2_image alt=settings.press_logos_logo_2_alt url=settings.press_logos_logo_2_url grayscale=settings.press_logos_grayscale text_color=settings.press_logos_text_color %}
+                {% include "partials/press_logo_item.html" with image=settings.press_logos_logo_3_image alt=settings.press_logos_logo_3_alt url=settings.press_logos_logo_3_url grayscale=settings.press_logos_grayscale text_color=settings.press_logos_text_color %}
+                {% include "partials/press_logo_item.html" with image=settings.press_logos_logo_4_image alt=settings.press_logos_logo_4_alt url=settings.press_logos_logo_4_url grayscale=settings.press_logos_grayscale text_color=settings.press_logos_text_color %}
+                {% include "partials/press_logo_item.html" with image=settings.press_logos_logo_5_image alt=settings.press_logos_logo_5_alt url=settings.press_logos_logo_5_url grayscale=settings.press_logos_grayscale text_color=settings.press_logos_text_color %}
+                {% include "partials/press_logo_item.html" with image=settings.press_logos_logo_6_image alt=settings.press_logos_logo_6_alt url=settings.press_logos_logo_6_url grayscale=settings.press_logos_grayscale text_color=settings.press_logos_text_color %}
+            </ul>
+        </div>
+    </section>
+    {% elif request.is_setting_preview or request.COOKIES.preview_theme %}
+    {# Setup placeholder: Theme Editor and theme preview only. Both bypass the page cache, so a live shopper never receives it. #}
+    <section class="container py-12 md:py-16">
+        <div class="border-2 border-dashed border-slate-200 p-8">
+            <div class="h-3 w-1/6 bg-slate-100 rounded mb-6"></div>
+            <div class="grid grid-cols-3 md:grid-cols-6 gap-6">
+                <div class="h-8 bg-slate-100 rounded"></div>
+                <div class="h-8 bg-slate-100 rounded"></div>
+                <div class="h-8 bg-slate-100 rounded"></div>
+                <div class="h-8 bg-slate-100 rounded"></div>
+                <div class="h-8 bg-slate-100 rounded"></div>
+                <div class="h-8 bg-slate-100 rounded"></div>
+            </div>
+        </div>
+        <p class="text-center text-xs text-slate-300 mt-4">{% t "homepage.placeholder.press_logos" %}</p>
+    </section>
+    {% endif %}
+    {% endwith %}
+    {% endwith %}
+{% endif %}

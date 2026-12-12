@@ -301,7 +301,8 @@
             "on_sale": "On Sale - Settings > Homepage > On Sale > Products",
             "featured_product": "Featured Product - Settings > Homepage > Featured Product",
             "image_text": "Image with Text - Settings > Homepage > Image with Text",
-            "text_block": "Text Block - Settings > Homepage > Text Block"
+            "text_block": "Text Block - Settings > Homepage > Text Block",
+            "press_logos": "Press Logos - Settings > Homepage > Press Logos"
         }
     }
 }

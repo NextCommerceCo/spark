@@ -5,7 +5,8 @@ Ordered scope for the Tier 1 homepage section partials that are still
 components that sit outside the roster. Each section ships as its own branch
 and PR, in the order below.
 
-Status: plan, awaiting review. Nothing here is built yet.
+Status: in build, one PR per section, stacked in the order below. Shipped:
+`section_press_logos` (1).
 
 ## Ground rules every section follows
 
@@ -155,6 +156,7 @@ under the hero.
 | `press_logos_logo_<n>_url` | url | Optional link to the article. A logo links only when it also has alt text, so every link has an accessible name; without alt it renders unlinked with `alt=""`. |
 | `press_logos_grayscale` | checkbox, default true | Tailwind `grayscale` utility, which `sass-compat` already accepts (the function sits in a custom property). |
 | `press_logos_bg_color` | color | |
+| `press_logos_text_color` | color | Heading colour, per the colours ground rule. Added at build. |
 
 **Live when** at least one logo image is set.
 

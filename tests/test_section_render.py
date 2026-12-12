@@ -46,6 +46,22 @@ class SectionRenderTestCase(unittest.TestCase):
         return template.render(Context({"settings": settings, **context}))
 
 
+class PressLogosLinks(SectionRenderTestCase):
+    def render_logo(self, alt):
+        return self.render("press_logo_item.html", {}, image="/logo.png", alt=alt, url="/press/")
+
+    def test_link_needs_alt_text_with_words(self):
+        for alt in ("", None, " ", "   "):
+            with self.subTest(alt=alt):
+                html = self.render_logo(alt)
+                self.assertNotIn("<a ", html)
+                self.assertIn('alt=""', html)
+        html = self.render_logo("The Daily Paper")
+        self.assertIn('<a href="/press/"', html)
+        self.assertIn('alt="The Daily Paper"', html)
+
+
+
 class ValuePropsColumns(SectionRenderTestCase):
     def settings(self, columns):
         values = {"show_value_props": True, "value_props_columns": columns}

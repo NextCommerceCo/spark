@@ -13,7 +13,7 @@ The Value Props section renders a row of short benefit statements, such as free 
 | Current Interface | Global Theme Settings under `show_value_props` and `value_props_*` |
 | Current Implementation | `partials/section_value_props.html`, one slot per `partials/value_prop_item.html` include, heading row through `partials/section_heading.html` |
 | Included from | `templates/index.html`, after Text Block and before Featured Product |
-| Settings groups | `Homepage > Sections`, `Homepage > Value Props` |
+| Settings groups | `Homepage > Sections`, `Homepage Content > Value Props` |
 | Defaults file | `configs/settings_data.json` |
 | Design references | `value_props-desktop`, `value_props-tablet`, `value_props-mobile` |
 | Runtime JS | None |

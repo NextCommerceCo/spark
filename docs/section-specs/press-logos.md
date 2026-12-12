@@ -13,7 +13,7 @@ The Press Logos section renders an "as seen in" strip: an optional small label a
 | Current Interface | Global Theme Settings under `show_press_logos` and `press_logos_*` |
 | Current Implementation | `partials/section_press_logos.html`, one slot per `partials/press_logo_item.html` include |
 | Included from | `templates/index.html`, directly after the hero |
-| Settings groups | `Homepage > Sections`, `Homepage > Press Logos` |
+| Settings groups | `Homepage > Sections`, `Homepage Trust > Press Logos` |
 | Defaults file | `configs/settings_data.json` |
 | Design references | `press_logos-desktop`, `press_logos-tablet`, `press_logos-mobile` |
 | Runtime JS | None |

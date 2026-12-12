@@ -13,7 +13,7 @@ The Image with text section renders a 50/50 split of one image and one copy colu
 | Current Interface | Global Theme Settings under `show_image_text` and `image_text_*` |
 | Current Implementation | `partials/section_image_text.html` |
 | Included from | `templates/index.html` |
-| Settings groups | `Homepage > Sections`, `Homepage > Image with Text` |
+| Settings groups | `Homepage > Sections`, `Homepage Content > Image with Text` |
 | Defaults file | `configs/settings_data.json` |
 | Design references | `image_text-desktop`, `image_text-tablet`, `image_text-mobile` |
 | Runtime JS | None |

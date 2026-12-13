@@ -138,12 +138,23 @@
             return Math.max(toInt(stepper.getAttribute('value'), 0), 0);
         }
 
+        /**
+         * One pick per product. The same product can reach the builder twice (a parent
+         * and one of its own children both in Bundle Choices), and the cart merges both
+         * into one line, so the add and the landed check both count per product.
+         */
         _picks() {
             var picks = [];
+            var byPk = {};
             for (var i = 0; i < this._steppers.length; i++) {
                 var quantity = this._quantity(this._steppers[i]);
-                if (quantity > 0) {
-                    picks.push({ productPk: toInt(this._steppers[i].getAttribute('data-bundle-pk'), 0), quantity: quantity });
+                if (quantity <= 0) continue;
+                var pk = toInt(this._steppers[i].getAttribute('data-bundle-pk'), 0);
+                if (byPk[pk]) {
+                    byPk[pk].quantity += quantity;
+                } else {
+                    byPk[pk] = { productPk: pk, quantity: quantity };
+                    picks.push(byPk[pk]);
                 }
             }
             return picks;

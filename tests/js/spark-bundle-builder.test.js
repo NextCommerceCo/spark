@@ -369,6 +369,22 @@ async function testFailedAddRequestRereadsAndRestores() {
     assert.equal(eventsOf(env, 'spark:cart:added').length, 0);
 }
 
+async function testOneProductListedTwiceCountsAsOneLine() {
+    // A parent and one of its own children both in Bundle Choices: product 37 has two steppers.
+    const env = createBuilder({ choices: [{ pk: 37, max: 15 }, { pk: 38, max: 15 }, { pk: 37, max: 15 }] });
+    env.pick(0, 1);
+    env.pick(2, 1);
+    env.pick(1, 1);
+    env.button.dispatchEvent({ type: 'click' });
+    await settle();
+    assert.deepEqual(env.calls.addLines[0], [
+        { productPk: 37, quantity: 2, properties: { Bundle: LABEL } },
+        { productPk: 38, quantity: 1, properties: { Bundle: LABEL } }
+    ], 'picks of the same product go as one line');
+    assert.equal(eventsOf(env, 'spark:cart:added').length, 1, 'the merged cart line counts as landed');
+    assert.equal(env.calls.updateCartLines.length + env.calls.removeCartLines.length, 0);
+}
+
 async function testRepeatClicksWhileBusyAddOnce() {
     const env = createBuilder();
     env.pick(0, 3);
@@ -404,6 +420,7 @@ const tests = [
     ['failed restore opens the drawer', testFailedRestoreOpensTheDrawer],
     ['failed first read sends nothing and restores nothing', testFailedFirstReadSendsNothingAndRestoresNothing],
     ['failed add request rereads and restores', testFailedAddRequestRereadsAndRestores],
+    ['one product listed twice counts as one line', testOneProductListedTwiceCountsAsOneLine],
     ['repeat clicks while busy add once', testRepeatClicksWhileBusyAddOnce],
     ['helpers read properties and errors', testHelpersReadPropertiesAndErrors],
     ['JavaScript asset stays ASCII', testJsAssetStaysAscii]

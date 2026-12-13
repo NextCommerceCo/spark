@@ -42,7 +42,7 @@ Allowed `spark:cart:updated` actions:
 | `<spark-cart-drawer>` | `spark:cart:updated`, `spark:cart:added`, `spark:cart:toggle` | Renders the side cart after it is loaded, opens after add, and toggles drawer visibility. |
 | Header cart trigger in `theme.js` | User click | Dispatches `spark:cart:toggle`. |
 | `<spark-add-to-cart>` | Form submit | Calls `SparkCartClient.addToCart`, then dispatches `spark:cart:added`. |
-| `<spark-bundle-builder>` | Add button | Calls `SparkCartClient.addLines` once for every pick, then dispatches `spark:cart:added` once. On a failed or partial add it restores the bundle's lines and dispatches nothing; if the restore fails it dispatches `spark:cart:updated` with the last cart and opens the drawer. |
+| `<spark-bundle-builder>` | Add button | Calls `SparkCartClient.addLines` once with every pick, then dispatches `spark:cart:added` once. On a failed or partial add it restores the bundle's lines and dispatches nothing; if the restore fails it dispatches `spark:cart:updated` with the last cart and opens the drawer. |
 
 ## Contract Rules
 

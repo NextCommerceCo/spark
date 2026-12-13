@@ -6,8 +6,8 @@ Never push `configs/settings_data.json` to a live store by default; it overwrite
 
 ## Mechanical Scope
 
-- Spark has 19 partial files that reference `settings.*` directly.
-- Spark has 3 setting-backed layout/template surfaces outside `partials/`: `layouts/base.html`, `templates/index.html`, and `templates/catalogue/product.html`.
+- Spark has 32 partial files that reference `settings.*` directly.
+- Spark has 4 setting-backed layout/template surfaces outside `partials/`: `layouts/base.html`, `templates/index.html`, `templates/catalogue/product.html`, and `templates/catalogue/product.bundle.html`.
 - Utility partials and inline icon partials are listed separately because they support the rendering system without owning Theme Settings.
 
 ## Homepage Section Partials

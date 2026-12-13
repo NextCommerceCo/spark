@@ -143,9 +143,17 @@ function load(options) {
         await flush();
         assert.equal(uk.submitCount, 1, 'cap submits with the cached token');
         assert.equal(us.submitCount, 0, 'only the first switch posts');
-        page.timers.advance(10000);
+        page.timers.advance(9999);
         await flush();
         assert.equal(uk.submitCount, 1, 'no second POST after the cap');
+        page.document.dispatch('submit', { target: us });
+        assert.equal(us.getAttribute('aria-busy'), null, 'still locked while the navigation may be loading');
+
+        // A navigation that never happens releases the lock 10 s after the POST.
+        page.timers.advance(1);
+        assert.equal(uk.getAttribute('aria-busy'), null);
+        page.document.dispatch('submit', { target: us });
+        assert.equal(us.getAttribute('aria-busy'), 'true', 'a new switch works after the release');
     }
 
     // Fresh token on load: the switch posts as soon as the refresh has settled.
@@ -163,13 +171,36 @@ function load(options) {
     // Refresh failing at load and on retry still submits with the cached token.
     {
         const uk = regionForm('uk');
-        const page = load({ regionForms: [uk], fetchPlan: ['fail', 'fail', 'fail'] });
-        await flush(); await flush();
-        page.document.dispatch('submit', { target: uk });
+        const page = load({ regionForms: [uk], fetchPlan: ['fail', 'fail', 'fail', 'fail'] });
         for (let i = 0; i < 5; i += 1) await flush();
+        assert.equal(page.fetchCount(), 2, 'load attempt and load retry');
+        page.document.dispatch('submit', { target: uk });
+        for (let i = 0; i < 8; i += 1) await flush();
         assert.equal(uk.submitCount, 1);
         assert.equal(page.tokens[0].value, 'cached');
-        assert.equal(page.fetchCount(), 3, 'load, load retry, one retry at switch time');
+        assert.equal(page.fetchCount(), 4, 'the switch makes its own attempt and retry');
+    }
+
+    // After the load-time attempts failed, a transient failure at switch time is retried.
+    {
+        const uk = regionForm('uk');
+        const page = load({ regionForms: [uk], fetchPlan: ['fail', 'fail', 'fail', 'ok'] });
+        for (let i = 0; i < 5; i += 1) await flush();
+        page.document.dispatch('submit', { target: uk });
+        for (let i = 0; i < 8; i += 1) await flush();
+        assert.equal(page.tokens[0].value, 'fresh', 'switch-time retry refreshed the token');
+        assert.equal(uk.submitCount, 1);
+    }
+
+    // A switch during the load attempt follows the load retry instead of starting its own.
+    {
+        const uk = regionForm('uk');
+        const page = load({ regionForms: [uk], fetchPlan: ['fail', 'ok'] });
+        page.document.dispatch('submit', { target: uk });
+        for (let i = 0; i < 8; i += 1) await flush();
+        assert.equal(page.fetchCount(), 2);
+        assert.equal(page.tokens[0].value, 'fresh');
+        assert.equal(uk.submitCount, 1);
     }
 
     // Failing once then succeeding refreshes the token before posting.
@@ -198,6 +229,23 @@ function load(options) {
         await flush();
         assert.equal(uk.submitCount, 1);
         assert.equal(currency.submitCount, 0);
+    }
+
+    // A second change to the pending select goes back to the first choice, not the rendered one.
+    {
+        const currency = selectForm('set-currency');
+        currency.select.options.push({ value: 'EUR', defaultSelected: false, selected: false });
+        const page = load({ selectForms: [currency], fetchPlan: ['hang'] });
+        const choose = (value) => currency.select.options.forEach((o) => { o.selected = o.value === value; });
+        choose('USD');
+        currency.dispatch('change', { target: currency.select });
+        choose('EUR');
+        currency.dispatch('change', { target: currency.select });
+        const selected = currency.select.options.filter((o) => o.selected).map((o) => o.value);
+        assert.deepEqual(selected, ['USD'], 'the first choice is what posts');
+        page.timers.advance(6000);
+        await flush();
+        assert.equal(currency.submitCount, 1);
     }
 
     // A single-market select change waits for the refresh, then submits.
@@ -239,16 +287,18 @@ function load(options) {
         assert.equal(uk.submitCount, 0, 'the cleared switch never posts');
     }
 
-    // Escape closes an open selector, focuses its summary, and stops at the disclosure.
+    // Escape closes an open selector wherever focus is, focuses its summary, and
+    // stops before the #mobile-nav listener.
     {
         const summary = { focused: false, focus() { this.focused = true; } };
         const details = new FakeElement({ open: true, querySelector: () => summary });
         const page = load({ details: [details] });
-        const event = details.dispatch('keydown', { key: 'Escape' });
-        assert.equal(details.open, false);
+        const closeButton = new FakeElement();
+        const event = page.document.dispatch('keydown', { key: 'Escape', target: closeButton });
+        assert.equal(details.open, false, 'closes even with focus outside the disclosure');
         assert.equal(summary.focused, true);
         assert.equal(event.propagationStopped, true);
-        const closed = details.dispatch('keydown', { key: 'Escape' });
+        const closed = page.document.dispatch('keydown', { key: 'Escape', target: closeButton });
         assert.equal(closed.propagationStopped, false, 'a closed selector lets Escape reach #mobile-nav');
 
         // Outside click closes; inside click does not.

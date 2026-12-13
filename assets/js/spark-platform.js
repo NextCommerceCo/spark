@@ -62,13 +62,29 @@
 
     var csrfReady = null;
 
-    // Settles once the page's tokens are fresh, or after one retry has failed.
+    function attemptCSRF() {
+        csrfReady = refreshCSRF();
+        return csrfReady;
+    }
+
+    // Page load: one attempt and one retry.
+    function refreshOnLoad() {
+        attemptCSRF().then(function(ok) {
+            if (!ok) attemptCSRF();
+        });
+    }
+
+    // Settles true once the page's tokens are fresh. Waits for the attempt in
+    // flight (following the load retry if one starts); if the page's last
+    // attempt failed, makes a new attempt with its own retry.
     function freshCSRF() {
-        if (!csrfReady) csrfReady = refreshCSRF();
-        return csrfReady.then(function(ok) {
+        var current = csrfReady || attemptCSRF();
+        return current.then(function(ok) {
             if (ok) return true;
-            csrfReady = refreshCSRF();
-            return csrfReady;
+            if (csrfReady !== current) return freshCSRF();
+            return attemptCSRF().then(function(again) {
+                return again || attemptCSRF();
+            });
         });
     }
 
@@ -78,8 +94,10 @@
     // refresh (capped at SWITCH_WAIT_MS, then it posts with the cached token),
     // and while one switch waits every other switch is ignored, so a double
     // click or a second choice never sends a second POST.
+    var SWITCH_RELEASE_MS = 10000;
     var pendingSwitch = null;
     var pendingTimer = null;
+    var pendingSelectValue = null;
 
     function switchButtons() {
         return document.querySelectorAll('form[data-region-form] button[type="submit"]');
@@ -90,6 +108,7 @@
         pendingTimer = null;
         if (pendingSwitch && pendingSwitch.removeAttribute) pendingSwitch.removeAttribute('aria-busy');
         pendingSwitch = null;
+        pendingSelectValue = null;
         switchButtons().forEach(function(button) {
             button.removeAttribute('aria-disabled');
         });
@@ -108,18 +127,29 @@
             if (sent || pendingSwitch !== form) return;
             sent = true;
             if (pendingTimer) clearTimeout(pendingTimer);
-            pendingTimer = null;
             form.submit();
+            // If the navigation is stopped or blocked, release the lock so the
+            // shopper can switch again without reloading.
+            pendingTimer = setTimeout(clearPendingSwitch, SWITCH_RELEASE_MS);
         }
         pendingTimer = setTimeout(send, SWITCH_WAIT_MS);
         freshCSRF().then(send, send);
         return true;
     }
 
-    // Put a select back on the option the page rendered as selected.
-    function resetSelect(select) {
+    function selectedValue(select) {
+        var chosen = null;
         Array.prototype.forEach.call(select.options || [], function(option) {
-            option.selected = option.defaultSelected;
+            if (option.selected) chosen = option.value;
+        });
+        return chosen;
+    }
+
+    // Put a select back on the given value, or on the option the page
+    // rendered as selected when value is null.
+    function restoreSelect(select, value) {
+        Array.prototype.forEach.call(select.options || [], function(option) {
+            option.selected = value === null ? option.defaultSelected : option.value === value;
         });
     }
 
@@ -137,7 +167,14 @@
             form.addEventListener('change', function(e) {
                 var select = e.target;
                 if (!select || select.tagName !== 'SELECT') return;
-                if (!submitSwitch(form)) resetSelect(select);
+                var value = selectedValue(select);
+                if (submitSwitch(form)) {
+                    pendingSelectValue = value;
+                    return;
+                }
+                // The pending POST serialises this form when it is sent, so a
+                // second change to the same select goes back to the first choice.
+                restoreSelect(select, pendingSwitch === form ? pendingSelectValue : null);
             });
         });
 
@@ -152,21 +189,27 @@
     }
 
     // --- Region Selector Disclosure ---
-    // Escape closes an open selector and returns focus to its summary without
-    // reaching the document listener that closes #mobile-nav; a click outside
-    // closes it.
+    // Escape closes an open selector and returns focus to its summary. The
+    // listener runs in the capture phase on document, so it sees Escape
+    // wherever focus is (Safari does not focus a clicked summary, and
+    // #mobile-nav focuses its close button) and stops it before the listener
+    // that closes #mobile-nav. A click outside closes the selector.
     function initRegionSelectors() {
         var selectors = document.querySelectorAll('details[data-region-selector]');
         if (!selectors.length) return;
-        selectors.forEach(function(details) {
-            details.addEventListener('keydown', function(e) {
-                if (e.key !== 'Escape' || !details.open) return;
-                e.stopPropagation();
-                details.open = false;
-                var summary = details.querySelector('summary');
-                if (summary) summary.focus();
+        document.addEventListener('keydown', function(e) {
+            if (e.key !== 'Escape') return;
+            var open = null;
+            selectors.forEach(function(details) {
+                if (!details.open) return;
+                if (!open || details.contains(e.target)) open = details;
             });
-        });
+            if (!open) return;
+            e.stopPropagation();
+            open.open = false;
+            var summary = open.querySelector('summary');
+            if (summary) summary.focus();
+        }, true);
         document.addEventListener('click', function(e) {
             selectors.forEach(function(details) {
                 if (details.open && !details.contains(e.target)) details.open = false;
@@ -405,7 +448,7 @@
     // Run after DOM is ready (this script loads after the DOM)
     // First, so a failure further down never leaves the editor preview frozen.
     initThemeEditorPreview();
-    freshCSRF();
+    refreshOnLoad();
     initMarketSwitching();
     initRegionSelectors();
     initDeleteConfirmation();

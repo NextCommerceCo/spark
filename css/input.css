@@ -435,7 +435,16 @@
         padding: 0.5rem;
         cursor: pointer;
         list-style: none;
+    }
+
+    /* In the header the active market stays on one line and truncates. */
+    .spark-region-selector--header .spark-region-selector__current {
+        display: inline-block;
+        max-width: 14rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
         white-space: nowrap;
+        vertical-align: bottom;
     }
 
     /* Shown only when no market matches the request (the current span renders empty). */
@@ -468,7 +477,9 @@
         position: absolute;
         right: 0;
         z-index: 40;
+        width: max-content;
         min-width: 14rem;
+        max-width: calc(100vw - 2rem);
         margin-top: 0.25rem;
         padding: 0.25rem 0;
         background-color: #FFFFFF;
@@ -483,15 +494,19 @@
         margin-bottom: 0.25rem;
     }
 
+    /* Below sm the footer row is centred, so the panel centres on its summary. */
+    @media (max-width: 639px) {
+        .spark-region-selector--footer .spark-region-selector__panel {
+            right: auto;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+    }
+
     .spark-region-selector--mobile .spark-region-selector__summary {
         width: 100%;
         padding: 0.75rem 1rem;
         color: #334155;
-    }
-
-    .spark-region-selector--mobile .spark-region-selector__summary,
-    .spark-region-selector--mobile .spark-region-selector__option {
-        white-space: normal;
     }
 
     .spark-region-selector--mobile .spark-region-selector__panel {
@@ -507,7 +522,6 @@
         width: 100%;
         padding: 0.5rem 1rem;
         text-align: left;
-        white-space: nowrap;
         cursor: pointer;
     }
 

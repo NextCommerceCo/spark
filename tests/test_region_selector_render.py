@@ -157,5 +157,12 @@ class HeaderPlacement(RegionSelectorRenderTestCase):
                 self.assertEqual("spark-region-selector--mobile" in header, shown)
 
 
+    def test_one_market_header_has_no_empty_wrapper(self):
+        for placement in ("header", "both"):
+            with self.subTest(placement=placement):
+                header = self.markets("header.html", [GB], GB, settings={"region_selector_placement": placement})
+                self.assertNotIn('<div class="hidden md:block">', header)
+
+
 if __name__ == "__main__":
     unittest.main()

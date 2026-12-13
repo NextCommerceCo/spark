@@ -510,6 +510,9 @@
     }
 
     .spark-region-selector--mobile .spark-region-selector__panel {
+        width: auto;
+        min-width: 0;
+        max-width: none;
         position: static;
         margin: 0;
         border: 0;

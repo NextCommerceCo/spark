@@ -5,7 +5,7 @@
 {% regroup storefront_geos|dictsort:"language" by language as region_languages %}
 <details class="spark-region-selector spark-region-selector--{{ region_context|default:'footer' }}" data-region-selector>
     <summary class="spark-region-selector__summary">
-        <span>{% if geo %}{{ geo.country.name }}{% if region_languages|length > 1 %} ({{ geo.language|upper }}){% endif %} · {{ geo.currency.code }}{% else %}{{ request.COUNTRY_CODE }} · {{ request.CURRENCY_CODE }}{% endif %}</span><span class="sr-only">, {% t 'navigation.region.change' %}</span>
+        <span class="spark-region-selector__current">{% for market in storefront_geos %}{% if market.country.code == request.COUNTRY_CODE and market.language == request.LANGUAGE_CODE and market.currency.code == request.CURRENCY_CODE %}{{ market.country.name }}{% if region_languages|length > 1 %} ({{ market.language|upper }}){% endif %} · {{ market.currency.code }}{% endif %}{% endfor %}</span><span class="spark-region-selector__fallback">{{ request.COUNTRY_CODE }} · {{ request.CURRENCY_CODE }}</span><span class="sr-only">, {% t 'navigation.region.change' %}</span>
         <span class="spark-region-selector__chevron" aria-hidden="true">{% include 'partials/icons/chevron-down.html' %}</span>
     </summary>
     <ul class="spark-region-selector__panel">

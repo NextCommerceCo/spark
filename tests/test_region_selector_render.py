@@ -75,9 +75,19 @@ class RegionSelectorMarkup(RegionSelectorRenderTestCase):
         current = re.search(r'<button[^>]*aria-current="true"[^>]*>(.*?)</button>', html, flags=re.S).group(1)
         self.assertIn("United States", current)
         summary = re.search(r"<summary[^>]*>(.*?)</summary>", html, flags=re.S).group(1)
-        self.assertIn("United States · USD", summary)
+        self.assertIn('<span class="spark-region-selector__current">United States · USD</span>', summary)
         self.assertNotIn("aria-label", summary)
         self.assertIn('class="sr-only"', summary)
+
+    def test_summary_uses_the_market_matching_the_request_without_geo(self):
+        html = self.markets("region_selector.html", [GB, US], US, geo=None)
+        current = re.search(r'<span class="spark-region-selector__current">(.*?)</span>', html, flags=re.S).group(1)
+        self.assertEqual(current, "United States · USD")
+
+    def test_summary_is_empty_for_the_css_fallback_when_no_market_matches(self):
+        html = self.markets("region_selector.html", [GB, US], GB, request={"COUNTRY_CODE": "FR", "LANGUAGE_CODE": "fr", "CURRENCY_CODE": "EUR"})
+        self.assertIn('<span class="spark-region-selector__current"></span><span class="spark-region-selector__fallback">FR · EUR</span>', html)
+        self.assertNotIn('aria-current="true"', html)
 
     def test_one_language_hides_language_codes(self):
         html = self.markets("region_selector.html", [GB, US], GB)

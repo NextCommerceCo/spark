@@ -141,9 +141,13 @@
             });
         });
 
-        // A page restored from the back/forward cache can switch again.
+        // A page restored from the back/forward cache can switch again. The
+        // first load fires pageshow too, so only a restore clears the switch:
+        // a click made before the page finished loading must still post.
         if (window.addEventListener) {
-            window.addEventListener('pageshow', clearPendingSwitch);
+            window.addEventListener('pageshow', function(e) {
+                if (e && e.persisted) clearPendingSwitch();
+            });
         }
     }
 

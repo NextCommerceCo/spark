@@ -210,6 +210,18 @@ function load(options) {
         assert.equal(language.submitCount, 1);
     }
 
+    // The first load's pageshow (not persisted) leaves an early switch pending.
+    {
+        const uk = regionForm('uk');
+        const page = load({ regionForms: [uk], fetchPlan: ['hang'] });
+        page.document.dispatch('submit', { target: uk });
+        page.window.dispatch('pageshow', { persisted: false });
+        assert.equal(uk.getAttribute('aria-busy'), 'true');
+        page.timers.advance(6000);
+        await flush();
+        assert.equal(uk.submitCount, 1, 'a click before load still posts');
+    }
+
     // pageshow (back/forward cache) clears the pending switch.
     {
         const uk = regionForm('uk');

@@ -438,6 +438,15 @@
         white-space: nowrap;
     }
 
+    /* Shown only when no market matches the request (the current span renders empty). */
+    .spark-region-selector__fallback {
+        display: none;
+    }
+
+    .spark-region-selector__current:empty + .spark-region-selector__fallback {
+        display: inline;
+    }
+
     .spark-region-selector__summary::-webkit-details-marker {
         display: none;
     }

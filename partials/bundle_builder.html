@@ -3,7 +3,8 @@
 {# Each line carries the property Bundle: "<heading> (<size>)", which the cart drawer shows under the line title. #}
 {% t 'product.bundle.heading' as default_bundle_heading %}
 {% t 'product.bundle.add' as default_bundle_button %}
-{% firstof settings.bundle_size 3 as bundle_size %}
+{# A saved range arrives as a float (3.0); floatformat keeps the label, count and line property whole. #}
+{% firstof settings.bundle_size|floatformat:"0" 3 as bundle_size %}
 {% if settings.bundle_products|length > 0 %}
     {% if settings.bundle_heading and settings.bundle_heading.strip %}{% firstof settings.bundle_heading.strip as bundle_heading %}{% else %}{% firstof default_bundle_heading as bundle_heading %}{% endif %}
     {% t 'product.bundle.count' with count='__COUNT__' size=bundle_size as bundle_count_template %}

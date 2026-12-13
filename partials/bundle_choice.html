@@ -26,7 +26,7 @@
                     value="0"
                     max="{% if settings.bundle_allow_duplicates %}{{ max_cart_quantity_per_line|default:15 }}{% else %}1{% endif %}"
                     label="{{ choice_label }}"
-                    decrease-label="{% t 'side_cart.default.decrease_quantity' %}"
-                    increase-label="{% t 'side_cart.default.increase_quantity' %}"
+                    decrease-label="{% t 'side_cart.default.decrease_quantity' %}: {{ choice.get_title }}"
+                    increase-label="{% t 'side_cart.default.increase_quantity' %}: {{ choice.get_title }}"
                     {% if not choice_session.availability.is_available_to_buy %}disabled{% endif %}></spark-quantity>
 </li>

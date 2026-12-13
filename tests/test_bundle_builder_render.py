@@ -160,6 +160,19 @@ class BundleBuilderMarkup(BundleRenderTestCase):
         self.assertIn("[product.bundle.count count=0 size=6]", html)
         self.assertIn('aria-live="polite"', html)
 
+    def test_saved_range_float_renders_a_whole_size(self):
+        for saved in (3.0, "3.0", 3, None):
+            html = self.builder({"bundle_heading": "Box", "bundle_size": saved})
+            self.assertIn('data-size="3"', html, saved)
+            self.assertIn('data-bundle-label="Box (3)"', html, saved)
+            self.assertIn("[product.bundle.count count=0 size=3]", html, saved)
+        self.assertIn('data-bundle-label="Box (6)"', self.builder({"bundle_heading": "Box", "bundle_size": 6.0}))
+
+    def test_stepper_buttons_name_their_choice(self):
+        stepper = [s for s in self.steppers(self.builder()) if 'data-bundle-pk="37"' in s][0]
+        self.assertIn('decrease-label="[side_cart.default.decrease_quantity]: The Box - Blue"', stepper)
+        self.assertIn('increase-label="[side_cart.default.increase_quantity]: The Box - Blue"', stepper)
+
     def test_blank_heading_uses_the_localized_default(self):
         html = self.builder({"bundle_heading": "   "})
         self.assertIn('data-bundle-label="[product.bundle.heading] (3)"', html)

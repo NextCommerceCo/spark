@@ -50,20 +50,30 @@ SCOPES = (SCOPE_FLEET, SCOPE_SPARK)
 # Plain http is accepted only for a store on this machine, which is what a local
 # stub or dev server looks like; anything reached over a network needs https.
 LOOPBACK_HOSTS = ("localhost", "127.0.0.1", "::1")
+HTML_COMMENT_RE = re.compile(r"<!--.*?-->", re.DOTALL)
+
+
+def mask_html_comments(text):
+    return HTML_COMMENT_RE.sub(
+        lambda match: "".join("\n" if char == "\n" else " " for char in match.group(0)),
+        text,
+    )
 
 
 def load_masking():
-    """Reuse check-templates.py's comment masking rather than restating it.
+    """Reuse check-templates.py's DTL comment masking and also mask HTML comments.
 
     The module name has a hyphen, so it cannot be imported normally. Masking
-    matters here: a required tag sitting inside {# ... #} is commented out and
-    must not satisfy the contract.
+    matters here: a required tag sitting inside {# ... #} or <!-- ... --> is
+    commented out and must not satisfy the contract. DTL comments are masked
+    first so an unclosed <!-- inside a DTL comment cannot hide a live tag.
     """
     path = Path(__file__).with_name("check-templates.py")
     spec = importlib.util.spec_from_file_location("spark_check_templates", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    return module.mask_ignored_regions
+    mask_dtl = module.mask_ignored_regions
+    return lambda text: mask_html_comments(mask_dtl(text))
 
 
 def load_contract(path):

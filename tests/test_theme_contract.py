@@ -643,6 +643,30 @@ class ThemeContractGateTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("does not contain {% pixels %}", result.stderr)
 
+    def test_html_commented_out_tag_does_not_satisfy_the_contract(self):
+        # Browsers discard rendered tracker iframes inside <!-- ... -->, so an
+        # HTML-commented {% pixels %} tag is silent breakage on live stores.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_theme(root, "<html><body><!-- {% pixels %} --></body></html>")
+
+            result = run_checker("--root", root, "--contract", CONTRACT)
+
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("does not contain {% pixels %}", result.stderr)
+
+    def test_dtl_comment_with_unclosed_html_comment_does_not_mask_live_tag(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_theme(
+                root,
+                "<html><body>{# <!-- note #}{% pixels %}<!-- ok --></body></html>",
+            )
+
+            result = run_checker("--root", root, "--contract", CONTRACT)
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_child_override_that_drops_the_tag_fails(self):
         # The tag is present in the base layout, so a text search passes while
         # every page this template renders is missing the frames.

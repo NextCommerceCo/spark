@@ -296,7 +296,7 @@
         },
         "placeholder": {
             "hero_image": "Hero image",
-            "hero_image_path": "Settings > Homepage > Hero Image",
+            "hero_image_path": "Settings > Homepage > Hero",
             "featured_products": "Featured Products - Settings > Homepage Products > Featured Products",
             "featured_categories": "Featured Categories - Settings > Homepage Products > Featured Categories",
             "on_sale": "On Sale - Settings > Homepage Products > On Sale > Products",

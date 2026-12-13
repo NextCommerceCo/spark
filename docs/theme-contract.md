@@ -110,3 +110,5 @@ document.getElementsByName('customer_event_iframe').length > 0
 ```
 
 Read `/pixels/customer-events/<id>/` to see which app each frame belongs to.
+
+Static checks cannot catch every disabled branch (for example, `{% if False %}{% pixels %}{% endif %}` still passes the template text check while rendering nothing), so confirm the rendered frames on a published storefront after template changes.

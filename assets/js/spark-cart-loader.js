@@ -117,6 +117,9 @@
             return chain.then(function() { return loadScript(entry[0], entry[1]); });
         }, loadScript(DRAWER_STACK[0][0], DRAWER_STACK[0][1]))
             .then(waitForDrawerUpgrade)
+            .then(function() {
+                removeIntentListeners();
+            })
             .catch(function(err) {
                 drawerPromise = null;
                 reportError('drawer stack failed to load', err, 'error');
@@ -250,7 +253,7 @@
             removeIntentListeners();
             return;
         }
-        ensureDrawer().then(removeIntentListeners).catch(function(err) {
+        ensureDrawer().catch(function(err) {
             reportError('drawer preload on intent failed', err, 'warn');
         });
     }

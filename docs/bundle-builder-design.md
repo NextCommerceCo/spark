@@ -1,0 +1,72 @@
+# Bundle Builder Design Note
+
+Status: proposed. Item 8 of [`section-build-plan.md`](./section-build-plan.md). The plan gives commerce components a design note and review before any code, because they change cart behaviour; this is that note. Nothing here is built yet.
+
+## What it is
+
+A shopper picks N items from a set of products (flavours, colours, kit parts) and adds them to the cart in one step. The discount comes from a dashboard Offer. It is a commerce component on a product template, not a homepage section.
+
+## Answers to the plan's open questions
+
+### Is there a native bundle or kit product type?
+
+No. A product's `structure` is `parent` or `child` (legacy `standalone`); the Admin API never creates anything else, Storefront GraphQL exposes `structure` as a plain string, and template objects only expose `is_child`. Every "bundle" in the public docs belongs to Campaigns (the Campaign Cart bundle selector and campaign packages), not to the storefront catalogue. The builder therefore adds ordinary product lines and leaves pricing to an Offer. If a native kit type ships later, the component's pick-and-add half stays and its pricing note changes.
+
+### How is the price set?
+
+Never in the theme. The Offers dashboard already has the two count conditions a mix-and-match bundle needs:
+
+- "Depends on number of items in cart that are in condition range": any N items from the range.
+- "Needs to contain a set number of DISTINCT items from the condition range": N different items.
+
+Both attach to a Product Range, and the incentives include a percentage off, a fixed amount off, and the cheapest item free. So "any 3 from this range, 15% off" and "3 different flavours, cheapest free" are both dashboard configuration. The merchant docs show ranges as custom product groupings and do not say a range can be built from a category, and the theme cannot read ranges. The builder therefore takes its candidates from a category picker, and the setup guide tells the merchant to put the same products in the Offer's range. Without a matching Offer the component would promise a discount checkout does not apply, so it shows the merchant's own Offer copy and never prints a computed price.
+
+### How does the cart drawer group bundle lines?
+
+The drawer already shows line properties: the renderer joins `line.properties` into a "key: value" line under the title, and the cart query already asks for `properties { key value }`. Each bundle line carries a visible property:
+
+```json
+{ "Bundle": "Build your box (3)" }
+```
+
+so the drawer shows "Bundle: Build your box (3)" on each line with no drawer change. Grouping the lines under one heading is a follow-up, not a requirement: the properties are enough to read the cart. A property name starting with `_` is stored but hidden from GraphQL, so the grouping key cannot be hidden.
+
+Line properties are set once, and different values make separate lines. Two copies of the same flavour in one bundle are one line of quantity 2, as long as both carry the same property value.
+
+### Should removing one bundle line warn?
+
+No warning in the first version. Removing a line drops the cart below the Offer's count, and the cart total updates to the real price straight away, which is the honest signal. A warning would need the drawer to know the bundle's size, and the cart has no record of it beyond the property text.
+
+## Proposed shape
+
+- **Template:** `templates/catalogue/product.bundle.html`, extending `product.html`. Custom product templates are selected per product in the dashboard (Product Template), so a merchant creates a product that stands for the offer (title, photos, description) and assigns it the `bundle` template. `product.html` gains `{% block product_purchase %}` wrapping the price block, variant picker, and add-to-cart form (today all three sit inside the single `content` block), plus `{% block product_sticky_atc %}` around `#sticky-atc`. `product.bundle.html` overrides `product_purchase` with the builder, empties `product_sticky_atc`, and overrides `{% block seo %}` (or passes a flag to `partials/product_structured_data.html`) so the stand-in product's placeholder price does not render on screen, in the sticky bar, or as a `$0`/placeholder Schema.org `Offer`.
+- **Settings** (Theme Settings > Bundle Builder, global, since product templates have no per-product settings): candidate category, bundle size (exact N), allow duplicate picks (`bundle_allow_duplicates`, boolean, default `true`; set to `false` for "DISTINCT items" Offers so each candidate caps at 1 and the add button only enables at N distinct picks), heading and help line, Offer copy line, and button text. Per-product overrides through product metadata are a later step.
+- **Component:** `<spark-bundle-builder>`, light DOM, server-rendered candidate list with a quantity stepper per product (reusing `<spark-quantity>`), a running count ("2 of 3 chosen"), and an add button enabled only at exactly N. Sold-out children render disabled, not hidden. Each stepper caps at `max_cart_quantity_per_line` (or `1` when duplicates are disallowed); per-item inventory limits below that surface through `addCartLines` error handling. With duplicates allowed, a single candidate can fill the whole bundle: three of the same flavour satisfy a bundle of three when that stepper's cap is at least 3, and the "number of items" Offer condition counts quantity, so it applies the discount. (The "DISTINCT items" condition would not, which is why distinct Offers pair with `bundle_allow_duplicates` off.) The theme knows whether a candidate is in stock, not how many units are left, so a pick above the remaining stock is caught by `addCartLines` and handled as a failed add (below). When the in-stock candidates cannot reach N (with duplicates allowed: none in stock, or their stepper caps add up to less than N; with duplicates disallowed: fewer than N in stock), the builder shows a short message in place of the button ("Not enough choices are in stock to build this bundle"), and the Theme Editor shows the setup placeholder the sections use, so the page never offers a button that cannot enable.
+- **`<spark-quantity>` prerequisite:** `assets/js/components/spark-quantity.js` currently parses `min` and `value` with `parseInt(...) || 1` (and `max` with `parseInt(...) || 99`), so `0` coerces to `1`, and it does not support a `disabled` attribute. The build PR updates `<spark-quantity>` to use `isNaN` fallbacks (preserving the `1`, `1`, and `99` defaults while accepting `min="0"` and `value="0"`), adds `disabled` support for sold-out candidates, and localizes its button `aria-label` strings.
+- **Variants:** candidates resolve through the PDP's purchasable-identity rule: a parent product lists its children as separate choices (or a select per parent), each submitting the child PK; a standalone product submits its own PK.
+- **Cart client:** `SparkCartClient.addLines(lines)` sends every pick in one `addCartLines` call, each line `{ productPk, quantity, properties: { "Bundle": "<heading> (<N>)" }, isUpsell, subscription }`, with the same expired-cart recovery `addToCart` has. `isUpsell` and `subscription` are optional per line and carry what `addToCart(productPk, quantity, isUpsell, subscriptionData)` handles today: gift adds with `isUpsell: true` from `SparkCartRewards.toggleGift` and the drawer's gift fallback, and the subscription input `<spark-add-to-cart>` validates. `<spark-upsell-item>` passes `isUpsell: false`: its suggestions are paid lines. `addToCart` then becomes a one-line caller passing one such line, so gift lines stay free and subscription adds keep their plan. Bundle picks send neither. The developer docs' generated `CartLineInput` reference omits `properties`, while the Personalized Products guide and the July 2026 changelog document it; the implementation PR confirms on a store before relying on it.
+- **Failed or partial adds:** the bundle goes into the cart whole or not at all. Before the add, the builder calls `SparkCartClient.getCart()` and records the quantity of each line already in the cart that carries this bundle's property; the client keeps no cart of its own, and the page's `window.SparkCartInitialCart` snapshot can be stale. A repeat bundle has the same property value, so its picks merge into those earlier lines. After `addCartLines` returns, the builder checks each pick as a change: the line's new quantity minus its recorded quantity must equal the pick (an earlier line of 3 plus a pick of 3 must reach 6). If the mutation returned errors, or any pick's change is short, it puts those lines back to their earlier quantities with `updateCartLines`, and removes lines that were not there before with `removeCartLines`, keeps the shopper's picks in the builder, and shows the error under the add button ("Some items could not be added. Your cart has not changed."), naming the item when the error names it. No `spark:cart:added` fires; the drawer stays closed. If the restore itself fails, the builder dispatches `spark:cart:updated` with the cart it last received, opens the drawer so the shopper sees what is there, and shows "Some items could not be added. Check your cart." The build PR also records whether the platform applies `addCartLines` atomically; if it does, the restore path stays as a guard.
+- **Events:** dispatch `spark:cart:added` once, so the drawer opens once, through `SparkEvents.cartAdded(cart, productId, quantity, detail)` with `productId` null, `quantity` the total picked, and `detail.lines` the `{ productPk, quantity }` list and `detail.source` `"bundle"`. The implementation PR adds `<spark-bundle-builder>` as a dispatcher row in `docs/cart-events.md` and documents the `lines` and `source` fields.
+
+## Verification plan
+
+- A dev store product with the `bundle` template assigned, a category of at least four candidates with one sold out and one parent with children, and an Offer on a matching range.
+- Stand-in product markup: no placeholder price block, no `#sticky-atc` bar, and no `$0`/placeholder `Offer` in `application/ld+json`.
+- Add 3 picks: one `addCartLines` request, three lines (or two with one quantity 2), each showing the Bundle property in the drawer, and the Offer discount in the cart total.
+- Distinct-only mode (`bundle_allow_duplicates` off): each candidate caps at 1 and the add button enables only when N distinct items are chosen.
+- `<spark-quantity>` unit tests cover `min="0"`, `value="0"`, `disabled`, and existing PDP `min="1"` defaults.
+- Duplicates allowed: three of one candidate enable the add button and the "number of items" Offer discounts them; with only one candidate in stock and a cap of at least N, no low-stock message shows.
+- Failed add: picking more units of one candidate than it has in stock fails the add, the cart is the same as before (lines and quantities), the picks stay in the builder, and the error shows. With an earlier bundle line of 3 in the cart, a failing pick of 3 of the same item still shows the error and leaves that line at 3.
+- Expired cart id: the add recovers once, as `addToCart` does.
+- A gift add, a suggested-product add from `<spark-upsell-item>` and a subscription add through `addToCart` behave as before (gift line at $0 with the free-gift label, suggestion at full price, subscription plan kept).
+- With fewer than N candidates in stock: the message shows and no add button renders.
+- Keyboard: steppers and the add button reachable, count announced through a polite live region.
+
+## Approvals needed before building
+
+- Agreement with this shape (template plus global settings, `bundle_allow_duplicates` toggle, no per-product settings in the first version, no removal warning, all-or-nothing adds with a restore on partial failure, and suppressing the stand-in product's price/sticky-bar/JSON-LD `Offer`).
+- Assigning the `bundle` template to a product on a test store, which changes store state outside the dev theme, and creating the matching Offer for the test.
+
+## Effort
+
+L, as the plan says: template blocks, `<spark-quantity>` zero/disabled support, component, cart client method, settings, spec, fixtures, and store verification.

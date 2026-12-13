@@ -74,7 +74,7 @@ function event(type, values) {
     }, values || {});
 }
 
-function createEnvironment() {
+function createEnvironment(options) {
     let nextTimerId = 1;
     const timers = new Map();
     const document = {
@@ -100,9 +100,28 @@ function createEnvironment() {
     const closeButton = new FakeElement(document);
     const lastLink = new FakeElement(document);
     const backdrop = new FakeElement(document);
+    closeButton.selectorToken = 'button:not([disabled])';
+    lastLink.selectorToken = 'a[href]';
     const focusable = [closeButton, lastLink];
+    // The region selector is the drawer's last item; its <summary> is the only focusable part while closed.
+    // Its market buttons still report a size while the <details> is closed, as Chrome does.
+    const regionDetails = { tagName: 'DETAILS', open: false, parentNode: panel };
+    const regionSummary = new FakeElement(document);
+    regionSummary.tagName = 'SUMMARY';
+    regionSummary.parentNode = regionDetails;
+    regionSummary.selectorToken = 'details > summary';
+    const regionList = { tagName: 'UL', parentNode: regionDetails };
+    const regionOption = new FakeElement(document);
+    regionOption.tagName = 'BUTTON';
+    regionOption.parentNode = regionList;
+    regionOption.selectorToken = 'button:not([disabled])';
+    if (options && options.regionSelector) focusable.push(regionSummary, regionOption);
 
-    panel.querySelectorAll = function() { return focusable; };
+    // Match by selector so the test fails if FOCUSABLE_SELECTOR stops covering an element kind.
+    panel.querySelectorAll = function(selector) {
+        const parts = selector.split(',');
+        return focusable.filter((node) => parts.includes(node.selectorToken));
+    };
     panel.contains = function(node) { return node === panel || focusable.includes(node); };
     mobileNav.querySelector = function(selector) {
         if (selector === '[data-mobile-nav-panel]') return panel;
@@ -167,6 +186,9 @@ function createEnvironment() {
         document: document,
         lastLink: lastLink,
         mobileNav: mobileNav,
+        regionDetails: regionDetails,
+        regionOption: regionOption,
+        regionSummary: regionSummary,
         pendingTimers: function() { return timers.size; },
         runTimers: runTimers,
         toggle: toggle,
@@ -220,6 +242,46 @@ function testTabAndShiftTabStayInsidePanel() {
     assert.equal(env.document.activeElement, env.lastLink);
 }
 
+function testTabReachesRegionSelectorSummary() {
+    const env = createEnvironment({ regionSelector: true });
+    env.toggle.dispatchEvent(event('click'));
+    env.runTimers();
+
+    env.document.activeElement = env.lastLink;
+    const toSummary = event('keydown', { key: 'Tab', shiftKey: false });
+    env.document.dispatchEvent(toSummary);
+    assert.equal(toSummary.defaultPrevented, false, 'Tab from the account link must move on to the region selector');
+
+    env.document.activeElement = env.regionSummary;
+    const wrap = event('keydown', { key: 'Tab', shiftKey: false });
+    env.document.dispatchEvent(wrap);
+    assert.equal(wrap.defaultPrevented, true);
+    assert.equal(env.document.activeElement, env.closeButton, 'Tab from the region selector wraps to the close button');
+
+    const back = event('keydown', { key: 'Tab', shiftKey: true });
+    env.document.dispatchEvent(back);
+    assert.equal(back.defaultPrevented, true);
+    assert.equal(env.document.activeElement, env.regionSummary, 'Shift+Tab from the close button wraps to the region selector');
+}
+
+function testOpenRegionSelectorOptionsJoinTheTrap() {
+    const env = createEnvironment({ regionSelector: true });
+    env.toggle.dispatchEvent(event('click'));
+    env.runTimers();
+    env.regionDetails.open = true;
+
+    env.document.activeElement = env.regionSummary;
+    const toOption = event('keydown', { key: 'Tab', shiftKey: false });
+    env.document.dispatchEvent(toOption);
+    assert.equal(toOption.defaultPrevented, false, 'an open selector lets Tab move to its market buttons');
+
+    env.document.activeElement = env.regionOption;
+    const wrap = event('keydown', { key: 'Tab', shiftKey: false });
+    env.document.dispatchEvent(wrap);
+    assert.equal(wrap.defaultPrevented, true);
+    assert.equal(env.document.activeElement, env.closeButton, 'Tab from the last market button wraps to the close button');
+}
+
 function testClosingCancelsDelayedFocus() {
     const env = createEnvironment();
     env.toggle.dispatchEvent(event('click'));
@@ -265,6 +327,8 @@ const tests = [
     ['template seam and hooks', testTemplateSeamAndHooks],
     ['Escape uses one close path', testEscapeUsesOneClosePath],
     ['Tab and Shift+Tab stay inside panel', testTabAndShiftTabStayInsidePanel],
+    ['Tab reaches the region selector summary', testTabReachesRegionSelectorSummary],
+    ['open region selector options join the trap', testOpenRegionSelectorOptionsJoinTheTrap],
     ['closing cancels delayed focus', testClosingCancelsDelayedFocus],
     ['desktop breakpoint closes silently', testDesktopBreakpointClosesSilently],
     ['shared scroll lock waits for every panel', testSharedScrollLockWaitsForEveryPanel],

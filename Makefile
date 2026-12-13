@@ -6,7 +6,7 @@ COMPAT = python3 scripts/sass-compat.py
 TAILWIND_VERSION = v4.2.2
 CSS_INPUT = css/input.css
 
-.PHONY: dev build css css-drift css-check contract dtl verify-theme test watch push release install-tailwind
+.PHONY: dev build css css-drift css-check contract dtl js-test settings-parity template-integrity verify-theme test watch push release install-tailwind
 
 # `make dev` and `make push` upload to whatever store and theme the
 # `development` block of config.yml names, published or not. Both print that
@@ -52,6 +52,23 @@ push: css-check
 test:
 	python3 -m unittest discover -s tests
 
+# JavaScript module and Web Component tests (Node; skips with a notice when
+# node is not installed, matching `make dtl`; CI invokes node directly).
+js-test:
+	@if command -v node >/dev/null 2>&1; then \
+		set -e; for test_file in tests/js/*.test.js; do node "$$test_file"; done; \
+	else \
+		echo "js-test: Node is not installed; skipping JS module tests (install Node 22+ to run locally; CI runs them)."; \
+	fi
+
+# Assert settings_schema.json and settings_data.json stay in sync.
+settings-parity:
+	python3 scripts/check-settings-parity.py
+
+# Assert template includes, URL names, and template contract rules.
+template-integrity:
+	python3 scripts/check-templates.py
+
 # Assert theme-contract.json: the platform integration points every derived theme
 # keeps (fleet scope) plus, on Spark's own copy, the runtime hooks theme.js
 # resolves (spark scope). A live check defaults to the fleet scope; add
@@ -76,7 +93,7 @@ dtl:
 	fi
 
 # Full pre-upload verification for generated theme artifacts.
-verify-theme: css-check test dtl contract
+verify-theme: css-check test js-test settings-parity template-integrity dtl contract
 	@echo "Theme verification complete."
 
 # Watch Tailwind only (useful when running ntk watch separately)

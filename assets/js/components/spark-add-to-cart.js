@@ -210,6 +210,11 @@
             this._setState('loading');
             this._clearError();
 
+            // Start downloading the side-cart stack in parallel with the add mutation.
+            if (window.SparkCartLoader && window.SparkCartLoader.ensureDrawer) {
+                window.SparkCartLoader.ensureDrawer().catch(function() {});
+            }
+
             this._client.addToCart(productId, quantity, false, subscriptionData)
             .then(function(result) {
                 if (result && result.success && result.cart) {

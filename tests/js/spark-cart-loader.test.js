@@ -66,13 +66,16 @@ function createHarness() {
         if (!ok) { node.onerror(); return; }
         if (GLOBALS[src]) context[GLOBALS[src]] = {};
         if (src === ASSETS.cartDrawer) {
-            context.SparkSideCart = { toggle() { toggles.push('toggle'); }, open() {} };
+            context.SparkSideCart = {
+                toggle() { toggles.push('toggle'); },
+                open() { toggles.push('open'); }
+            };
         }
         node.onload();
     }
 
-    function dispatch(type, target) {
-        (listeners[type] || []).slice().forEach((fn) => fn({ type, target }));
+    function dispatch(type, target, detail) {
+        (listeners[type] || []).slice().forEach((fn) => fn({ type, target, detail }));
     }
 
     return { context, scripts, preloads, finish, dispatch, toggles, listeners };
@@ -97,6 +100,23 @@ async function testFirstToggleDownloadsStackInParallel() {
     }
     await flush();
     assert.deepEqual(h.toggles, ['toggle'], 'drawer toggles once after the stack loads');
+    assert.equal((h.listeners.pointerover || []).length, 0, 'intent listeners are removed even when loaded via toggle');
+}
+
+async function testAddedEventLoadsAndRemovesIntentListeners() {
+    const h = createHarness();
+    h.dispatch('spark:cart:added', null, { cart: { numItems: 1 }, count: 1 });
+    assert.equal(h.preloads().length, 6, 'added event preloads the stack');
+
+    for (const src of ORDER) {
+        h.finish(src);
+        await flush();
+    }
+    await flush();
+    assert.deepEqual(h.toggles, ['open'], 'drawer opens once after add');
+    assert.equal((h.listeners.pointerover || []).length, 0, 'intent listeners are removed after load via add');
+    assert.equal((h.listeners.focusin || []).length, 0);
+    assert.equal((h.listeners.touchstart || []).length, 0);
 }
 
 async function testIntentStartsLoadingOnce() {
@@ -157,6 +177,7 @@ async function testFailedDependencyStopsBeforeDrawer() {
 
 (async () => {
     await testFirstToggleDownloadsStackInParallel();
+    await testAddedEventLoadsAndRemovesIntentListeners();
     await testIntentStartsLoadingOnce();
     await testFailedIntentLoadRetriesOnNextIntent();
     await testFailedDependencyStopsBeforeDrawer();

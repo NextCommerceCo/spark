@@ -159,26 +159,10 @@
     }
 
     // --- Cart Modal Integration ---
-    // Replace funnel.basket.init() cart-open behavior
-    // Spark's SparkSideCart and spark:cart:added handle this instead
+    // Replace funnel.basket.init() cart-open behavior.
+    // openSideCart=1 cookie handling lives in spark-cart-loader.js, which loads
+    // before this file and lazy-loads the drawer stack before opening it.
     function initCartIntegration() {
-        // Check if side cart should open on page load (openSideCart cookie)
-        try {
-            var cookies = document.cookie.split(';');
-            for (var i = 0; i < cookies.length; i++) {
-                var c = cookies[i].trim();
-                if (c.indexOf('openSideCart=1') === 0) {
-                    // Clear the cookie
-                    document.cookie = 'openSideCart=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
-                    // Open side cart after a short delay for page to render
-                    setTimeout(function() {
-                        if (window.SparkSideCart) SparkSideCart.open();
-                    }, 300);
-                    break;
-                }
-            }
-        } catch(e) {}
-
         // Handle remove buttons in side cart (platform renders these)
         document.addEventListener('click', function(e) {
             var removeBtn = e.target.closest('button[data-behaviours~="remove"]');

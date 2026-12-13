@@ -50,14 +50,28 @@ SCOPES = (SCOPE_FLEET, SCOPE_SPARK)
 # Plain http is accepted only for a store on this machine, which is what a local
 # stub or dev server looks like; anything reached over a network needs https.
 LOOPBACK_HOSTS = ("localhost", "127.0.0.1", "::1")
+# Match closed HTML comments up to the first -->, plus an unterminated <!--
+# running to end of input (which HTML also treats as commented out).
+HTML_COMMENT_RE = re.compile(r"<!--(?:.*?-->|.*)", re.DOTALL)
+EXTENDS_RE = re.compile(r"{%\s*extends\s")
+
+
+def mask_html_comments(text):
+    return HTML_COMMENT_RE.sub(
+        lambda match: "".join("\n" if char == "\n" else " " for char in match.group(0)),
+        text,
+    )
 
 
 def load_masking():
-    """Reuse check-templates.py's comment masking rather than restating it.
+    """Reuse check-templates.py's DTL comment masking rather than restating it.
 
     The module name has a hyphen, so it cannot be imported normally. Masking
     matters here: a required tag sitting inside {# ... #} is commented out and
-    must not satisfy the contract.
+    must not satisfy the contract. HTML comment masking is applied separately
+    in check_sources(), to the required-tag search and to the text an override
+    renders, never to finding the overrides themselves, because Django still
+    executes {% block %} tags inside <!-- ... -->.
     """
     path = Path(__file__).with_name("check-templates.py")
     spec = importlib.util.spec_from_file_location("spark_check_templates", path)
@@ -130,7 +144,7 @@ def check_sources(sources, requirements, mask):
             )
             continue
 
-        if needle not in mask(text):
+        if needle not in mask_html_comments(mask(text)):
             failures.append(
                 (requirement, f"{target} does not contain {needle}")
             )
@@ -144,8 +158,19 @@ def check_sources(sources, requirements, mask):
         for path, other in sorted(sources.items()):
             if path == target:
                 continue
-            for match in pattern.finditer(mask(other)):
-                if needle not in match.group("body"):
+            # Scan block overrides on the DTL-only mask: Django still applies
+            # {% block %} inside <!-- ... -->. A child template ({% extends %})
+            # renders only its block bodies, so only comments opening inside the
+            # body hide the tag. Any other template renders its outer text too,
+            # so a comment wrapping the whole block hides the tag as well.
+            masked = mask(other)
+            if EXTENDS_RE.search(masked):
+                rendered = masked
+            else:
+                rendered = mask_html_comments(masked)
+            for match in pattern.finditer(masked):
+                body = rendered[match.start("body"):match.end("body")]
+                if needle not in mask_html_comments(body):
                     failures.append(
                         (
                             requirement,

@@ -489,6 +489,11 @@
         color: #334155;
     }
 
+    .spark-region-selector--mobile .spark-region-selector__summary,
+    .spark-region-selector--mobile .spark-region-selector__option {
+        white-space: normal;
+    }
+
     .spark-region-selector--mobile .spark-region-selector__panel {
         position: static;
         margin: 0;

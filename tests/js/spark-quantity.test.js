@@ -139,9 +139,15 @@ function testLabelsAreLocalizable() {
 
 function testLoweringMaxClampsTheShownValue() {
     const q = stepper({ min: 0, value: 2, max: 5 });
-    q.el.setAttribute('max', '2');
+    q.el.setAttribute('max', '1');
     assert.equal(q.inc.disabled, true);
-    assert.equal(q.input.value, 2);
+    assert.equal(q.input.value, 1);
+}
+
+function testHiddenFieldStartsClamped() {
+    const q = stepper({ name: 'quantity', value: 0 });
+    assert.equal(q.input.value, 1, 'value 0 with the default min shows 1');
+    assert.equal(q.el.children[0].value, 1, 'and the hidden form field posts 1, not 0');
 }
 
 function testJsAssetStaysAscii() {
@@ -155,6 +161,7 @@ const tests = [
     ['disabled locks both buttons and the input', testDisabledLocksBothButtonsAndTheInput],
     ['labels are localizable', testLabelsAreLocalizable],
     ['lowering max clamps the shown value', testLoweringMaxClampsTheShownValue],
+    ['hidden field starts clamped', testHiddenFieldStartsClamped],
     ['JavaScript asset stays ASCII', testJsAssetStaysAscii]
 ];
 

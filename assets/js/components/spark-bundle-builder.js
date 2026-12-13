@@ -62,7 +62,7 @@
         return map;
     }
 
-    /** Collect the platform's error messages from whatever shape `errors` takes. */
+    /** Collect the platform's error messages from whatever shape `errors` takes; `code` values stay internal. */
     function errorMessages(errors) {
         var found = [];
         (function walk(node, depth) {
@@ -77,7 +77,9 @@
                 return;
             }
             var keys = Object.keys(node);
-            for (var i = 0; i < keys.length; i++) walk(node[keys[i]], depth + 1);
+            for (var i = 0; i < keys.length; i++) {
+                if (keys[i] !== 'code') walk(node[keys[i]], depth + 1);
+            }
         })(errors, 0);
         return found;
     }
@@ -288,7 +290,11 @@
             if (removals.length) {
                 step = step.then(function() { return client.removeCartLines(cart.id, removals).then(check); });
             }
-            return step;
+            // A rejected step (timeout, GraphQL error) also carries the newest cart.
+            return step.catch(function(err) {
+                if (err && !err.cart) err.cart = latest;
+                throw err;
+            });
         }
 
         _restoreFailed(cart, details) {
@@ -339,7 +345,12 @@
             var total = this._total();
             var failed = this.getAttribute('data-error-failed');
             var before = {};
+            var beforeId = null;
             var sent = false;
+            // The client recreates an expired cart mid-add, so the baseline only holds for the same cart.
+            function swapped(cart) {
+                return !!(beforeId && cart && cart.id && cart.id !== beforeId);
+            }
 
             // A new add ends any earlier success label, so a failure here restores the button text.
             if (this._successTimer !== null) {
@@ -355,6 +366,7 @@
             // The client keeps no cart, and window.SparkCartInitialCart can be stale: read it now.
             return client.getCart().then(function(cart) {
                 before = bundleLines(cart, label);
+                beforeId = cart && cart.id ? cart.id : null;
                 sent = true;
                 return client.addLines(picks.map(function(pick) {
                     var properties = {};
@@ -363,6 +375,17 @@
                 }));
             }).then(function(result) {
                 var cart = result && result.cart;
+                var details = errorMessages(result && result.errors);
+                if (swapped(cart)) {
+                    // A different cart: addCartLines is all or nothing, so trust its answer and never
+                    // restore against the old cart's quantities.
+                    if (result && result.success) {
+                        self._succeed(cart, picks, total);
+                    } else {
+                        self._restoreFailed(cart, details);
+                    }
+                    return;
+                }
                 var after = bundleLines(cart, label);
                 var short = !cart || picks.some(function(pick) {
                     var was = before[pick.productPk] ? before[pick.productPk].quantity : 0;
@@ -373,7 +396,6 @@
                     self._succeed(cart, picks, total);
                     return;
                 }
-                var details = errorMessages(result && result.errors);
                 if (!cart) {
                     self._showError(failed, details);
                     return;
@@ -395,6 +417,10 @@
                 return client.getCart().then(function(cart) {
                     if (!cart) {
                         self._showError(failed, details);
+                        return;
+                    }
+                    if (swapped(cart)) {
+                        self._restoreFailed(cart, details);
                         return;
                     }
                     return self._restore(cart, before).then(function() {

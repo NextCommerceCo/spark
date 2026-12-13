@@ -219,7 +219,10 @@ class BundleProductTemplate(BundleRenderTestCase):
         self.assertIn("spark-bundle-builder.js", html)
         self.assertNotIn('id="add-to-cart"', html)
         self.assertNotIn('id="sticky-atc"', html)
-        self.assertNotIn("data-spark-public-price", html)
+        # The stand-in product's own price (PDP and sticky surfaces) is gone; choices keep their prices.
+        self.assertNotIn('data-spark-membership-layout="pdp"', html)
+        self.assertNotIn('data-spark-membership-layout="sticky"', html)
+        self.assertEqual(html.count("data-spark-public-price"), 2, "one price per in-stock choice")
 
     def test_bundle_template_has_no_offer_or_price_meta(self):
         html = self.page("product.bundle.html")

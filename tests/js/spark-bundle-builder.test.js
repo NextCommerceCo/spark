@@ -450,6 +450,52 @@ function testProductListedTwiceCountsOnceForLowStock() {
     assert.equal(env.lowStock.hidden, false);
 }
 
+async function testRejectedRestoreStepAnnouncesTheNewestCart() {
+    const afterUpdate = cart([line(500, 37, 3, LABEL), line(902, 38, 1, LABEL)]);
+    const env = createBuilder({
+        client: {
+            cartBefore: cart([line(500, 37, 3, LABEL)]),
+            addLines: function() {
+                return Promise.resolve({ success: false, errors: ['Out of stock'], cart: cart([line(500, 37, 5, LABEL), line(902, 38, 1, LABEL)]) });
+            },
+            updateCartLines: function() { return Promise.resolve({ success: true, cart: afterUpdate }); },
+            removeCartLines: function() { return Promise.reject(new Error('timeout')); }
+        }
+    });
+    env.pick(0, 2);
+    env.pick(1, 1);
+    env.button.dispatchEvent({ type: 'click' });
+    await settle();
+    const updated = eventsOf(env, 'spark:cart:updated');
+    assert.equal(updated.length, 1);
+    assert.equal(updated[0].detail.cart, afterUpdate, 'a rejected restore step still announces the newest cart');
+}
+
+async function testRecreatedCartIsNeverRestoredAgainstTheOldOne() {
+    const old = cart([line(500, 37, 3, LABEL)]);
+    old.id = 'old-cart';
+    const fresh = cart([line(700, 37, 1, LABEL), line(701, 38, 2, LABEL)]);
+    fresh.id = 'new-cart';
+    const env = createBuilder({
+        client: {
+            cartBefore: old,
+            addLines: function() { return Promise.resolve({ success: true, errors: null, cart: fresh }); }
+        }
+    });
+    env.pick(0, 1);
+    env.pick(1, 2);
+    env.button.dispatchEvent({ type: 'click' });
+    await settle();
+    assert.equal(eventsOf(env, 'spark:cart:added').length, 1, 'a successful add into a recreated cart is a success');
+    assert.equal(env.calls.updateCartLines.length + env.calls.removeCartLines.length, 0, 'nothing is restored against the old cart');
+}
+
+async function testCodeOnlyErrorsStayOffTheErrorLine() {
+    const Builder = createBuilder({}).builder.constructor;
+    assert.deepEqual(plain(Builder.errorMessages({ nonFieldErrors: [[{ code: 'cart_not_found' }]] })), []);
+    assert.deepEqual(plain(Builder.errorMessages({ nonFieldErrors: [[{ message: 'Product not found.', code: 'product_not_found' }]] })), ['Product not found.']);
+}
+
 async function testRepeatClicksWhileBusyAddOnce() {
     const env = createBuilder();
     env.pick(0, 3);
@@ -490,6 +536,9 @@ const tests = [
     ['one product listed twice counts as one line', testOneProductListedTwiceCountsAsOneLine],
     ['distinct product listed twice holds one', testDistinctProductListedTwiceHoldsOne],
     ['product listed twice counts once for low stock', testProductListedTwiceCountsOnceForLowStock],
+    ['rejected restore step announces the newest cart', testRejectedRestoreStepAnnouncesTheNewestCart],
+    ['recreated cart is never restored against the old one', testRecreatedCartIsNeverRestoredAgainstTheOldOne],
+    ['code-only errors stay off the error line', testCodeOnlyErrorsStayOffTheErrorLine],
     ['repeat clicks while busy add once', testRepeatClicksWhileBusyAddOnce],
     ['helpers read properties and errors', testHelpersReadPropertiesAndErrors],
     ['JavaScript asset stays ASCII', testJsAssetStaysAscii]

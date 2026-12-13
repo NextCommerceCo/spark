@@ -100,7 +100,7 @@
                 this._hidden = document.createElement('input');
                 this._hidden.type = 'hidden';
                 this._hidden.name = name;
-                this._hidden.value = this._value;
+                this._hidden.value = this._clamp(this._value);
                 this.appendChild(this._hidden);
             }
         }

@@ -1,6 +1,6 @@
 # Bundle Builder Design Note
 
-Status: built. Item 8 of [`section-build-plan.md`](./section-build-plan.md). The plan gives commerce components a design note and review before any code, because they change cart behaviour; this is that note. The builder is `templates/catalogue/product.bundle.html`, `partials/bundle_builder.html` and `partials/bundle_choice.html`, with `<spark-bundle-builder>` in `assets/js/components/spark-bundle-builder.js` and `SparkCartClient.addLines` in `assets/js/spark-cart.js`. `tests/test_bundle_builder_render.py`, `tests/js/spark-bundle-builder.test.js`, `tests/js/spark-quantity.test.js` and `tests/js/spark-cart-client.test.js` cover it. "What the build found" below records where the build differs from the proposal.
+Status: built. Listed under "Tracked separately: commerce components" in [`section-build-plan.md`](./section-build-plan.md). The plan gives commerce components a design note and review before any code, because they change cart behaviour; this is that note. The builder is `templates/catalogue/product.bundle.html`, `partials/bundle_builder.html` and `partials/bundle_choice.html`, with `<spark-bundle-builder>` in `assets/js/components/spark-bundle-builder.js` and `SparkCartClient.addLines` in `assets/js/spark-cart.js`. `tests/test_bundle_builder_render.py`, `tests/js/spark-bundle-builder.test.js`, `tests/js/spark-quantity.test.js` and `tests/js/spark-cart-client.test.js` cover it. "What the build found" below records where the build differs from the proposal.
 
 ## What it is
 

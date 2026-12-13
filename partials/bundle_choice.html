@@ -18,7 +18,11 @@
         {% if not choice_session.availability.is_available_to_buy %}
             <span class="spark-bundle-choice__status">{% t 'product.sold_out' %}</span>
         {% elif choice_session.price.exists %}
-            <span class="spark-bundle-choice__price">{{ choice_session.price.price|currency:choice_session.price.currency }}</span>
+            <span class="spark-bundle-choice__price"
+                  data-spark-membership-price
+                  data-spark-membership-layout="card"
+                  data-base-price="{{ choice_session.price.price }}"
+                  data-currency="{{ choice_session.price.currency }}"><span data-spark-public-price>{{ choice_session.price.price|currency:choice_session.price.currency }}</span></span>
         {% endif %}
     </div>
     <spark-quantity data-bundle-pk="{{ choice.pk }}"

@@ -138,6 +138,7 @@ function createBuilder(options) {
     builder.setAttribute('data-error-failed', 'Some items could not be added. Your cart has not changed.');
     builder.setAttribute('data-error-check-cart', 'Some items could not be added. Check your cart.');
     builder.setAttribute('data-error-connection', 'Connection issue - please try again');
+    if (opts.allowDuplicates !== undefined) builder.setAttribute('data-allow-duplicates', String(opts.allowDuplicates));
 
     const steppers = opts.choices.map(function(choice) {
         const stepper = new FakeNode();
@@ -496,6 +497,14 @@ async function testCodeOnlyErrorsStayOffTheErrorLine() {
     assert.deepEqual(plain(Builder.errorMessages({ nonFieldErrors: [[{ message: 'Product not found.', code: 'product_not_found' }]] })), ['Product not found.']);
 }
 
+function testDistinctAttributeCapsEachProductAtOne() {
+    // A theme override renders max="15" but keeps data-allow-duplicates="false".
+    const env = createBuilder({ size: 2, allowDuplicates: false, choices: [{ pk: 37, max: 15 }, { pk: 38, max: 15 }] });
+    assert.deepEqual(env.steppers.map((s) => s.getAttribute('max')), ['1', '1']);
+    env.pick(0, 1);
+    assert.equal(env.steppers[0].getAttribute('max'), '1', 'one pick of a product is its limit');
+}
+
 async function testRepeatClicksWhileBusyAddOnce() {
     const env = createBuilder();
     env.pick(0, 3);
@@ -539,6 +548,7 @@ const tests = [
     ['rejected restore step announces the newest cart', testRejectedRestoreStepAnnouncesTheNewestCart],
     ['recreated cart is never restored against the old one', testRecreatedCartIsNeverRestoredAgainstTheOldOne],
     ['code-only errors stay off the error line', testCodeOnlyErrorsStayOffTheErrorLine],
+    ['distinct attribute caps each product at one', testDistinctAttributeCapsEachProductAtOne],
     ['repeat clicks while busy add once', testRepeatClicksWhileBusyAddOnce],
     ['helpers read properties and errors', testHelpersReadPropertiesAndErrors],
     ['JavaScript asset stays ASCII', testJsAssetStaysAscii]

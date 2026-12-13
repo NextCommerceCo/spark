@@ -17,7 +17,7 @@
  *
  * Attributes:
  *   data-size              - Items per bundle (default 3)
- *   data-allow-duplicates  - "false" caps each choice at 1 (set server-side)
+ *   data-allow-duplicates  - "false" caps each product at 1 (the server also renders max="1")
  *   data-bundle-label      - Line property value, for example "Build your box (3)"
  *   data-count-template    - Count text with __COUNT__ for the running total
  *   data-label-loading, data-label-added, data-error-failed,
@@ -98,8 +98,11 @@
             this._countTemplate = this.getAttribute('data-count-template') || '__COUNT__';
             this._steppers = Array.prototype.slice.call(this.querySelectorAll('spark-quantity[data-bundle-pk]'));
             // A choice's cap is the most it can ever hold: 0 when sold out, 1 when repeats are off.
+            var distinct = this.getAttribute('data-allow-duplicates') === 'false';
             this._caps = this._steppers.map(function(stepper) {
-                return stepper.hasAttribute('disabled') ? 0 : Math.max(toInt(stepper.getAttribute('max'), 1), 0);
+                if (stepper.hasAttribute('disabled')) return 0;
+                var cap = Math.max(toInt(stepper.getAttribute('max'), 1), 0);
+                return distinct ? Math.min(cap, 1) : cap;
             });
             this._pks = this._steppers.map(function(stepper) {
                 return toInt(stepper.getAttribute('data-bundle-pk'), 0);

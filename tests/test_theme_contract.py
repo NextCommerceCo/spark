@@ -688,11 +688,11 @@ class ThemeContractGateTests(unittest.TestCase):
 
     def test_html_commented_child_block_override_still_fails(self):
         # Django executes {% block %} tags inside <!-- ... -->, so wrapping a
-        # dropping override in an HTML comment still removes the tracker.
+        # dropping override in an HTML comment still removes the tracker, as
+        # does HTML-commenting the tag inside the block body.
         for extra in (
             "<!--\n{% block pixels %}{% endblock pixels %}\n-->",
             "{% block pixels %}<!-- {% pixels %} -->{% endblock pixels %}",
-            "<!-- {% block pixels %}{% pixels %}{% endblock pixels %} -->",
         ):
             with self.subTest(extra=extra):
                 with tempfile.TemporaryDirectory() as tmp:
@@ -703,6 +703,21 @@ class ThemeContractGateTests(unittest.TestCase):
 
                 self.assertEqual(result.returncode, 1)
                 self.assertIn("overrides block 'pixels'", result.stderr)
+
+    def test_child_block_override_wrapped_in_html_comment_but_keeping_live_tag_passes(self):
+        # In a child template extending base.html, text outside {% block %} is
+        # discarded by Django, so the body inside the block renders live.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_theme(
+                root,
+                BASE_WITH_PIXELS,
+                extra="<!-- {% block pixels %}{% pixels %}{% endblock pixels %} -->",
+            )
+
+            result = run_checker("--root", root, "--contract", CONTRACT)
+
+        self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_child_override_that_drops_the_tag_fails(self):
         # The tag is present in the base layout, so a text search passes while

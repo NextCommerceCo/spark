@@ -157,14 +157,11 @@ def check_sources(sources, requirements, mask):
             if path == target:
                 continue
             # Scan block overrides on the DTL-only mask (Django still applies
-            # {% block %} inside <!-- ... -->), then check the body slice in
-            # the offset-preserving HTML-masked view so HTML-commented tags
-            # inside or around the override still fail.
-            dtl_masked = mask(other)
-            html_masked = mask_html_comments(dtl_masked)
-            for match in pattern.finditer(dtl_masked):
-                start, end = match.span("body")
-                if needle not in html_masked[start:end]:
+            # {% block %} inside <!-- ... -->, and discards outer text outside
+            # blocks in child templates), then mask HTML comments inside the
+            # block body itself.
+            for match in pattern.finditer(mask(other)):
+                if needle not in mask_html_comments(match.group("body")):
                     failures.append(
                         (
                             requirement,

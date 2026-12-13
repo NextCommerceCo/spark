@@ -71,6 +71,9 @@
         "menu": {
             "toggle": "Menu"
         },
+        "region": {
+            "change": "เปลี่ยนประเทศ ภาษา และสกุลเงิน"
+        },
         "breadcrumb": "Breadcrumb"
     },
     "tables": {

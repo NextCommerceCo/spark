@@ -418,8 +418,8 @@ must submit through a path that runs its own handler (the footer's
 
 **Effort.** M.
 
-**Design note:** [`region-selector-design.md`](./region-selector-design.md) proposes the
-build; it waits for review before any code.
+**Design note:** [`region-selector-design.md`](./region-selector-design.md). Built:
+`partials/region_selector.html`, placed by `region_selector_placement`.
 
 ## Skills and import updates per release
 

@@ -67,6 +67,7 @@
     "product_page_css": "",
     "main_menu": "main_menu",
     "logo_align": "left",
+    "region_selector_placement": "footer",
     "navbar_style": "light",
     "navbar_bg_color": "",
     "navbar_link_color": "",

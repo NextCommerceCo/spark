@@ -139,7 +139,9 @@
         </div>
 
         {# Payment icons + language/currency #}
-        {% if settings.pay_icons or currencies and currencies|length > 1 or languages_active_storefront %}
+        {% with region_count=storefront_geos|length region_placement=settings.region_selector_placement|default:"footer" %}
+        {# Two or more markets: the region selector replaces the currency and language selects (placement none removes switching). #}
+        {% if settings.pay_icons or region_count > 1 and region_placement == "footer" or region_count > 1 and region_placement == "both" or region_count < 2 and currencies|length > 1 or region_count < 2 and languages_active_storefront|length > 1 %}
         <div class="flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-200 mt-8 pt-6">
             {% if settings.pay_icons %}
                 <div class="flex items-center gap-2">
@@ -171,14 +173,18 @@
                 </style>
             {% endif %}
 
-            <div class="flex items-center gap-4">
-                {% if currencies and currencies|length > 1 %}
-                    <form action="{% url 'core:set-currency' %}" method="post" class="inline">
+            <div class="flex items-center gap-4" style="color: var(--footer-link-color);">
+                {% if region_count > 1 %}
+                    {% if region_placement == "footer" or region_placement == "both" %}
+                        {% include 'partials/region_selector.html' with region_context="footer" %}
+                    {% endif %}
+                {% else %}
+                {% if currencies|length > 1 %}
+                    <form action="{% url 'core:set-currency' %}" method="post" class="inline" id="set-currency">
                         {% csrf_token %}
                         <select name="currency"
                                 class="text-xs bg-transparent border-0 cursor-pointer"
-                                style="color: var(--footer-link-color);"
-                                onchange="this.form.submit()">
+                                style="color: var(--footer-link-color);">
                             {% for currency in currencies %}
                                 <option value="{{ currency.code }}" {% if request.CURRENCY_CODE == currency.code %}selected{% endif %}>
                                     {{ currency.symbol }} {{ currency.code }}
@@ -188,14 +194,13 @@
                     </form>
                 {% endif %}
 
-                {% if languages_active_storefront and languages_active_storefront|length > 1 %}
-                    <form action="{% url 'set_language' %}" method="post" class="inline">
+                {% if languages_active_storefront|length > 1 %}
+                    <form action="{% url 'set_language' %}" method="post" class="inline" id="set-language">
                         {% csrf_token %}
                         <input name="next" type="hidden" value="{{ language_neutral_url_path }}">
                         <select name="language"
                                 class="text-xs bg-transparent border-0 cursor-pointer"
-                                style="color: var(--footer-link-color);"
-                                onchange="this.form.submit()">
+                                style="color: var(--footer-link-color);">
                             {% for language_code, name in languages_active_storefront %}
                                 <option value="{{ language_code }}" {% if request.LANGUAGE_CODE == language_code %}selected{% endif %}>
                                     {{ name }}
@@ -204,9 +209,11 @@
                         </select>
                     </form>
                 {% endif %}
+                {% endif %}
             </div>
         </div>
         {% endif %}
+        {% endwith %}
 
         {# Copyright #}
         <div class="border-t border-slate-200 mt-6 pt-6 flex flex-col md:flex-row items-center justify-between gap-4">

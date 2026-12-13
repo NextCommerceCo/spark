@@ -3466,6 +3466,19 @@
                 ],
                 "default": "left",
                 "help_text": "Position of the logo on desktop navigation."
+            },
+            {
+                "name": "region_selector_placement",
+                "label": "Region Selector",
+                "type": "select",
+                "options": [
+                    { "name": "Footer", "value": "footer" },
+                    { "name": "Header", "value": "header" },
+                    { "name": "Header and footer", "value": "both" },
+                    { "name": "None", "value": "none" }
+                ],
+                "default": "footer",
+                "help_text": "Where shoppers choose their country, language and currency. Shows only when the store sells in two or more markets; with None, shoppers stay in the market the store assigns."
             }
         ],
         "Navbar Style": [

@@ -1,6 +1,6 @@
 # Region Selector Design Note
 
-Status: proposed. Item 9 of [`section-build-plan.md`](./section-build-plan.md). The plan gives commerce components a design note and review before any code; this is that note. Nothing here is built yet.
+Status: built. Item 9 of [`section-build-plan.md`](./section-build-plan.md). The plan gives commerce components a design note and review before any code; this is that note. The selector is `partials/region_selector.html`, its switching logic is in `assets/js/spark-platform.js`, and `tests/test_region_selector_render.py` and `tests/js/spark-region-selector.test.js` cover the markup and the CSRF wait.
 
 ## What it is
 

@@ -8,6 +8,13 @@ The GitHub release body is a summary, not a copy of the changelog section. Write
 
 ## Unreleased
 
+## 1.8.4 - 2026-12-13
+
+- `SparkCartLoader` now removes its hover, focus and touch listeners whenever the drawer stack finishes loading, including loads started by `spark:cart:added`, `spark:cart:toggle` or the `openSideCart` cookie; before, those loads left all three listeners attached until the next hover, focus or touch on the cart button. `<spark-add-to-cart>` starts loading the drawer stack as soon as an add-to-cart submission begins, so the scripts download alongside the `addCartLines` request. Removed a duplicate `openSideCart` cookie handler from `assets/js/spark-platform.js`.
+- `scripts/check-theme-contract.py` now ignores required tags inside HTML comments, closed or unterminated, so `<!-- {% pixels %} -->` fails the contract gate. Block overrides are still found inside HTML comments, because Django applies them there. In a template that extends a base, only a comment opening inside the override's body hides the tag; in any other template a comment wrapping the whole block hides it too. `docs/theme-contract.md` lists what static checks cannot catch, such as `{% if False %}`.
+- `make verify-theme` now also runs `make js-test` (skipped with a notice when Node is not installed, like `make dtl`), `make settings-parity` and `make template-integrity`, so local checks match CI.
+- The `homepage.placeholder.hero_image_path` string in the English-text locale files now names the `Homepage > Hero` Theme Settings group.
+
 ## 1.8.3 - 2026-12-13
 
 - Fixed the side cart taking seconds to open the first time. The drawer stack is six scripts that loaded one after another, so the first open waited for six round trips (about 3.5 seconds on a cold CDN, about 0.6 seconds warm). `SparkCartLoader` now adds `<link rel="preload">` hints for all six as soon as the drawer is requested, so they download in parallel, while still running them in order, so a failed dependency still stops the drawer from loading half-wired. Loading also starts when a shopper hovers over, focuses, or touches a `[data-toggle="side-cart"]` element, so most first clicks find the drawer ready. With each script delayed by 400 ms, the first open drops from about 2.4 seconds to about 0.4 seconds, and to under 10 ms after a hover. The stack still never loads before a shopper reaches for the cart. New test `tests/js/spark-cart-loader.test.js`.

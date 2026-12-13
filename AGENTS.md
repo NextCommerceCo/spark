@@ -5,7 +5,7 @@ Instructions for AI coding agents working in a Spark checkout. `CLAUDE.md` impor
 ## Overview
 Spark is a modern starter theme for Next Commerce storefronts. Tailwind CSS + vanilla JS. Clean, minimal commerce aesthetic. Intended to replace Intro Bootstrap as the default starter theme and become a product in its own right.
 
-**Current version:** 1.8.3
+**Current version:** 1.8.4
 **Repo:** `NextCommerceCo/spark` (public starter theme)
 **ntk config:** `config.yml` is gitignored and store-specific. Create it with `ntk init`; never commit store credentials.
 **Companion skills:** The [NEXT theme skills](https://github.com/NextCommerceCo/skills) are `next-theme-dev` (building, changing, and pushing themes), `next-theme-figma` (a Figma design to a handoff package), and `next-theme-design` (a live website or its HTML to a handoff package). The two handoff skills run before `next-theme-dev`. Load `next-theme-dev` for any theme work in this repo.
@@ -84,7 +84,8 @@ make watch             # Tailwind watcher only, for a separate terminal
 make release           # Rebuild minified main.css and stage it for commit
 make css               # Compile Tailwind once (minified) + sass-compat
 make css-check         # Compile CSS, run sass-compat, then scan generated CSS
-make verify-theme      # CSS check, tooling tests, DTL parse gate, theme contract
+make verify-theme      # CSS check, Python/JS tests (JS skips if Node is absent), settings parity, template integrity, DTL gate, theme contract
+make js-test           # Run JS module tests (uses Node when installed, else skips; CI runs them unconditionally)
 make dtl               # Parse every template as the platform would (uses Django 4.2, else uv, else skips)
 make build             # Compile + minify for production (css-check alias)
 ```

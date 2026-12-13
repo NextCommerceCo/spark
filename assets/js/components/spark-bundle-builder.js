@@ -234,7 +234,11 @@
             this._update();
         }
 
-        /** Put this bundle's lines back to the quantities recorded before the add. */
+        /**
+         * Put this bundle's lines back to the quantities recorded before the add.
+         * On failure, rejects with an error whose `cart` is the newest cart a restore
+         * step returned (or the cart passed in), so the announcement is not stale.
+         */
         _restore(cart, before) {
             var client = this._client;
             var after = bundleLines(cart, this._label);
@@ -249,8 +253,14 @@
                     removals.push(after[pk].lineId);
                 }
             });
+            var latest = cart;
             function check(result) {
-                if (!result || result.success === false) throw new Error('restore failed');
+                if (!result || result.success === false) {
+                    var err = new Error('restore failed');
+                    err.cart = latest;
+                    throw err;
+                }
+                if (result.cart) latest = result.cart;
                 return result;
             }
             var step = Promise.resolve(null);
@@ -313,6 +323,11 @@
             var before = {};
             var sent = false;
 
+            // A new add ends any earlier success label, so a failure here restores the button text.
+            if (this._successTimer !== null) {
+                clearTimeout(this._successTimer);
+                this._successTimer = null;
+            }
             this._clearError();
             this._setBusy(true);
             if (window.SparkCartLoader && SparkCartLoader.ensureDrawer) {
@@ -347,8 +362,8 @@
                 }
                 return self._restore(cart, before).then(function() {
                     self._showError(failed, details);
-                }, function() {
-                    self._restoreFailed(cart, details);
+                }, function(err) {
+                    self._restoreFailed((err && err.cart) || cart, details);
                 });
             }, function(err) {
                 var connection = err && err.message && err.message.toLowerCase().indexOf('timeout') !== -1;
@@ -366,8 +381,8 @@
                     }
                     return self._restore(cart, before).then(function() {
                         self._showError(failed, details);
-                    }, function() {
-                        self._restoreFailed(cart, details);
+                    }, function(restoreErr) {
+                        self._restoreFailed((restoreErr && restoreErr.cart) || cart, details);
                     });
                 }, function() {
                     self._restoreFailed(null, details);

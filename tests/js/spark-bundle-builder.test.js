@@ -332,6 +332,57 @@ async function testFailedRestoreOpensTheDrawer() {
     assert.equal(env.error.textContent, 'Some items could not be added. Check your cart. Out of stock');
 }
 
+async function testFailedRestoreAnnouncesTheNewestCart() {
+    const before = cart([line(500, 37, 3, LABEL)]);
+    const afterUpdate = cart([line(500, 37, 3, LABEL), line(902, 38, 1, LABEL)]);
+    const env = createBuilder({
+        client: {
+            cartBefore: before,
+            addLines: function() {
+                return Promise.resolve({ success: false, errors: ['Out of stock'], cart: cart([line(500, 37, 5, LABEL), line(902, 38, 1, LABEL)]) });
+            },
+            updateCartLines: function() {
+                return Promise.resolve({ success: true, cart: afterUpdate });
+            },
+            removeCartLines: function() {
+                return Promise.resolve({ success: false, errors: ['nope'], cart: null });
+            }
+        }
+    });
+    env.pick(0, 2);
+    env.pick(1, 1);
+    env.button.dispatchEvent({ type: 'click' });
+    await settle();
+
+    const updated = eventsOf(env, 'spark:cart:updated');
+    assert.equal(updated.length, 1);
+    assert.equal(updated[0].detail.cart, afterUpdate, 'the update that worked is not hidden by the older add-result cart');
+    assert.equal(env.calls.open, 1);
+}
+
+async function testFailedAddInsideTheSuccessWindowRestoresTheLabel() {
+    let adds = 0;
+    const env = createBuilder({
+        client: {
+            addLines: function(lines) {
+                adds += 1;
+                if (adds === 1) {
+                    return Promise.resolve({ success: true, errors: null, cart: cart(lines.map((item, index) => line(900 + index, item.productPk, item.quantity, LABEL))) });
+                }
+                return Promise.resolve({ success: false, errors: ['Out of stock'], cart: cart([]) });
+            }
+        }
+    });
+    env.pick(0, 3);
+    env.button.dispatchEvent({ type: 'click' });
+    await settle();
+    assert.equal(env.button.textContent, 'Added');
+    env.pick(1, 3);
+    env.button.dispatchEvent({ type: 'click' });
+    await settle();
+    assert.equal(env.button.textContent, 'Add bundle to cart', 'a failed add inside the success window does not stay on the loading label');
+}
+
 async function testFailedFirstReadSendsNothingAndRestoresNothing() {
     const env = createBuilder({
         client: {
@@ -418,6 +469,8 @@ const tests = [
     ['rejected add keeps picks and leaves the cart', testRejectedAddKeepsPicksAndLeavesTheCart],
     ['short add is put back', testShortAddIsPutBack],
     ['failed restore opens the drawer', testFailedRestoreOpensTheDrawer],
+    ['failed restore announces the newest cart', testFailedRestoreAnnouncesTheNewestCart],
+    ['failed add inside the success window restores the label', testFailedAddInsideTheSuccessWindowRestoresTheLabel],
     ['failed first read sends nothing and restores nothing', testFailedFirstReadSendsNothingAndRestoresNothing],
     ['failed add request rereads and restores', testFailedAddRequestRereadsAndRestores],
     ['one product listed twice counts as one line', testOneProductListedTwiceCountsAsOneLine],

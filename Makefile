@@ -52,9 +52,14 @@ push: css-check
 test:
 	python3 -m unittest discover -s tests
 
-# JavaScript module and Web Component tests (Node).
+# JavaScript module and Web Component tests (Node; skips with a notice when
+# node is not installed, matching `make dtl`; CI invokes node directly).
 js-test:
-	@set -e; for test_file in tests/js/*.test.js; do node "$$test_file"; done
+	@if command -v node >/dev/null 2>&1; then \
+		set -e; for test_file in tests/js/*.test.js; do node "$$test_file"; done; \
+	else \
+		echo "js-test: Node is not installed; skipping JS module tests (install Node 22+ to run locally; CI runs them)."; \
+	fi
 
 # Assert settings_schema.json and settings_data.json stay in sync.
 settings-parity:

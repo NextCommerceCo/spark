@@ -50,7 +50,9 @@ SCOPES = (SCOPE_FLEET, SCOPE_SPARK)
 # Plain http is accepted only for a store on this machine, which is what a local
 # stub or dev server looks like; anything reached over a network needs https.
 LOOPBACK_HOSTS = ("localhost", "127.0.0.1", "::1")
-HTML_COMMENT_RE = re.compile(r"<!--.*?-->", re.DOTALL)
+# Match closed HTML comments up to the first -->, plus an unterminated <!--
+# running to end of input (which HTML also treats as commented out).
+HTML_COMMENT_RE = re.compile(r"<!--(?:.*?-->|.*)", re.DOTALL)
 
 
 def mask_html_comments(text):
@@ -61,19 +63,19 @@ def mask_html_comments(text):
 
 
 def load_masking():
-    """Reuse check-templates.py's DTL comment masking and also mask HTML comments.
+    """Reuse check-templates.py's DTL comment masking rather than restating it.
 
     The module name has a hyphen, so it cannot be imported normally. Masking
-    matters here: a required tag sitting inside {# ... #} or <!-- ... --> is
-    commented out and must not satisfy the contract. DTL comments are masked
-    first so an unclosed <!-- inside a DTL comment cannot hide a live tag.
+    matters here: a required tag sitting inside {# ... #} is commented out and
+    must not satisfy the contract. HTML comment masking is applied separately
+    in check_sources() only to needle searches, because Django still executes
+    {% block %} overrides inside <!-- ... -->.
     """
     path = Path(__file__).with_name("check-templates.py")
     spec = importlib.util.spec_from_file_location("spark_check_templates", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    mask_dtl = module.mask_ignored_regions
-    return lambda text: mask_html_comments(mask_dtl(text))
+    return module.mask_ignored_regions
 
 
 def load_contract(path):
@@ -140,7 +142,7 @@ def check_sources(sources, requirements, mask):
             )
             continue
 
-        if needle not in mask(text):
+        if needle not in mask_html_comments(mask(text)):
             failures.append(
                 (requirement, f"{target} does not contain {needle}")
             )
@@ -154,8 +156,15 @@ def check_sources(sources, requirements, mask):
         for path, other in sorted(sources.items()):
             if path == target:
                 continue
-            for match in pattern.finditer(mask(other)):
-                if needle not in match.group("body"):
+            # Scan block overrides on the DTL-only mask (Django still applies
+            # {% block %} inside <!-- ... -->), then check the body slice in
+            # the offset-preserving HTML-masked view so HTML-commented tags
+            # inside or around the override still fail.
+            dtl_masked = mask(other)
+            html_masked = mask_html_comments(dtl_masked)
+            for match in pattern.finditer(dtl_masked):
+                start, end = match.span("body")
+                if needle not in html_masked[start:end]:
                     failures.append(
                         (
                             requirement,

@@ -667,6 +667,43 @@ class ThemeContractGateTests(unittest.TestCase):
 
         self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_unterminated_html_comment_does_not_satisfy_the_contract(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_theme(root, "<html><body><!-- {% pixels %}</body></html>")
+
+            result = run_checker("--root", root, "--contract", CONTRACT)
+
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("does not contain {% pixels %}", result.stderr)
+
+    def test_closed_html_comment_before_live_tag_passes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_theme(root, "<html><body><!-- note -->{% pixels %}</body></html>")
+
+            result = run_checker("--root", root, "--contract", CONTRACT)
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_html_commented_child_block_override_still_fails(self):
+        # Django executes {% block %} tags inside <!-- ... -->, so wrapping a
+        # dropping override in an HTML comment still removes the tracker.
+        for extra in (
+            "<!--\n{% block pixels %}{% endblock pixels %}\n-->",
+            "{% block pixels %}<!-- {% pixels %} -->{% endblock pixels %}",
+            "<!-- {% block pixels %}{% pixels %}{% endblock pixels %} -->",
+        ):
+            with self.subTest(extra=extra):
+                with tempfile.TemporaryDirectory() as tmp:
+                    root = Path(tmp)
+                    write_theme(root, BASE_WITH_PIXELS, extra=extra)
+
+                    result = run_checker("--root", root, "--contract", CONTRACT)
+
+                self.assertEqual(result.returncode, 1)
+                self.assertIn("overrides block 'pixels'", result.stderr)
+
     def test_child_override_that_drops_the_tag_fails(self):
         # The tag is present in the base layout, so a text search passes while
         # every page this template renders is missing the frames.

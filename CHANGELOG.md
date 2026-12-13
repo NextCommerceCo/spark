@@ -8,10 +8,12 @@ The GitHub release body is a summary, not a copy of the changelog section. Write
 
 ## Unreleased
 
-- `SparkCartLoader` now removes its capture-phase intent listeners (`pointerover`, `focusin`, `touchstart`) whenever the drawer stack finishes loading—including loads triggered by `spark:cart:added`, `spark:cart:toggle`, or the `openSideCart` cookie—and `<spark-add-to-cart>` starts loading the drawer stack as soon as an add-to-cart submission begins so scripts download in parallel with the `addCartLines` mutation. Removed the dead duplicate `openSideCart` cookie handler in `assets/js/spark-platform.js`.
-- `scripts/check-theme-contract.py` now masks HTML comments (both closed `<!-- ... -->` and unterminated `<!--`) after DTL comments when searching for `must_contain` needles—while still scanning child `{% block %}` overrides on the DTL-only view—so `<!-- {% pixels %} -->` and HTML-commented block overrides fail the contract gate. Documented static-check limits (such as `{% if False %}`) in `docs/theme-contract.md`.
-- `make verify-theme` now runs `make js-test` (when Node is installed, skipping with a notice otherwise, matching `make dtl`), `make settings-parity`, and `make template-integrity` alongside CSS, Python tests, DTL, and theme contract checks to align local checks with CI.
-- Updated `homepage.placeholder.hero_image_path` in English-text locale files to match the `Homepage > Hero` Theme Settings group name.
+## 1.8.4 - 2026-12-13
+
+- `SparkCartLoader` now removes its hover, focus and touch listeners whenever the drawer stack finishes loading, including loads started by `spark:cart:added`, `spark:cart:toggle` or the `openSideCart` cookie; before, those loads left the `pointerover` listener attached for the session. `<spark-add-to-cart>` starts loading the drawer stack as soon as an add-to-cart submission begins, so the scripts download alongside the `addCartLines` request. Removed a duplicate `openSideCart` cookie handler from `assets/js/spark-platform.js`.
+- `scripts/check-theme-contract.py` now ignores required tags inside HTML comments, closed or unterminated, so `<!-- {% pixels %} -->` fails the contract gate. Block overrides are still found inside HTML comments, because Django applies them there. In a template that extends a base, only a comment opening inside the override's body hides the tag; in any other template a comment wrapping the whole block hides it too. `docs/theme-contract.md` lists what static checks cannot catch, such as `{% if False %}`.
+- `make verify-theme` now also runs `make js-test` (skipped with a notice when Node is not installed, like `make dtl`), `make settings-parity` and `make template-integrity`, so local checks match CI.
+- The `homepage.placeholder.hero_image_path` string in the English-text locale files now names the `Homepage > Hero` Theme Settings group.
 
 ## 1.8.3 - 2026-12-13
 

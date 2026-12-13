@@ -261,6 +261,69 @@ async function testSubscriptionValidationAndInput() {
     assert.deepEqual(variables.input.lines[0].subscription, { interval: 'month', intervalCount: 2 });
 }
 
+async function testAddLinesSendsEveryLineInOneMutation() {
+    const env = createEnvironment({ cookies: { storefront_cart_id: 'cart-1' } });
+    const client = new env.Client();
+    const calls = [];
+    client._request = function(query, inputVariables) {
+        calls.push({ query: query, variables: plain(inputVariables) });
+        return Promise.resolve({ addCartLines: { success: true, cart: { id: 'cart-1', numItems: 3 } } });
+    };
+
+    const result = await client.addLines([
+        { productPk: 37, quantity: 1, properties: { Bundle: 'Box (3)' } },
+        { productPk: 38, quantity: 2, properties: { Bundle: 'Box (3)' } }
+    ]);
+    assert.equal(result.success, true);
+    assert.equal(calls.length, 1, 'every pick goes in one addCartLines request');
+    assert.match(calls[0].query, /AddCartLines/);
+    assert.deepEqual(calls[0].variables.input, {
+        cartId: 'cart-1',
+        lines: [
+            { productPk: 37, quantity: 1, properties: { Bundle: 'Box (3)' } },
+            { productPk: 38, quantity: 2, properties: { Bundle: 'Box (3)' } }
+        ]
+    });
+    assert.equal(env.events.filter(function(event) { return event.type === 'spark:cart:updated'; }).length, 1);
+}
+
+async function testAddToCartIsAOneLineAddLinesCall() {
+    const env = createEnvironment({ cookies: { storefront_cart_id: 'cart-1' } });
+    const client = new env.Client();
+    const lines = [];
+    client._request = function(query, inputVariables) {
+        lines.push(plain(inputVariables).input.lines);
+        return Promise.resolve({ addCartLines: { success: true, cart: { id: 'cart-1', numItems: 1 } } });
+    };
+    await client.addToCart(9, 1, true);
+    await client.addToCart(10, 2, false);
+    await client.addToCart(11, 1, false, { subscriptionOption: 'subscribe', interval: 'month', intervalCount: 2 });
+    assert.deepEqual(lines, [
+        [{ productPk: 9, quantity: 1, isUpsell: true }],
+        [{ productPk: 10, quantity: 2 }],
+        [{ productPk: 11, quantity: 1, subscription: { interval: 'month', intervalCount: 2 } }]
+    ], 'gift adds stay upsell lines, paid adds carry no flag, subscriptions keep their plan');
+}
+
+async function testAddLinesRecoversFromAnExpiredCartOnce() {
+    const env = createEnvironment({ cookies: { storefront_cart_id: 'old-cart' } });
+    const client = new env.Client();
+    const cartIds = [];
+    client._request = function(query, variables) {
+        if (query.indexOf('CreateCart') !== -1) {
+            return Promise.resolve({ createCart: { cart: { id: 'new-cart' } } });
+        }
+        cartIds.push(variables.input.cartId);
+        if (cartIds.length === 1) {
+            return Promise.resolve({ addCartLines: { success: false, errors: { nonFieldErrors: [[{ code: 'cart_not_found' }]] }, cart: null } });
+        }
+        return Promise.resolve({ addCartLines: { success: true, cart: { id: 'new-cart', numItems: 2 } } });
+    };
+    const result = await client.addLines([{ productPk: 1, quantity: 1 }, { productPk: 2, quantity: 1 }]);
+    assert.equal(result.success, true);
+    assert.deepEqual(cartIds, ['old-cart', 'new-cart']);
+}
+
 async function testMutationVariablesAndEvents() {
     const env = createEnvironment();
     const client = new env.Client();
@@ -514,6 +577,9 @@ const tests = [
     ['gone cart clears stored id', testGoneCartClearsStoredId],
     ['validation errors keep the stored id', testValidationErrorsKeepTheStoredId],
     ['subscription validation and input', testSubscriptionValidationAndInput],
+    ['addLines sends every line in one mutation', testAddLinesSendsEveryLineInOneMutation],
+    ['addToCart is a one-line addLines call', testAddToCartIsAOneLineAddLinesCall],
+    ['addLines recovers from an expired cart once', testAddLinesRecoversFromAnExpiredCartOnce],
     ['mutation variables and events', testMutationVariablesAndEvents],
     ['request errors and retries', testRequestErrorsAndRetries],
     ['second rate limit response status is ignored', testSecondRateLimitResponseStatusIsIgnored],

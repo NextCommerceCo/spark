@@ -2908,6 +2908,62 @@
             }
         ]
     },
+    "Bundle Builder": {
+        "Bundle Builder": [
+            {
+                "name": "bundle_products",
+                "label": "Bundle Choices",
+                "type": "products",
+                "help_text": "Products shoppers choose from on any product that uses the bundle product template. Put the same products in the product range of the dashboard Offer that prices the bundle. A product with variants lists each variant as a choice."
+            },
+            {
+                "name": "bundle_size",
+                "label": "Items per Bundle",
+                "type": "range",
+                "min": 2,
+                "max": 10,
+                "step": 1,
+                "unit": "",
+                "default": 3,
+                "help_text": "How many items make one bundle. The add button turns on when exactly this many are chosen. Match the item count in the Offer's condition."
+            },
+            {
+                "name": "bundle_allow_duplicates",
+                "label": "Allow Repeat Choices",
+                "type": "checkbox",
+                "default": true,
+                "help_text": "Lets shoppers pick the same item more than once. Turn off when the Offer needs a set number of different items."
+            },
+            {
+                "name": "bundle_heading",
+                "label": "Heading",
+                "type": "text",
+                "help_text": "Heading above the choices. Leave blank to use the localized default. Each bundle line in the cart shows it with the bundle size, for example Bundle: Build your bundle (3).",
+                "max_length": 120
+            },
+            {
+                "name": "bundle_help",
+                "label": "Help Line",
+                "type": "text",
+                "help_text": "Short line under the heading, for example Pick any three flavours.",
+                "max_length": 250
+            },
+            {
+                "name": "bundle_offer_text",
+                "label": "Offer Line",
+                "type": "text",
+                "help_text": "Describe the discount set up in Marketing > Offers, for example 3 for the price of 2. The theme never calculates a bundle price; without a matching Offer, checkout charges full price.",
+                "max_length": 250
+            },
+            {
+                "name": "bundle_button_text",
+                "label": "Button Text",
+                "type": "text",
+                "help_text": "Add button label. Leave blank to use the localized default.",
+                "max_length": 80
+            }
+        ]
+    },
     "Footer": {
         "Footer Navigation": [
             {

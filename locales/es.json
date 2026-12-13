@@ -274,7 +274,17 @@
     },
     "product": {
         "no_image": "Sin imagen",
-        "sold_out": "Agotado"
+        "sold_out": "Agotado",
+        "bundle": {
+            "heading": "Arma tu pack",
+            "add": "Añadir pack al carrito",
+            "count": "{{ count }} de {{ size }} elegidos",
+            "choice_label": "Cantidad de {{ title }}",
+            "low_stock": "No hay suficientes opciones en stock para armar este pack.",
+            "add_failed": "No se pudieron añadir algunos artículos. Tu carrito no ha cambiado.",
+            "check_cart": "No se pudieron añadir algunos artículos. Revisa tu carrito.",
+            "placeholder": "Elige los productos del pack en Ajustes del tema > Bundle Builder."
+        }
     },
     "catalogue": {
         "continue_shopping": "Continuar comprando"

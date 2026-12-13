@@ -551,6 +551,75 @@
         cursor: progress;
     }
 
+    /* ─── Bundle Builder ─── */
+
+    .spark-bundle-builder {
+        display: block;
+    }
+
+    .spark-bundle-builder__offer {
+        font-size: 0.9375rem;
+        font-weight: 600;
+        color: var(--primary-color);
+    }
+
+    .spark-bundle-builder__choices {
+        border-top: 1px solid #E2E8F0;
+    }
+
+    .spark-bundle-choice {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid #E2E8F0;
+    }
+
+    .spark-bundle-choice__image {
+        flex: none;
+        width: 4rem;
+        height: 4rem;
+        object-fit: cover;
+    }
+
+    .spark-bundle-choice__info {
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    .spark-bundle-choice__title {
+        font-size: 0.9375rem;
+        color: #1E293B;
+    }
+
+    .spark-bundle-choice__price,
+    .spark-bundle-choice__status {
+        font-size: 0.875rem;
+        color: #64748B;
+    }
+
+    .spark-bundle-choice--sold-out .spark-bundle-choice__image,
+    .spark-bundle-choice--sold-out .spark-bundle-choice__title {
+        opacity: 0.5;
+    }
+
+    .spark-bundle-builder__count {
+        font-size: 0.875rem;
+        color: #475569;
+    }
+
+    .spark-bundle-builder__low-stock,
+    .spark-bundle-builder__error {
+        font-size: 0.875rem;
+        color: #B91C1C;
+    }
+
+    .spark-bundle-builder__low-stock {
+        color: #475569;
+    }
+
     /* ─── Cart Badge ─── */
 
     .cart-badge {

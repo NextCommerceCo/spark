@@ -274,7 +274,17 @@
     },
     "product": {
         "no_image": "No image",
-        "sold_out": "Sold out"
+        "sold_out": "Sold out",
+        "bundle": {
+            "heading": "Build your bundle",
+            "add": "Add bundle to cart",
+            "count": "{{ count }} of {{ size }} chosen",
+            "choice_label": "Quantity of {{ title }}",
+            "low_stock": "Not enough choices are in stock to build this bundle.",
+            "add_failed": "Some items could not be added. Your cart has not changed.",
+            "check_cart": "Some items could not be added. Check your cart.",
+            "placeholder": "Choose the bundle's products in Theme Settings > Bundle Builder."
+        }
     },
     "catalogue": {
         "continue_shopping": "Continue shopping"

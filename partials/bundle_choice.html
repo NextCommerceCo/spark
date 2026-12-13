@@ -1,0 +1,32 @@
+{# One bundle builder choice: a standalone product or one child of a parent. Parents are never added; each child submits its own PK. #}
+{# Sold-out choices render with a disabled stepper so shoppers see the full range. #}
+{% purchase_info_for_product request choice as choice_session %}
+{% t 'product.bundle.choice_label' with title=choice.get_title as choice_label %}
+<li class="spark-bundle-choice{% if not choice_session.availability.is_available_to_buy %} spark-bundle-choice--sold-out{% endif %}">
+    {% if choice.primary_image.original %}
+        {% image_thumbnail choice.primary_image.original "160x160" crop="center" as choice_thumb %}
+    {% elif parent.primary_image.original %}
+        {% image_thumbnail parent.primary_image.original "160x160" crop="center" as choice_thumb %}
+    {% endif %}
+    {% if choice_thumb.url %}
+        <img src="{{ choice_thumb.url }}" alt="" width="80" height="80" class="spark-bundle-choice__image" loading="lazy" />
+    {% else %}
+        <div class="spark-bundle-choice__image bg-slate-100" aria-hidden="true"></div>
+    {% endif %}
+    <div class="spark-bundle-choice__info">
+        <span class="spark-bundle-choice__title">{{ choice.get_title }}</span>
+        {% if not choice_session.availability.is_available_to_buy %}
+            <span class="spark-bundle-choice__status">{% t 'product.sold_out' %}</span>
+        {% elif choice_session.price.exists %}
+            <span class="spark-bundle-choice__price">{{ choice_session.price.price|currency:choice_session.price.currency }}</span>
+        {% endif %}
+    </div>
+    <spark-quantity data-bundle-pk="{{ choice.pk }}"
+                    min="0"
+                    value="0"
+                    max="{% if settings.bundle_allow_duplicates %}{{ max_cart_quantity_per_line|default:15 }}{% else %}1{% endif %}"
+                    label="{{ choice_label }}"
+                    decrease-label="{% t 'side_cart.default.decrease_quantity' %}"
+                    increase-label="{% t 'side_cart.default.increase_quantity' %}"
+                    {% if not choice_session.availability.is_available_to_buy %}disabled{% endif %}></spark-quantity>
+</li>

@@ -7,6 +7,7 @@
  * Usage:
  *   var cart = new SparkCartClient('/api/graphql/');
  *   cart.addToCart(productPk, quantity).then(function(result) { ... });
+ *   cart.addLines([{ productPk: 1, quantity: 2, properties: { Bundle: 'Box (3)' } }]).then(...);
  *   cart.getCart().then(function(cart) { ... });
  *   cart.updateCartLines(cartId, [{lineId: 'x', quantity: 2}]).then(...);
  *   cart.removeCartLines(cartId, ['lineId1']).then(...);
@@ -329,16 +330,47 @@
     };
 
     /**
-     * Add a product to the cart. Auto-creates cart if none exists.
-     * @param {number} productPk - The product ID to add
-     * @param {number} [quantity=1] - Quantity to add
-     * @param {boolean} [isUpsell=false] - Mark as upsell line
-     * @param {{subscriptionOption: string, interval: string, intervalCount: number|string}|null} [subscriptionData=null]
-     * @returns {Promise<{success, cart}>}
+     * Turn one public line description into a CartLineInput.
+     * @returns {Object|null} null when the subscription data is not valid
      */
-    SparkCartClient.prototype.addToCart = function(productPk, quantity, isUpsell, subscriptionData) {
+    function buildLineInput(line) {
+        var lineInput = { productPk: line.productPk, quantity: line.quantity || 1 };
+        if (line.isUpsell) lineInput.isUpsell = true;
+        if (line.properties && typeof line.properties === 'object') {
+            lineInput.properties = line.properties;
+        }
+        var sub = line.subscription;
+        if (sub && typeof sub === 'object' && sub.subscriptionOption === 'subscribe') {
+            var interval = typeof sub.interval === 'string' ? sub.interval.trim() : '';
+            var intervalCount = parseInt(sub.intervalCount, 10);
+            if (!interval || isNaN(intervalCount) || intervalCount <= 0) return null;
+            lineInput.subscription = { interval: interval, intervalCount: intervalCount };
+        }
+        return lineInput;
+    }
+
+    /**
+     * Add several lines to the cart in one addCartLines mutation. Auto-creates
+     * a cart if none exists and recovers once from an expired cart id.
+     * @param {Array<{productPk: number, quantity?: number, properties?: Object,
+     *   isUpsell?: boolean, subscription?: Object|null}>} lines
+     *   `subscription` takes the shape addToCart documents for subscriptionData.
+     * @returns {Promise<{success, errors, cart}>}
+     */
+    SparkCartClient.prototype.addLines = function(lines) {
         var self = this;
-        quantity = quantity || 1;
+        var lineInputs = [];
+        for (var i = 0; i < (lines || []).length; i++) {
+            var lineInput = buildLineInput(lines[i]);
+            if (!lineInput) {
+                var messages = window.SparkI18n || {};
+                return Promise.resolve({
+                    success: false,
+                    errors: [messages.subscriptionFrequencyError || 'Please choose a valid subscription frequency.']
+                });
+            }
+            lineInputs.push(lineInput);
+        }
 
         function recreateAndRetry() {
             clearCartId();
@@ -348,30 +380,9 @@
         }
 
         function doAdd(cartId, recover) {
-            var lineInput = { productPk: productPk, quantity: quantity };
-    
-            if (isUpsell) lineInput.isUpsell = true;
-    
-            if (subscriptionData && typeof subscriptionData === 'object' && subscriptionData.subscriptionOption === 'subscribe') {
-                var interval = typeof subscriptionData.interval === 'string' ? subscriptionData.interval.trim() : '';
-                var intervalCount = parseInt(subscriptionData.intervalCount, 10);
-                if (!interval || isNaN(intervalCount) || intervalCount <= 0) {
-                    var messages = window.SparkI18n || {};
-                    return Promise.resolve({
-                        success: false,
-                        errors: [messages.subscriptionFrequencyError || 'Please choose a valid subscription frequency.']
-                    });
-                }
-
-                lineInput.subscription = {
-                    interval: interval,
-                    intervalCount: intervalCount
-                };
-            }
-    
             var input = {
                 cartId: cartId,
-                lines: [lineInput]
+                lines: lineInputs
             };
             // Settle the request into an outcome first so the recovery below
             // runs exactly once: a failure inside recreateAndRetry must not
@@ -401,6 +412,24 @@
         return this.createCart().then(function(cart) {
             return doAdd(cart.id, false);
         });
+    };
+
+    /**
+     * Add a product to the cart. Auto-creates cart if none exists.
+     * A one-line caller of addLines.
+     * @param {number} productPk - The product ID to add
+     * @param {number} [quantity=1] - Quantity to add
+     * @param {boolean} [isUpsell=false] - Mark as upsell line
+     * @param {{subscriptionOption: string, interval: string, intervalCount: number|string}|null} [subscriptionData=null]
+     * @returns {Promise<{success, cart}>}
+     */
+    SparkCartClient.prototype.addToCart = function(productPk, quantity, isUpsell, subscriptionData) {
+        return this.addLines([{
+            productPk: productPk,
+            quantity: quantity || 1,
+            isUpsell: !!isUpsell,
+            subscription: subscriptionData || null
+        }]);
     };
 
     /**

@@ -37,7 +37,7 @@ Rules for this work:
 ## Stack
 - **CSS:** Tailwind CSS v4.2.2 (standalone CLI binary `./tailwindcss`, no Node dependency)
 - **JS:** Vanilla JS + Web Components. No bundler — self-contained `<script>` tags. Shadow DOM where encapsulation pays off; light DOM where slotted content needs to be styled by the theme.
-- **Web Components (6):** `<spark-add-to-cart>`, `<spark-cart-drawer>`, `<spark-progress-bar>`, `<spark-quantity>`, `<spark-subscription>`, `<spark-upsell-item>` — progressive enhancement via `SparkCartClient` GraphQL client.
+- **Web Components (7):** `<spark-add-to-cart>`, `<spark-bundle-builder>`, `<spark-cart-drawer>`, `<spark-progress-bar>`, `<spark-quantity>`, `<spark-subscription>`, `<spark-upsell-item>` — progressive enhancement via `SparkCartClient` GraphQL client.
 - **Side cart:** Custom GraphQL-first `<spark-cart-drawer>` replaces the platform side cart. `SparkCartLoader` lazy-loads the drawer stack, then exposes the event-driven `SparkSideCart` API (`open`, `close`, `toggle`) backed by `SparkEvents`, `SparkCartRewards`, and `SparkCartDrawerRenderer`.
 - **PDP variants:** `SparkVariantState` owns selected child-product matching for radio, select, and future picker designs. Gallery, price, and add-to-cart behavior react through the same variant state Interface.
 - **Performance load order:** `layouts/base.html` separates metadata, LCP preloads, CSS, rare priority JS, body content, ordered theme JS, footer app hooks, and tracking. See `docs/performance-load-order.md` before adding head scripts or preloads.
@@ -134,7 +134,7 @@ CSS custom properties set in `layouts/base.html` from `store.branding`:
 Stable `{% app_hook 'NAME' %}` extension surfaces for Apps (Reviews app uses them today). Future Apps should target the same pattern rather than fork the theme. The published contract is `docs/app-hooks.md`: the full inventory with DOM context, the `<surface>_<purpose>` naming rule, and the stability policy (existing names stable, new hooks additive, renames need one minor release of overlap). Update that doc in the same PR as any hook change.
 
 ### Settings (`configs/settings_schema.json`)
-Typography (fonts, text/heading/link colors), Navigation (main menu, navbar colors, region selector placement), Footer (menu, colors, social links ×8, payment icons, disclaimer), homepage section partials (hero with text overlay, featured products/categories, recommended products, On Sale, Promo Banner, Featured Product, Image with Text, Text Block, Press Logos, Value Props, Process Steps, Comparison Table, Testimonials, FAQ, CTA Band — each with its own toggle), Announcement Bar, Advanced (noindex, account-only mode). v1.1 added 22 settings and restructured homepage settings around fixed-order section partials.
+Typography (fonts, text/heading/link colors), Navigation (main menu, navbar colors, region selector placement), Footer (menu, colors, social links ×8, payment icons, disclaimer), homepage section partials (hero with text overlay, featured products/categories, recommended products, On Sale, Promo Banner, Featured Product, Image with Text, Text Block, Press Logos, Value Props, Process Steps, Comparison Table, Testimonials, FAQ, CTA Band — each with its own toggle), Announcement Bar, Bundle Builder (choices, size, repeat picks, copy for the `bundle` product template), Advanced (noindex, account-only mode). v1.1 added 22 settings and restructured homepage settings around fixed-order section partials.
 
 ### Architecture Docs
 - `CONTEXT.md` defines Spark's domain language for architecture reviews.
@@ -162,7 +162,7 @@ Typography (fonts, text/heading/link colors), Navigation (main menu, navbar colo
 - Header: full logo (responsive with icon on mobile). Footer: icon preferred (compact).
 
 ## Web Components
-6 components live in `assets/js/components/` (`spark-add-to-cart`, `spark-cart-drawer`, `spark-progress-bar`, `spark-quantity`, `spark-subscription`, `spark-upsell-item`) plus focused support Modules in `assets/js/`: `SparkCartLoader`, `SparkCartClient`, `SparkEvents`, `SparkVariantState`, `SparkCartRewards`, and `SparkCartDrawerRenderer`.
+7 components live in `assets/js/components/` (`spark-add-to-cart`, `spark-bundle-builder`, `spark-cart-drawer`, `spark-progress-bar`, `spark-quantity`, `spark-subscription`, `spark-upsell-item`) plus focused support Modules in `assets/js/`: `SparkCartLoader`, `SparkCartClient`, `SparkEvents`, `SparkVariantState`, `SparkCartRewards`, and `SparkCartDrawerRenderer`.
 
 Cross-component event bus on `document`: `spark:cart:added`, `spark:cart:updated`, `spark:cart:toggle`, `spark:variant:changed`, `spark:progress:shipping-reached/-unreached`, `spark:progress:gift-reached/-unreached`. Prefer `SparkEvents` for dispatch. The cart drawer's public API is `window.SparkSideCart.open() / close() / toggle()`.
 

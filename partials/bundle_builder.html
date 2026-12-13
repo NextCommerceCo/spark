@@ -1,0 +1,56 @@
+{# Spark bundle builder: the shopper picks exactly bundle_size items and adds them in one addCartLines call. #}
+{# Rendered by templates/catalogue/product.bundle.html. The price comes from a dashboard Offer; this partial never prints a bundle price. #}
+{# Each line carries the property Bundle: "<heading> (<size>)", which the cart drawer shows under the line title. #}
+{% t 'product.bundle.heading' as default_bundle_heading %}
+{% t 'product.bundle.add' as default_bundle_button %}
+{% firstof settings.bundle_size 3 as bundle_size %}
+{% if settings.bundle_products|length > 0 %}
+    {% if settings.bundle_heading and settings.bundle_heading.strip %}{% firstof settings.bundle_heading.strip as bundle_heading %}{% else %}{% firstof default_bundle_heading as bundle_heading %}{% endif %}
+    {% t 'product.bundle.count' with count='__COUNT__' size=bundle_size as bundle_count_template %}
+    {% t 'product.bundle.count' with count=0 size=bundle_size as bundle_count_initial %}
+    <spark-bundle-builder class="spark-bundle-builder mt-6"
+                          data-size="{{ bundle_size }}"
+                          data-allow-duplicates="{% if settings.bundle_allow_duplicates %}true{% else %}false{% endif %}"
+                          data-bundle-label="{{ bundle_heading }} ({{ bundle_size }})"
+                          data-count-template="{{ bundle_count_template }}"
+                          data-label-loading="{% t 'store.catalogue.add_to_cart_loading' %}"
+                          data-label-added="{% t 'store.catalogue.added_to_cart' %}"
+                          data-error-failed="{% t 'product.bundle.add_failed' %}"
+                          data-error-check-cart="{% t 'product.bundle.check_cart' %}"
+                          data-error-connection="{% t 'global.error.connection_try_again' %}"
+                          graphql-url="{% url 'storefrontapi:graphql' %}">
+        <h2 class="text-lg font-semibold text-slate-800">{{ bundle_heading }}</h2>
+        {% if settings.bundle_help and settings.bundle_help.strip %}
+            <p class="mt-1 text-base text-slate-600">{{ settings.bundle_help }}</p>
+        {% endif %}
+        {% if settings.bundle_offer_text and settings.bundle_offer_text.strip %}
+            <p class="spark-bundle-builder__offer mt-3">{{ settings.bundle_offer_text }}</p>
+        {% endif %}
+        <ul class="spark-bundle-builder__choices mt-5" role="list">
+            {% for candidate in settings.bundle_products %}
+                {% if candidate.is_parent %}
+                    {% for child in candidate.children.all %}
+                        {% include 'partials/bundle_choice.html' with choice=child parent=candidate %}
+                    {% endfor %}
+                {% else %}
+                    {% include 'partials/bundle_choice.html' with choice=candidate parent=None %}
+                {% endif %}
+            {% endfor %}
+        </ul>
+        <p class="spark-bundle-builder__count mt-4" aria-live="polite" data-bundle-count>{{ bundle_count_initial }}</p>
+        <button type="button" class="btn btn-primary w-full py-3 text-base mt-3" data-bundle-add disabled>
+            {% if settings.bundle_button_text and settings.bundle_button_text.strip %}{{ settings.bundle_button_text }}{% else %}{{ default_bundle_button }}{% endif %}
+        </button>
+        <p class="spark-bundle-builder__low-stock mt-3" data-bundle-low-stock hidden>{% t 'product.bundle.low_stock' %}</p>
+        <p class="spark-bundle-builder__error mt-3" role="alert" data-bundle-error hidden></p>
+    </spark-bundle-builder>
+{% elif request.is_setting_preview or request.COOKIES.preview_theme %}
+    {# Setup placeholder: Theme Editor and theme preview only. Both bypass the page cache, so a live shopper never receives it. #}
+    <div class="mt-6 border-2 border-dashed border-slate-200 p-6">
+        <div class="h-4 w-40 bg-slate-100 rounded"></div>
+        <div class="mt-4 space-y-3">
+            {% for i in "123" %}<div class="h-10 bg-slate-50"></div>{% endfor %}
+        </div>
+        <p class="text-center text-xs text-slate-400 mt-4">{% t 'product.bundle.placeholder' %}</p>
+    </div>
+{% endif %}

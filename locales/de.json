@@ -274,7 +274,17 @@
     },
     "product": {
         "no_image": "Kein Bild",
-        "sold_out": "Ausverkauft"
+        "sold_out": "Ausverkauft",
+        "bundle": {
+            "heading": "Stelle dein Set zusammen",
+            "add": "Set in den Warenkorb",
+            "count": "{{ count }} von {{ size }} ausgewählt",
+            "choice_label": "Menge von {{ title }}",
+            "low_stock": "Es sind nicht genug Artikel auf Lager, um dieses Set zusammenzustellen.",
+            "add_failed": "Einige Artikel konnten nicht hinzugefügt werden. Dein Warenkorb ist unverändert.",
+            "check_cart": "Einige Artikel konnten nicht hinzugefügt werden. Prüfe deinen Warenkorb.",
+            "placeholder": "Wähle die Produkte des Sets unter Theme-Einstellungen > Bundle Builder."
+        }
     },
     "catalogue": {
         "continue_shopping": "Weiter einkaufen"

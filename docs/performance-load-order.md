@@ -26,7 +26,7 @@ The goal is simple: the browser should discover metadata, LCP assets, and CSS be
 - Keep below-fold product cards, thumbnails, cart lines, review images, and upsells lazy-loaded.
 - Keep new JavaScript at the bottom by default. Page-specific Web Components belong in `component_scripts`, not the global layout.
 - Keep PDP-only modules such as variant state, gallery, quantity, and add-to-cart in `templates/catalogue/product.html`.
-- Keep the side-cart drawer stack lazy-loaded through `SparkCartLoader`; do not add drawer modules back to the base layout.
+- Keep the side-cart drawer stack lazy-loaded through `SparkCartLoader`; do not add drawer modules back to the base layout. The loader preloads the whole stack in parallel when the drawer is requested or a cart toggle is hovered, focused, or touched, then executes it in order; add a new drawer module to its `DRAWER_STACK` rather than chaining another load.
 - Do not add `defer` to the core script stack unless dependent `component_scripts` and inline `extrascripts` are also moved to a deferred-safe initialization pattern.
 - Put app integrations in footer hooks unless they must affect initial rendering. `global_header` is reserved for platform-critical head snippets.
 - Put merchant analytics in the `tracking` block so it runs after content and theme JavaScript by default.

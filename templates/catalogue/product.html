@@ -187,7 +187,7 @@
                             {% elif field.name == 'quantity' %}
                                 <div class="flex items-center gap-4 mb-4">
                                     <label for="{{ field.id_for_label }}" class="text-sm text-slate-600">{{ field.label }}</label>
-                                    <spark-quantity name="quantity" value="1" min="1" max="{{ max_cart_quantity_per_line|default:15 }}" decrease-label="{% t 'side_cart.default.decrease_quantity' %}" increase-label="{% t 'side_cart.default.increase_quantity' %}"></spark-quantity>
+                                    <spark-quantity name="quantity" value="1" min="1" max="{{ max_cart_quantity_per_line|default:15 }}" label="{{ field.label }}" decrease-label="{% t 'side_cart.default.decrease_quantity' %}" increase-label="{% t 'side_cart.default.increase_quantity' %}"></spark-quantity>
                                 </div>
                             {% else %}
                                 <div class="flex items-center gap-4 mb-4">

@@ -99,6 +99,14 @@
             this._caps = this._steppers.map(function(stepper) {
                 return stepper.hasAttribute('disabled') ? 0 : Math.max(toInt(stepper.getAttribute('max'), 1), 0);
             });
+            this._pks = this._steppers.map(function(stepper) {
+                return toInt(stepper.getAttribute('data-bundle-pk'), 0);
+            });
+            // A product listed twice shares one cart line, so its cap is per product, not per stepper.
+            this._productCaps = {};
+            for (var c = 0; c < this._pks.length; c++) {
+                this._productCaps[this._pks[c]] = Math.max(this._productCaps[this._pks[c]] || 0, this._caps[c]);
+            }
             this._button = this.querySelector('[data-bundle-add]');
             this._countEl = this.querySelector('[data-bundle-count]');
             this._errorEl = this.querySelector('[data-bundle-error]');
@@ -130,7 +138,9 @@
 
         _reachable() {
             var total = 0;
-            for (var i = 0; i < this._caps.length; i++) total += this._caps[i];
+            for (var pk in this._productCaps) {
+                if (Object.prototype.hasOwnProperty.call(this._productCaps, pk)) total += this._productCaps[pk];
+            }
             return total >= this._size;
         }
 
@@ -169,10 +179,18 @@
         _update() {
             var total = this._total();
             var remaining = Math.max(this._size - total, 0);
-            // Each stepper can rise only as far as the bundle has room, so the total never passes the size.
+            var used = {};
+            for (var u = 0; u < this._steppers.length; u++) {
+                used[this._pks[u]] = (used[this._pks[u]] || 0) + this._quantity(this._steppers[u]);
+            }
+            // Each stepper can rise only as far as the bundle and its product have room,
+            // so the total never passes the size and a product never passes its cap
+            // (1 when repeat picks are off), even when it is listed twice.
             for (var i = 0; i < this._steppers.length; i++) {
                 if (this._caps[i] === 0) continue;
-                var max = Math.min(this._caps[i], this._quantity(this._steppers[i]) + remaining);
+                var own = this._quantity(this._steppers[i]);
+                var productRoom = Math.max(this._productCaps[this._pks[i]] - used[this._pks[i]], 0);
+                var max = Math.min(this._caps[i], own + remaining, own + productRoom);
                 if (this._steppers[i].getAttribute('max') !== String(max)) {
                     this._steppers[i].setAttribute('max', String(max));
                 }

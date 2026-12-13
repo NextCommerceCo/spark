@@ -436,6 +436,20 @@ async function testOneProductListedTwiceCountsAsOneLine() {
     assert.equal(env.calls.updateCartLines.length + env.calls.removeCartLines.length, 0);
 }
 
+function testDistinctProductListedTwiceHoldsOne() {
+    // Repeat picks off: product 37 listed twice must still count once.
+    const env = createBuilder({ size: 2, choices: [{ pk: 37, max: 1 }, { pk: 37, max: 1 }, { pk: 38, max: 1 }] });
+    env.pick(0, 1);
+    assert.equal(env.steppers[1].getAttribute('max'), '0', 'the second stepper of the same product cannot add a repeat');
+    assert.equal(env.steppers[2].getAttribute('max'), '1');
+}
+
+function testProductListedTwiceCountsOnceForLowStock() {
+    const env = createBuilder({ size: 2, choices: [{ pk: 37, max: 1 }, { pk: 37, max: 1 }] });
+    assert.equal(env.button.hidden, true, 'one product cannot fill a two-item distinct bundle');
+    assert.equal(env.lowStock.hidden, false);
+}
+
 async function testRepeatClicksWhileBusyAddOnce() {
     const env = createBuilder();
     env.pick(0, 3);
@@ -474,6 +488,8 @@ const tests = [
     ['failed first read sends nothing and restores nothing', testFailedFirstReadSendsNothingAndRestoresNothing],
     ['failed add request rereads and restores', testFailedAddRequestRereadsAndRestores],
     ['one product listed twice counts as one line', testOneProductListedTwiceCountsAsOneLine],
+    ['distinct product listed twice holds one', testDistinctProductListedTwiceHoldsOne],
+    ['product listed twice counts once for low stock', testProductListedTwiceCountsOnceForLowStock],
     ['repeat clicks while busy add once', testRepeatClicksWhileBusyAddOnce],
     ['helpers read properties and errors', testHelpersReadPropertiesAndErrors],
     ['JavaScript asset stays ASCII', testJsAssetStaysAscii]

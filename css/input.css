@@ -480,6 +480,9 @@
         width: max-content;
         min-width: 14rem;
         max-width: calc(100vw - 2rem);
+        max-height: 60vh;
+        overflow-y: auto;
+        overscroll-behavior: contain;
         margin-top: 0.25rem;
         padding: 0.25rem 0;
         background-color: #FFFFFF;
@@ -513,6 +516,8 @@
         width: auto;
         min-width: 0;
         max-width: none;
+        max-height: none;
+        overflow-y: visible;
         position: static;
         margin: 0;
         border: 0;

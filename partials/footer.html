@@ -173,7 +173,8 @@
                 </style>
             {% endif %}
 
-            <div class="flex items-center gap-4" style="color: var(--footer-link-color);">
+            {# sm:ml-auto keeps the switchers right-aligned without payment icons, so the right-anchored region panel stays on screen. #}
+            <div class="flex items-center gap-4 sm:ml-auto" style="color: var(--footer-link-color);">
                 {% if region_count > 1 %}
                     {% if region_placement == "footer" or region_placement == "both" %}
                         {% include 'partials/region_selector.html' with region_context="footer" %}

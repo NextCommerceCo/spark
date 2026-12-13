@@ -35,6 +35,7 @@
     const DESKTOP_NAV_MEDIA_QUERY = '(min-width: 48rem)';
     const FOCUSABLE_SELECTOR = [
         'a[href]',
+        'details > summary',
         'button:not([disabled])',
         'input:not([disabled]):not([type="hidden"])',
         'select:not([disabled])',
@@ -42,11 +43,26 @@
         '[tabindex]:not([tabindex="-1"])'
     ].join(',');
 
+    // Browsers report layout boxes for content inside a closed <details>, so the size
+    // check alone counts it as visible. Only the summary of a closed <details> can take focus.
+    function insideClosedDetails(node, root) {
+        var el = node.parentNode;
+        while (el && el !== root) {
+            if (el.tagName === 'DETAILS' && !el.open &&
+                !(node.tagName === 'SUMMARY' && node.parentNode === el)) {
+                return true;
+            }
+            el = el.parentNode;
+        }
+        return false;
+    }
+
     function visibleFocusable(root) {
         var nodes = root.querySelectorAll(FOCUSABLE_SELECTOR);
         var result = [];
         for (var i = 0; i < nodes.length; i++) {
             var node = nodes[i];
+            if (insideClosedDetails(node, root)) continue;
             if (node.offsetWidth || node.offsetHeight || node.getClientRects().length) {
                 result.push(node);
             }

@@ -43,6 +43,9 @@
         "menu": {
             "toggle": "Menu"
         },
+        "region": {
+            "change": "change country, language and currency"
+        },
         "footer": {
             "about_us": "About us",
             "contact_us": "Contact us",

@@ -71,6 +71,9 @@
         "menu": {
             "toggle": "Menu"
         },
+        "region": {
+            "change": "vaihda maa, kieli ja valuutta"
+        },
         "breadcrumb": "Breadcrumb"
     },
     "tables": {

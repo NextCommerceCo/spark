@@ -71,6 +71,9 @@
         "menu": {
             "toggle": "Menu"
         },
+        "region": {
+            "change": "changer de pays, de langue et de devise"
+        },
         "breadcrumb": "Fil d’Ariane"
     },
     "tables": {

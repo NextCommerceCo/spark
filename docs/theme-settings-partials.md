@@ -39,9 +39,10 @@ Their settings sit in five Theme Settings menus: **Homepage** (the section toggl
 | Partial | Setting Group | Purpose | Key Settings |
 | --- | --- | --- | --- |
 | `partials/announcement_bar.html` | Navigation > Announcement Bar | Top announcement with optional link. | `ab_text`, `ab_bg_color`, `ab_text_color`, `ab_link`, `ab_link_text`, `ab_placement` |
-| `partials/header.html` | Navigation | Primary nav, logo, search, account, cart. Includes `partials/mobile_menu.html` for the mobile drawer. | `main_menu`, `logo_align`, `navbar_style`, `navbar_bg_color`, `navbar_link_color` |
-| `partials/mobile_menu.html` | Navigation > Main Navigation | Mobile navigation drawer with menu links and the account link. The focused partial seam lets derived themes extend the drawer without changing the header shell or its JavaScript hooks. | `main_menu` |
-| `partials/footer.html` | Footer | Footer branding, menus, contact, payment icons, language/currency controls, disclaimer. | `footer_menu`, `footer_bg_color`, `footer_text_color`, `footer_link_color`, `enable_social`, `pay_icons`, `site_disclaimer` |
+| `partials/header.html` | Navigation | Primary nav, logo, search, region selector (header placement), account, cart. Includes `partials/mobile_menu.html` for the mobile drawer. | `main_menu`, `logo_align`, `region_selector_placement`, `navbar_style`, `navbar_bg_color`, `navbar_link_color` |
+| `partials/mobile_menu.html` | Navigation > Main Navigation | Mobile navigation drawer with menu links, the account link, and the region selector when it is placed in the header. The focused partial seam lets derived themes extend the drawer without changing the header shell or its JavaScript hooks. | `main_menu`, `region_selector_placement` |
+| `partials/region_selector.html` | Navigation > Main Navigation | Country, language and currency selector posting to `core:set-storefront`, one form per market. Renders only with two or more `storefront_geos`; included by the header, mobile menu, and footer with `region_context`. | `region_selector_placement` |
+| `partials/footer.html` | Footer | Footer branding, menus, contact, payment icons, region selector (footer placement) or, with one market, the language/currency selects, disclaimer. | `region_selector_placement`, `footer_menu`, `footer_bg_color`, `footer_text_color`, `footer_link_color`, `enable_social`, `pay_icons`, `site_disclaimer` |
 | `partials/social_links.html` | Footer > Social Media | Social link icon row. | `facebook_link`, `instragram_link`, `twitter_link`, `youtube_link`, `tiktok_link`, `pinterest_link`, `snapchat_link`, `vimeo_link` |
 | `partials/account_only.html` | Advanced > Site Settings | Account-only storefront shell. | `account_only`, `account_only_show_footer` |
 

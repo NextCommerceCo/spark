@@ -1,0 +1,30 @@
+{# Spark Theme — Region selector: sets country, language and currency in one POST to core:set-storefront. #}
+{# Include with region_context="header", "mobile" or "footer". Renders only when the store has two or more markets. #}
+{# One form per market keeps each submit self-contained; spark-platform.js waits for the CSRF refresh before posting. #}
+{% if storefront_geos and storefront_geos|length > 1 %}
+{% regroup storefront_geos|dictsort:"language" by language as region_languages %}
+<details class="spark-region-selector spark-region-selector--{{ region_context|default:'footer' }}" data-region-selector>
+    <summary class="spark-region-selector__summary">
+        <span class="spark-region-selector__current">{% for market in storefront_geos %}{% if market.country.code == request.COUNTRY_CODE and market.language == request.LANGUAGE_CODE and market.currency.code == request.CURRENCY_CODE %}{{ market.country.name }}{% if region_languages|length > 1 %} ({{ market.language|upper }}){% endif %} · {{ market.currency.code }}{% endif %}{% endfor %}</span><span class="spark-region-selector__fallback">{{ request.COUNTRY_CODE }} · {{ request.CURRENCY_CODE }}</span><span class="sr-only">, {% t 'navigation.region.change' %}</span>
+        <span class="spark-region-selector__chevron" aria-hidden="true">{% include 'partials/icons/chevron-down.html' %}</span>
+    </summary>
+    <ul class="spark-region-selector__panel">
+        {% for market in storefront_geos %}
+            <li>
+                <form action="{% url 'core:set-storefront' %}" method="post" data-region-form>
+                    {% csrf_token %}
+                    <input type="hidden" name="country" value="{{ market.country.code }}">
+                    <input type="hidden" name="language" value="{{ market.language }}">
+                    <input type="hidden" name="currency" value="{{ market.currency.code }}">
+                    <input type="hidden" name="next" value="{{ language_neutral_url_path }}">
+                    <button type="submit"
+                            class="spark-region-selector__option"
+                            {% if market.country.code == request.COUNTRY_CODE and market.language == request.LANGUAGE_CODE and market.currency.code == request.CURRENCY_CODE %}aria-current="true"{% endif %}>
+                        {{ market.country.name }}{% if region_languages|length > 1 %} ({{ market.language|upper }}){% endif %} · {{ market.currency.symbol }} {{ market.currency.code }}
+                    </button>
+                </form>
+            </li>
+        {% endfor %}
+    </ul>
+</details>
+{% endif %}

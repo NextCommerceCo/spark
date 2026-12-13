@@ -70,6 +70,13 @@
                     {% include 'partials/icons/search.html' %}
                 </button>
 
+                {# Region selector (two or more markets; collapses into #mobile-nav below md) #}
+                {% if storefront_geos|length > 1 %}{% if settings.region_selector_placement == "header" or settings.region_selector_placement == "both" %}
+                    <div class="hidden md:block">
+                        {% include 'partials/region_selector.html' with region_context="header" %}
+                    </div>
+                {% endif %}{% endif %}
+
                 {# Account #}
                 <a href="{% url 'customer:summary' %}"
                    class="hidden md:block p-2 hover:opacity-80"

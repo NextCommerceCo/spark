@@ -8,6 +8,10 @@ The GitHub release body is a summary, not a copy of the changelog section. Write
 
 ## Unreleased
 
+- Added a region selector for stores that sell in two or more markets: one control that sets country, language and currency together by posting to `core:set-storefront`. It is a `<details>` disclosure with one small form per market, shows the language code when markets differ in language, and is placed by the new Navigation setting **Region Selector** (`region_selector_placement`: footer by default, header, header and footer, or none). In the header it moves into the mobile menu below the `md` breakpoint. With two or more markets it replaces the footer's currency and language selects; with one market those selects stay.
+- Market switches now wait for the `/csrf/` token refresh before posting, so a cached page never posts a stale token. The wait has a 3-second timeout per request, one retry, and a 6-second cap, after which the switch posts with the cached token. While one switch waits, further switches are ignored, so a double click or a second choice sends one POST. The footer currency and language selects use the same path: they lost their inline `onchange="this.form.submit()"`, which skipped the wait. `refreshCSRF()` now resolves `true` or `false` instead of always resolving.
+- The footer no longer renders an empty bordered row when there are no payment icons and only one language. Removed the unused `initStorefrontSwitcher()` from `assets/js/spark-platform.js`.
+
 ## 1.8.4 - 2026-12-13
 
 - `SparkCartLoader` now removes its hover, focus and touch listeners whenever the drawer stack finishes loading, including loads started by `spark:cart:added`, `spark:cart:toggle` or the `openSideCart` cookie; before, those loads left all three listeners attached until the next hover, focus or touch on the cart button. `<spark-add-to-cart>` starts loading the drawer stack as soon as an add-to-cart submission begins, so the scripts download alongside the `addCartLines` request. Removed a duplicate `openSideCart` cookie handler from `assets/js/spark-platform.js`.

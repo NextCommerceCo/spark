@@ -8,6 +8,7 @@
  * - core.refresh_csrf() - CSRF token refresh (already vanilla in platform)
  * - core.language_switcher.init() - Language select auto-submit
  * - core.currency_switcher.init() - Currency select auto-submit
+ *   (both now wait for the CSRF refresh, like the region selector)
  * - core.subscription.init() - Subscription option handling
  * - core.delete_confirmation.init() - Delete confirmation dialogs
  * - core.cart.init() - Cart page quantity/frequency auto-submit and line removal
@@ -30,41 +31,189 @@
     'use strict';
 
     // --- CSRF Token Refresh ---
-    // Fetches a fresh CSRF token and updates all hidden inputs
+    // Fetches a fresh CSRF token and updates all hidden inputs. Resolves true
+    // once the inputs carry the fresh token, false when the request fails,
+    // times out, or returns no token; it never rejects. Forms still post with
+    // the cached token when it resolves false.
+    var CSRF_ATTEMPT_MS = 3000;
+    var SWITCH_WAIT_MS = 6000;
+
     async function refreshCSRF() {
+        var controller = typeof AbortController === 'function' ? new AbortController() : null;
+        var timer = controller ? setTimeout(function() { controller.abort(); }, CSRF_ATTEMPT_MS) : null;
         try {
-            var response = await fetch('/csrf/', { credentials: 'same-origin' });
+            var options = { credentials: 'same-origin' };
+            if (controller) options.signal = controller.signal;
+            var response = await fetch('/csrf/', options);
+            if (!response || response.ok === false) return false;
             var data = await response.json();
+            if (!data || !data.csrfToken) return false;
             var inputs = document.querySelectorAll('input[name="csrfmiddlewaretoken"][type="hidden"]');
             inputs.forEach(function(input) {
                 input.value = data.csrfToken;
             });
+            return true;
         } catch(e) {
-            // Non-critical - forms will still work with existing token
+            return false;
+        } finally {
+            if (timer) clearTimeout(timer);
         }
     }
 
-    // --- Language Switcher ---
-    // Auto-submit language form when select changes
-    function initLanguageSwitcher() {
-        var select = document.querySelector('form#set-language select[name="language"]');
-        if (!select) return;
-        select.addEventListener('change', function(e) {
-            e.preventDefault();
-            var form = document.getElementById('set-language');
-            if (form) form.submit();
+    var csrfReady = null;
+
+    function attemptCSRF() {
+        csrfReady = refreshCSRF();
+        return csrfReady;
+    }
+
+    // Page load: one attempt and one retry.
+    function refreshOnLoad() {
+        attemptCSRF().then(function(ok) {
+            if (!ok) attemptCSRF();
         });
     }
 
-    // --- Currency Switcher ---
-    // Auto-submit currency form when select changes
-    function initCurrencySwitcher() {
-        var select = document.querySelector('select[name="currency"]');
-        if (!select) return;
-        select.addEventListener('change', function(e) {
+    // Settles true once the page's tokens are fresh. Waits for the attempt in
+    // flight (following the load retry if one starts); if the page's last
+    // attempt failed, makes a new attempt with its own retry.
+    function freshCSRF() {
+        var current = csrfReady || attemptCSRF();
+        return current.then(function(ok) {
+            if (ok) return true;
+            if (csrfReady !== current) return freshCSRF();
+            return attemptCSRF().then(function(again) {
+                return again || attemptCSRF();
+            });
+        });
+    }
+
+    // --- Market Switching ---
+    // The region selector forms and the single-market currency and language
+    // selects all change the shopper's market. A switch waits for the CSRF
+    // refresh (capped at SWITCH_WAIT_MS, then it posts with the cached token),
+    // and while one switch waits every other switch is ignored, so a double
+    // click or a second choice never sends a second POST.
+    var SWITCH_RELEASE_MS = 10000;
+    var pendingSwitch = null;
+    var pendingTimer = null;
+    var pendingSelectValue = null;
+
+    function switchButtons() {
+        return document.querySelectorAll('form[data-region-form] button[type="submit"]');
+    }
+
+    function clearPendingSwitch() {
+        if (pendingTimer) clearTimeout(pendingTimer);
+        pendingTimer = null;
+        if (pendingSwitch && pendingSwitch.removeAttribute) pendingSwitch.removeAttribute('aria-busy');
+        pendingSwitch = null;
+        pendingSelectValue = null;
+        switchButtons().forEach(function(button) {
+            button.removeAttribute('aria-disabled');
+        });
+    }
+
+    // Returns false when another switch is already pending.
+    function submitSwitch(form) {
+        if (pendingSwitch) return false;
+        pendingSwitch = form;
+        form.setAttribute('aria-busy', 'true');
+        switchButtons().forEach(function(button) {
+            if (!form.contains(button)) button.setAttribute('aria-disabled', 'true');
+        });
+        var sent = false;
+        function send() {
+            if (sent || pendingSwitch !== form) return;
+            sent = true;
+            if (pendingTimer) clearTimeout(pendingTimer);
+            form.submit();
+            // If the navigation is stopped or blocked, release the lock so the
+            // shopper can switch again without reloading.
+            pendingTimer = setTimeout(clearPendingSwitch, SWITCH_RELEASE_MS);
+        }
+        pendingTimer = setTimeout(send, SWITCH_WAIT_MS);
+        freshCSRF().then(send, send);
+        return true;
+    }
+
+    function selectedValue(select) {
+        var chosen = null;
+        Array.prototype.forEach.call(select.options || [], function(option) {
+            if (option.selected) chosen = option.value;
+        });
+        return chosen;
+    }
+
+    // Put a select back on the given value, or on the option the page
+    // rendered as selected when value is null.
+    function restoreSelect(select, value) {
+        Array.prototype.forEach.call(select.options || [], function(option) {
+            option.selected = value === null ? option.defaultSelected : option.value === value;
+        });
+    }
+
+    function initMarketSwitching() {
+        document.addEventListener('submit', function(e) {
+            var form = e.target;
+            if (!form || !form.matches || !form.matches('form[data-region-form]')) return;
             e.preventDefault();
-            var form = document.getElementById('set-currency');
-            if (form) form.submit();
+            submitSwitch(form);
+        });
+
+        ['set-currency', 'set-language'].forEach(function(id) {
+            var form = document.getElementById(id);
+            if (!form) return;
+            form.addEventListener('change', function(e) {
+                var select = e.target;
+                if (!select || select.tagName !== 'SELECT') return;
+                var value = selectedValue(select);
+                if (submitSwitch(form)) {
+                    pendingSelectValue = value;
+                    return;
+                }
+                // The pending POST serialises this form when it is sent, so a
+                // second change to the same select goes back to the first choice.
+                restoreSelect(select, pendingSwitch === form ? pendingSelectValue : null);
+            });
+        });
+
+        // A page restored from the back/forward cache can switch again. The
+        // first load fires pageshow too, so only a restore clears the switch:
+        // a click made before the page finished loading must still post.
+        if (window.addEventListener) {
+            window.addEventListener('pageshow', function(e) {
+                if (e && e.persisted) clearPendingSwitch();
+            });
+        }
+    }
+
+    // --- Region Selector Disclosure ---
+    // Escape closes an open selector and returns focus to its summary. The
+    // listener runs in the capture phase on document, so it sees Escape
+    // wherever focus is (Safari does not focus a clicked summary, and
+    // #mobile-nav focuses its close button) and stops it before the listener
+    // that closes #mobile-nav. A click outside closes the selector.
+    function initRegionSelectors() {
+        var selectors = document.querySelectorAll('details[data-region-selector]');
+        if (!selectors.length) return;
+        document.addEventListener('keydown', function(e) {
+            if (e.key !== 'Escape') return;
+            var open = null;
+            selectors.forEach(function(details) {
+                if (!details.open) return;
+                if (!open || details.contains(e.target)) open = details;
+            });
+            if (!open) return;
+            e.stopPropagation();
+            open.open = false;
+            var summary = open.querySelector('summary');
+            if (summary) summary.focus();
+        }, true);
+        document.addEventListener('click', function(e) {
+            selectors.forEach(function(details) {
+                if (details.open && !details.contains(e.target)) details.open = false;
+            });
         });
     }
 
@@ -202,17 +351,6 @@
         });
     }
 
-    // --- Storefront Switcher ---
-    // Multi-storefront selector (if present)
-    function initStorefrontSwitcher() {
-        var select = document.querySelector('select[name="storefront"]');
-        if (!select) return;
-        select.addEventListener('change', function() {
-            var form = select.closest('form');
-            if (form) form.submit();
-        });
-    }
-
     // --- Theme Editor Preview ---
     // Replaces core.theme_settings_preview. The Theme Editor frames the
     // storefront in #iframePreviewTheme and lays a .theme-loading-overlay
@@ -310,13 +448,12 @@
     // Run after DOM is ready (this script loads after the DOM)
     // First, so a failure further down never leaves the editor preview frozen.
     initThemeEditorPreview();
-    refreshCSRF();
-    initLanguageSwitcher();
-    initCurrencySwitcher();
+    refreshOnLoad();
+    initMarketSwitching();
+    initRegionSelectors();
     initDeleteConfirmation();
     initSubscription();
     initCartIntegration();
     initCartFormset();
-    initStorefrontSwitcher();
 
 })();

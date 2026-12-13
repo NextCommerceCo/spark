@@ -712,12 +712,31 @@ class ThemeContractGateTests(unittest.TestCase):
             write_theme(
                 root,
                 BASE_WITH_PIXELS,
-                extra="<!-- {% block pixels %}{% pixels %}{% endblock pixels %} -->",
+                extra=(
+                    "{% extends 'layouts/base.html' %}"
+                    "<!-- {% block pixels %}{% pixels %}{% endblock pixels %} -->"
+                ),
             )
 
             result = run_checker("--root", root, "--contract", CONTRACT)
 
         self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_wrapped_block_in_a_template_that_does_not_extend_fails(self):
+        # Without {% extends %} the comment markers around the block render,
+        # so the tracker inside it is commented out on the page.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_theme(
+                root,
+                BASE_WITH_PIXELS,
+                extra="<!-- {% block pixels %}{% pixels %}{% endblock pixels %} -->",
+            )
+
+            result = run_checker("--root", root, "--contract", CONTRACT)
+
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("overrides block 'pixels'", result.stderr)
 
     def test_child_override_that_drops_the_tag_fails(self):
         # The tag is present in the base layout, so a text search passes while

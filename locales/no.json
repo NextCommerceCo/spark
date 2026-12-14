@@ -282,7 +282,7 @@
             "choice_label": "Antall av {{ title }}",
             "low_stock": "Det er ikke nok valg på lager til å sette sammen denne pakken.",
             "add_failed": "Noen varer kunne ikke legges til. Handlekurven din er uendret.",
-            "check_cart": "Noen varer kunne ikke legges til. Sjekk handlekurven din.",
+            "check_cart": "Vi kunne ikke bekrefte at varene ble lagt til. Sjekk handlekurven din.",
             "placeholder": "Velg produktene i pakken under Temainnstillinger > Bundle Builder."
         }
     },

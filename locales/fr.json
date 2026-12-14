@@ -282,7 +282,7 @@
             "choice_label": "Quantité de {{ title }}",
             "low_stock": "Il n'y a pas assez de choix en stock pour composer ce lot.",
             "add_failed": "Certains articles n'ont pas pu être ajoutés. Votre panier n'a pas changé.",
-            "check_cart": "Certains articles n'ont pas pu être ajoutés. Vérifiez votre panier.",
+            "check_cart": "Nous n'avons pas pu confirmer l'ajout de vos articles. Vérifiez votre panier.",
             "placeholder": "Choisissez les produits du lot dans Paramètres du thème > Bundle Builder."
         }
     },

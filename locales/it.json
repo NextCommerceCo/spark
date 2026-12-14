@@ -282,7 +282,7 @@
             "choice_label": "Quantità di {{ title }}",
             "low_stock": "Non ci sono abbastanza scelte disponibili per comporre questo set.",
             "add_failed": "Alcuni articoli non sono stati aggiunti. Il carrello non è cambiato.",
-            "check_cart": "Alcuni articoli non sono stati aggiunti. Controlla il carrello.",
+            "check_cart": "Non è stato possibile confermare l'aggiunta degli articoli. Controlla il carrello.",
             "placeholder": "Scegli i prodotti del set in Impostazioni tema > Bundle Builder."
         }
     },

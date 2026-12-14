@@ -282,7 +282,7 @@
             "choice_label": "Cantidad de {{ title }}",
             "low_stock": "No hay suficientes opciones en stock para armar este pack.",
             "add_failed": "No se pudieron añadir algunos artículos. Tu carrito no ha cambiado.",
-            "check_cart": "No se pudieron añadir algunos artículos. Revisa tu carrito.",
+            "check_cart": "No pudimos confirmar que tus artículos se hayan añadido. Revisa tu carrito.",
             "placeholder": "Elige los productos del pack en Ajustes del tema > Bundle Builder."
         }
     },

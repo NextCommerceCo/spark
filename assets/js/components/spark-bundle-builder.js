@@ -7,13 +7,15 @@
  * `Bundle: <data-bundle-label>`. The price comes from a dashboard Offer; this
  * component never computes one.
  *
- * The add is all or nothing. Before adding, the builder reads the cart and
- * records the quantity of each line that already carries this bundle's
- * property. After the add, each pick must have raised its line by exactly the
- * picked quantity. If the mutation reported errors or any pick fell short,
- * the builder puts those lines back (updateCartLines, removeCartLines), keeps
- * the picks, and shows an error. If the restore fails too, it announces the
- * cart it last received and opens the drawer.
+ * addCartLines is all or nothing, so the builder never changes the cart
+ * itself. Before adding, it reads the cart and records the quantity of each
+ * line that already carries this bundle's property. On success it checks
+ * that every pick raised its line by at least the picked quantity (the whole
+ * pick on a cart the client recreated mid-add). A refused add leaves the cart
+ * as it was: the builder keeps the picks and shows an error. When the outcome
+ * is uncertain (the request failed, a success it cannot confirm, or a refusal
+ * whose cart shows this bundle's lines changed), it announces the newest cart,
+ * opens the drawer, keeps the picks and asks the shopper to check the cart.
  *
  * Attributes:
  *   data-size              - Items per bundle (default 3)
@@ -35,6 +37,7 @@
 
     var PROPERTY_KEY = 'Bundle';
     var SUCCESS_DURATION = 2000;
+    var SHAKE_DURATION = 400;
 
     function toInt(value, fallback) {
         var parsed = parseInt(value, 10);
@@ -225,10 +228,13 @@
             }
             if (this._button) {
                 if (busy) {
+                    // The label stays for screen readers; CSS hides it behind the spinner.
                     this._button.textContent = this.getAttribute('data-label-loading') || this._buttonText;
+                    this._button.setAttribute('data-state', 'loading');
                 } else if (this._successTimer === null) {
                     // A successful add shows the added label until its timer runs out.
                     this._button.textContent = this._buttonText;
+                    if (this._button.getAttribute('data-state') === 'loading') this._button.removeAttribute('data-state');
                 }
             }
             this._update();
@@ -248,6 +254,17 @@
             this._errorEl.hidden = false;
         }
 
+        /** Show the error under the button and shake the button, as the PDP add-to-cart does. */
+        _fail(message, details) {
+            this._showError(message, details);
+            var button = this._button;
+            if (!button) return;
+            button.setAttribute('data-state', 'error');
+            setTimeout(function() {
+                if (button.getAttribute('data-state') === 'error') button.removeAttribute('data-state');
+            }, SHAKE_DURATION);
+        }
+
         _reset() {
             for (var i = 0; i < this._steppers.length; i++) {
                 if (this._caps[i] === 0) continue;
@@ -257,50 +274,8 @@
             this._update();
         }
 
-        /**
-         * Put this bundle's lines back to the quantities recorded before the add.
-         * On failure, rejects with an error whose `cart` is the newest cart a restore
-         * step returned (or the cart passed in), so the announcement is not stale.
-         */
-        _restore(cart, before) {
-            var client = this._client;
-            var after = bundleLines(cart, this._label);
-            var updates = [];
-            var removals = [];
-            Object.keys(after).forEach(function(pk) {
-                if (before[pk]) {
-                    if (after[pk].quantity !== before[pk].quantity) {
-                        updates.push({ lineId: after[pk].lineId, quantity: before[pk].quantity });
-                    }
-                } else {
-                    removals.push(after[pk].lineId);
-                }
-            });
-            var latest = cart;
-            function check(result) {
-                if (!result || result.success === false) {
-                    var err = new Error('restore failed');
-                    err.cart = latest;
-                    throw err;
-                }
-                if (result.cart) latest = result.cart;
-                return result;
-            }
-            var step = Promise.resolve(null);
-            if (updates.length) {
-                step = step.then(function() { return client.updateCartLines(cart.id, updates).then(check); });
-            }
-            if (removals.length) {
-                step = step.then(function() { return client.removeCartLines(cart.id, removals).then(check); });
-            }
-            // A rejected step (timeout, GraphQL error) also carries the newest cart.
-            return step.catch(function(err) {
-                if (err && !err.cart) err.cart = latest;
-                throw err;
-            });
-        }
-
-        _restoreFailed(cart, details) {
+        /** The outcome is uncertain: show the shopper the cart as it is now, and keep the picks. */
+        _checkCart(cart, details) {
             if (cart && window.SparkEvents && SparkEvents.cartUpdated) {
                 SparkEvents.cartUpdated(cart, 'update');
             } else if (cart) {
@@ -311,7 +286,7 @@
             } else if (window.SparkSideCart && SparkSideCart.open) {
                 SparkSideCart.open();
             }
-            this._showError(this.getAttribute('data-error-check-cart'), details);
+            this._fail(this.getAttribute('data-error-check-cart'), details);
         }
 
         _succeed(cart, picks, total) {
@@ -331,12 +306,43 @@
             var self = this;
             if (button) {
                 button.textContent = this.getAttribute('data-label-added') || this._buttonText;
+                button.setAttribute('data-state', 'added');
                 if (this._successTimer !== null) clearTimeout(this._successTimer);
                 this._successTimer = setTimeout(function() {
                     self._successTimer = null;
-                    if (!self._busy) button.textContent = self._buttonText;
+                    if (self._busy) return;
+                    button.textContent = self._buttonText;
+                    button.removeAttribute('data-state');
                 }, SUCCESS_DURATION);
             }
+        }
+
+        /**
+         * True when every pick raised its line by at least the picked quantity. Another
+         * tab can add the same bundle at the same time, so more than the pick still counts.
+         * On a cart the client recreated mid-add, the old cart's quantities do not apply.
+         */
+        _landed(cart, before, beforeId, picks) {
+            if (!cart) return false;
+            var sameCart = !beforeId || !cart.id || cart.id === beforeId;
+            var now = bundleLines(cart, this._label);
+            return picks.every(function(pick) {
+                var was = sameCart && before[pick.productPk] ? before[pick.productPk].quantity : 0;
+                var has = now[pick.productPk] ? now[pick.productPk].quantity : 0;
+                return has - was >= pick.quantity;
+            });
+        }
+
+        /** True when this bundle's lines differ from the pre-add read, or the cart was recreated. */
+        _changed(cart, before, beforeId) {
+            if (beforeId && cart.id && cart.id !== beforeId) return true;
+            var now = bundleLines(cart, this._label);
+            var pks = Object.keys(now).concat(Object.keys(before));
+            return pks.some(function(pk) {
+                var was = before[pk] ? before[pk].quantity : 0;
+                var has = now[pk] ? now[pk].quantity : 0;
+                return was !== has;
+            });
         }
 
         _add() {
@@ -350,10 +356,6 @@
             var before = {};
             var beforeId = null;
             var sent = false;
-            // The client recreates an expired cart mid-add, so the baseline only holds for the same cart.
-            function swapped(cart) {
-                return !!(beforeId && cart && cart.id && cart.id !== beforeId);
-            }
 
             // A new add ends any earlier success label, so a failure here restores the button text.
             if (this._successTimer !== null) {
@@ -379,66 +381,39 @@
             }).then(function(result) {
                 var cart = result && result.cart;
                 var details = errorMessages(result && result.errors);
-                if (swapped(cart)) {
-                    // A different cart: addCartLines is all or nothing, so trust its answer and never
-                    // restore against the old cart's quantities.
-                    if (result && result.success) {
+                if (result && result.success) {
+                    if (self._landed(cart, before, beforeId, picks)) {
                         self._succeed(cart, picks, total);
                     } else {
-                        self._restoreFailed(cart, details);
+                        self._checkCart(cart, details);
                     }
                     return;
                 }
-                var after = bundleLines(cart, label);
-                var short = !cart || picks.some(function(pick) {
-                    var was = before[pick.productPk] ? before[pick.productPk].quantity : 0;
-                    var now = after[pick.productPk] ? after[pick.productPk].quantity : 0;
-                    return now - was !== pick.quantity;
-                });
-                if (result && result.success && !short) {
-                    self._succeed(cart, picks, total);
-                    return;
+                // A refused addCartLines adds nothing. If the returned cart says otherwise, show it.
+                if (cart && self._changed(cart, before, beforeId)) {
+                    self._checkCart(cart, details);
+                } else {
+                    self._fail(failed, details);
                 }
-                if (!cart) {
-                    self._showError(failed, details);
-                    return;
-                }
-                return self._restore(cart, before).then(function() {
-                    self._showError(failed, details);
-                }, function(err) {
-                    self._restoreFailed((err && err.cart) || cart, details);
-                });
             }, function(err) {
                 var connection = err && err.message && err.message.toLowerCase().indexOf('timeout') !== -1;
                 var details = connection ? [self.getAttribute('data-error-connection')] : [];
                 // The first cart read failed: nothing was sent, so the cart is unchanged.
                 if (!sent) {
-                    self._showError(failed, details);
+                    self._fail(failed, details);
                     return;
                 }
-                // The add request failed, so the cart's state is unknown: read it and put it back.
+                // The add request failed, so whether it landed is unknown: show the cart as it is now.
                 return client.getCart().then(function(cart) {
-                    if (!cart) {
-                        self._showError(failed, details);
-                        return;
-                    }
-                    if (swapped(cart)) {
-                        self._restoreFailed(cart, details);
-                        return;
-                    }
-                    return self._restore(cart, before).then(function() {
-                        self._showError(failed, details);
-                    }, function(restoreErr) {
-                        self._restoreFailed((restoreErr && restoreErr.cart) || cart, details);
-                    });
+                    self._checkCart(cart, details);
                 }, function() {
-                    self._restoreFailed(null, details);
+                    self._checkCart(null, details);
                 });
             }).then(function() {
                 self._setBusy(false);
             }, function(err) {
                 self._setBusy(false);
-                self._showError(failed, []);
+                self._fail(failed, []);
                 if (window.console) console.error('[spark-bundle-builder]', err);
             });
         }

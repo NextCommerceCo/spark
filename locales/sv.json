@@ -282,7 +282,7 @@
             "choice_label": "Antal av {{ title }}",
             "low_stock": "Det finns inte tillräckligt många val i lager för att sätta ihop det här paketet.",
             "add_failed": "Vissa artiklar kunde inte läggas till. Din varukorg är oförändrad.",
-            "check_cart": "Vissa artiklar kunde inte läggas till. Kontrollera din varukorg.",
+            "check_cart": "Vi kunde inte bekräfta att artiklarna lades till. Kontrollera din varukorg.",
             "placeholder": "Välj paketets produkter under Temainställningar > Bundle Builder."
         }
     },

@@ -136,7 +136,7 @@ function createBuilder(options) {
     builder.setAttribute('data-label-loading', 'Adding...');
     builder.setAttribute('data-label-added', 'Added');
     builder.setAttribute('data-error-failed', 'Some items could not be added. Your cart has not changed.');
-    builder.setAttribute('data-error-check-cart', 'Some items could not be added. Check your cart.');
+    builder.setAttribute('data-error-check-cart', 'We couldn\'t confirm your items were added. Check your cart.');
     builder.setAttribute('data-error-connection', 'Connection issue - please try again');
     if (opts.allowDuplicates !== undefined) builder.setAttribute('data-allow-duplicates', String(opts.allowDuplicates));
 
@@ -236,6 +236,8 @@ async function testSuccessfulAddIsOneMutationAndOneAddedEvent() {
     env.pick(1, 1);
     env.button.dispatchEvent({ type: 'click' });
     assert.equal(env.button.disabled, true, 'busy while adding');
+    assert.equal(env.button.getAttribute('data-state'), 'loading', 'the spinner shows while adding');
+    assert.equal(env.button.textContent, 'Adding...', 'the loading label stays for screen readers');
     await settle();
 
     assert.equal(env.calls.getCart, 1, 'reads the cart before adding');
@@ -252,6 +254,7 @@ async function testSuccessfulAddIsOneMutationAndOneAddedEvent() {
     assert.deepEqual(JSON.parse(JSON.stringify(added[0].detail.lines)), [{ productPk: 37, quantity: 2 }, { productPk: 38, quantity: 1 }]);
     assert.deepEqual(env.steppers.map((s) => s.getAttribute('value')), ['0', '0', '0'], 'picks reset after a successful add');
     assert.equal(env.button.textContent, 'Added');
+    assert.equal(env.button.getAttribute('data-state'), 'added');
     assert.equal(env.error.hidden, true);
     assert.equal(env.calls.updateCartLines.length + env.calls.removeCartLines.length, 0);
 }
@@ -283,20 +286,22 @@ async function testRejectedAddKeepsPicksAndLeavesTheCart() {
     assert.equal(env.steppers[0].getAttribute('value'), '3', 'picks stay in the builder');
     assert.equal(env.button.disabled, false, 'the shopper can try again');
     assert.equal(env.button.textContent, 'Add bundle to cart');
+    assert.equal(env.button.getAttribute('data-state'), 'error', 'the button shakes');
 }
 
-async function testShortAddIsPutBack() {
+function writes(env) {
+    return env.calls.updateCartLines.length + env.calls.removeCartLines.length;
+}
+
+async function testShortSuccessNeverWritesAndShowsTheCart() {
     const before = cart([line(500, 37, 3, LABEL), line(501, 38, 1, null)]);
+    const returned = cart([line(500, 37, 4, LABEL), line(501, 38, 1, null), line(502, 39, 1, LABEL)]);
     const env = createBuilder({
         client: {
             cartBefore: before,
             addLines: function() {
-                // The earlier bundle line rose by 1 instead of 2, and the new line was created.
-                return Promise.resolve({
-                    success: true,
-                    errors: null,
-                    cart: cart([line(500, 37, 4, LABEL), line(501, 38, 1, null), line(502, 39, 1, LABEL)])
-                });
+                // The earlier bundle line rose by 1 instead of 2.
+                return Promise.resolve({ success: true, errors: null, cart: returned });
             }
         }
     });
@@ -305,20 +310,22 @@ async function testShortAddIsPutBack() {
     env.button.dispatchEvent({ type: 'click' });
     await settle();
 
-    assert.deepEqual(plain(env.calls.updateCartLines), [{ cartId: 'cart-1', lines: [{ lineId: '500', quantity: 3 }] }]);
-    assert.deepEqual(plain(env.calls.removeCartLines), [{ cartId: 'cart-1', lineIds: ['502'] }], 'only lines the add created are removed; the unrelated line stays');
+    assert.equal(writes(env), 0, 'the builder never changes the cart itself');
     assert.equal(eventsOf(env, 'spark:cart:added').length, 0);
-    assert.equal(env.error.textContent, 'Some items could not be added. Your cart has not changed.');
+    const updated = eventsOf(env, 'spark:cart:updated');
+    assert.equal(updated.length, 1);
+    assert.equal(updated[0].detail.cart, returned, 'announces the cart the add returned');
+    assert.equal(env.calls.open, 1, 'opens the drawer so the shopper sees the cart');
+    assert.equal(env.error.textContent, 'We couldn\'t confirm your items were added. Check your cart.');
+    assert.deepEqual(env.steppers.map((s) => s.getAttribute('value')), ['2', '0', '1'], 'picks stay');
 }
 
-async function testFailedRestoreOpensTheDrawer() {
+async function testRefusedAddWithAChangedCartShowsIt() {
+    const returned = cart([line(900, 37, 1, LABEL)]);
     const env = createBuilder({
         client: {
             addLines: function() {
-                return Promise.resolve({ success: false, errors: ['Out of stock'], cart: cart([line(900, 37, 1, LABEL)]) });
-            },
-            removeCartLines: function() {
-                return Promise.resolve({ success: false, errors: ['nope'], cart: null });
+                return Promise.resolve({ success: false, errors: ['Out of stock'], cart: returned });
             }
         }
     });
@@ -326,39 +333,74 @@ async function testFailedRestoreOpensTheDrawer() {
     env.button.dispatchEvent({ type: 'click' });
     await settle();
 
+    assert.equal(writes(env), 0);
     const updated = eventsOf(env, 'spark:cart:updated');
     assert.equal(updated.length, 1);
-    assert.equal(updated[0].detail.cart.lines[0].pk, 900, 'announces the cart it last received');
+    assert.equal(updated[0].detail.cart, returned);
     assert.equal(env.calls.open, 1);
-    assert.equal(env.error.textContent, 'Some items could not be added. Check your cart. Out of stock');
+    assert.equal(env.error.textContent, 'We couldn\'t confirm your items were added. Check your cart. Out of stock');
 }
 
-async function testFailedRestoreAnnouncesTheNewestCart() {
-    const before = cart([line(500, 37, 3, LABEL)]);
-    const afterUpdate = cart([line(500, 37, 3, LABEL), line(902, 38, 1, LABEL)]);
+async function testTimeoutNeverTouchesAnUnpickedProduct() {
+    let reads = 0;
+    const reread = cart([line(987, 38, 3, LABEL)]);
     const env = createBuilder({
         client: {
-            cartBefore: before,
-            addLines: function() {
-                return Promise.resolve({ success: false, errors: ['Out of stock'], cart: cart([line(500, 37, 5, LABEL), line(902, 38, 1, LABEL)]) });
+            getCart: function() {
+                reads += 1;
+                // After the timeout another tab's bundle of product 38 is in the cart; 37 never landed.
+                return Promise.resolve(reads === 1 ? cart([]) : reread);
             },
-            updateCartLines: function() {
-                return Promise.resolve({ success: true, cart: afterUpdate });
-            },
-            removeCartLines: function() {
-                return Promise.resolve({ success: false, errors: ['nope'], cart: null });
-            }
+            addLines: function() { return Promise.reject(new Error('Network timeout')); }
         }
     });
-    env.pick(0, 2);
-    env.pick(1, 1);
+    env.pick(0, 3);
     env.button.dispatchEvent({ type: 'click' });
     await settle();
 
+    assert.equal(reads, 2, 'rereads the cart after the request failed');
+    assert.equal(writes(env), 0, 'line 987 is not this request\'s, so it stays');
     const updated = eventsOf(env, 'spark:cart:updated');
     assert.equal(updated.length, 1);
-    assert.equal(updated[0].detail.cart, afterUpdate, 'the update that worked is not hidden by the older add-result cart');
+    assert.equal(updated[0].detail.cart, reread, 'shows the cart as it is now');
     assert.equal(env.calls.open, 1);
+    assert.equal(env.error.textContent, 'We couldn\'t confirm your items were added. Check your cart. Connection issue - please try again');
+    assert.equal(env.steppers[0].getAttribute('value'), '3', 'picks stay');
+    assert.equal(eventsOf(env, 'spark:cart:added').length, 0);
+}
+
+async function testTimeoutAfterTheAddLandedStillOnlyShowsTheCart() {
+    let reads = 0;
+    const env = createBuilder({
+        client: {
+            getCart: function() {
+                reads += 1;
+                return Promise.resolve(reads === 1 ? cart([]) : cart([line(901, 37, 3, LABEL)]));
+            },
+            addLines: function() { return Promise.reject(new Error('Network timeout')); }
+        }
+    });
+    env.pick(0, 3);
+    env.button.dispatchEvent({ type: 'click' });
+    await settle();
+    assert.equal(writes(env), 0, 'the landed bundle is never removed');
+    assert.equal(eventsOf(env, 'spark:cart:updated').length, 1);
+}
+
+async function testAnotherTabsMatchingAddIsKept() {
+    // Two tabs each add 3 of product 37 from the same empty cart; this response shows both.
+    const env = createBuilder({
+        client: {
+            addLines: function() {
+                return Promise.resolve({ success: true, errors: null, cart: cart([line(900, 37, 6, LABEL)]) });
+            }
+        }
+    });
+    env.pick(0, 3);
+    env.button.dispatchEvent({ type: 'click' });
+    await settle();
+    assert.equal(writes(env), 0, 'all 6 stay');
+    assert.equal(eventsOf(env, 'spark:cart:added').length, 1, 'this tab\'s 3 landed');
 }
 
 async function testFailedAddInsideTheSuccessWindowRestoresTheLabel() {
@@ -384,7 +426,7 @@ async function testFailedAddInsideTheSuccessWindowRestoresTheLabel() {
     assert.equal(env.button.textContent, 'Add bundle to cart', 'a failed add inside the success window does not stay on the loading label');
 }
 
-async function testFailedFirstReadSendsNothingAndRestoresNothing() {
+async function testFailedFirstReadSendsNothing() {
     const env = createBuilder({
         client: {
             getCart: function() { return Promise.reject(new Error('Network timeout')); }
@@ -398,27 +440,6 @@ async function testFailedFirstReadSendsNothingAndRestoresNothing() {
     assert.equal(env.calls.updateCartLines.length + env.calls.removeCartLines.length, 0);
     assert.equal(env.error.textContent, 'Some items could not be added. Your cart has not changed. Connection issue - please try again');
     assert.equal(env.button.disabled, false);
-}
-
-async function testFailedAddRequestRereadsAndRestores() {
-    let reads = 0;
-    const env = createBuilder({
-        client: {
-            getCart: function() {
-                reads += 1;
-                // First read: empty cart. Second read, after the request failed: the add landed after all.
-                return Promise.resolve(reads === 1 ? cart([]) : cart([line(901, 37, 3, LABEL)]));
-            },
-            addLines: function() { return Promise.reject(new Error('Network timeout')); }
-        }
-    });
-    env.pick(0, 3);
-    env.button.dispatchEvent({ type: 'click' });
-    await settle();
-
-    assert.equal(reads, 2);
-    assert.deepEqual(plain(env.calls.removeCartLines), [{ cartId: 'cart-1', lineIds: ['901'] }]);
-    assert.equal(eventsOf(env, 'spark:cart:added').length, 0);
 }
 
 async function testOneProductListedTwiceCountsAsOneLine() {
@@ -451,44 +472,39 @@ function testProductListedTwiceCountsOnceForLowStock() {
     assert.equal(env.lowStock.hidden, false);
 }
 
-async function testRejectedRestoreStepAnnouncesTheNewestCart() {
-    const afterUpdate = cart([line(500, 37, 3, LABEL), line(902, 38, 1, LABEL)]);
-    const env = createBuilder({
-        client: {
-            cartBefore: cart([line(500, 37, 3, LABEL)]),
-            addLines: function() {
-                return Promise.resolve({ success: false, errors: ['Out of stock'], cart: cart([line(500, 37, 5, LABEL), line(902, 38, 1, LABEL)]) });
-            },
-            updateCartLines: function() { return Promise.resolve({ success: true, cart: afterUpdate }); },
-            removeCartLines: function() { return Promise.reject(new Error('timeout')); }
-        }
-    });
-    env.pick(0, 2);
-    env.pick(1, 1);
-    env.button.dispatchEvent({ type: 'click' });
-    await settle();
-    const updated = eventsOf(env, 'spark:cart:updated');
-    assert.equal(updated.length, 1);
-    assert.equal(updated[0].detail.cart, afterUpdate, 'a rejected restore step still announces the newest cart');
-}
-
-async function testRecreatedCartIsNeverRestoredAgainstTheOldOne() {
+async function testRecreatedCartChecksWhatLanded() {
     const old = cart([line(500, 37, 3, LABEL)]);
     old.id = 'old-cart';
+    const short = cart([line(700, 37, 1, LABEL)]);
+    short.id = 'new-cart';
+    const env = createBuilder({
+        client: {
+            cartBefore: old,
+            addLines: function() { return Promise.resolve({ success: true, errors: null, cart: short }); }
+        }
+    });
+    env.pick(0, 3);
+    env.button.dispatchEvent({ type: 'click' });
+    await settle();
+    assert.equal(eventsOf(env, 'spark:cart:added').length, 0, '1 of 3 on the new cart is not a success');
+    assert.equal(writes(env), 0, 'nothing is written to either cart');
+    assert.equal(eventsOf(env, 'spark:cart:updated')[0].detail.cart, short);
+    assert.equal(env.steppers[0].getAttribute('value'), '3');
+
     const fresh = cart([line(700, 37, 1, LABEL), line(701, 38, 2, LABEL)]);
     fresh.id = 'new-cart';
-    const env = createBuilder({
+    const whole = createBuilder({
         client: {
             cartBefore: old,
             addLines: function() { return Promise.resolve({ success: true, errors: null, cart: fresh }); }
         }
     });
-    env.pick(0, 1);
-    env.pick(1, 2);
-    env.button.dispatchEvent({ type: 'click' });
+    whole.pick(0, 1);
+    whole.pick(1, 2);
+    whole.button.dispatchEvent({ type: 'click' });
     await settle();
-    assert.equal(eventsOf(env, 'spark:cart:added').length, 1, 'a successful add into a recreated cart is a success');
-    assert.equal(env.calls.updateCartLines.length + env.calls.removeCartLines.length, 0, 'nothing is restored against the old cart');
+    assert.equal(eventsOf(whole, 'spark:cart:added').length, 1, 'every pick on the new cart is a success, without the old cart\'s quantities');
+    assert.equal(writes(whole), 0);
 }
 
 async function testCodeOnlyErrorsStayOffTheErrorLine() {
@@ -536,17 +552,17 @@ const tests = [
     ['too few choices in stock show the message', testTooFewChoicesInStockShowTheMessage],
     ['successful add is one mutation and one added event', testSuccessfulAddIsOneMutationAndOneAddedEvent],
     ['rejected add keeps picks and leaves the cart', testRejectedAddKeepsPicksAndLeavesTheCart],
-    ['short add is put back', testShortAddIsPutBack],
-    ['failed restore opens the drawer', testFailedRestoreOpensTheDrawer],
-    ['failed restore announces the newest cart', testFailedRestoreAnnouncesTheNewestCart],
+    ['short success never writes and shows the cart', testShortSuccessNeverWritesAndShowsTheCart],
+    ['refused add with a changed cart shows it', testRefusedAddWithAChangedCartShowsIt],
+    ['timeout never touches an unpicked product', testTimeoutNeverTouchesAnUnpickedProduct],
+    ['timeout after the add landed only shows the cart', testTimeoutAfterTheAddLandedStillOnlyShowsTheCart],
+    ["another tab's matching add is kept", testAnotherTabsMatchingAddIsKept],
     ['failed add inside the success window restores the label', testFailedAddInsideTheSuccessWindowRestoresTheLabel],
-    ['failed first read sends nothing and restores nothing', testFailedFirstReadSendsNothingAndRestoresNothing],
-    ['failed add request rereads and restores', testFailedAddRequestRereadsAndRestores],
+    ['failed first read sends nothing', testFailedFirstReadSendsNothing],
     ['one product listed twice counts as one line', testOneProductListedTwiceCountsAsOneLine],
     ['distinct product listed twice holds one', testDistinctProductListedTwiceHoldsOne],
     ['product listed twice counts once for low stock', testProductListedTwiceCountsOnceForLowStock],
-    ['rejected restore step announces the newest cart', testRejectedRestoreStepAnnouncesTheNewestCart],
-    ['recreated cart is never restored against the old one', testRecreatedCartIsNeverRestoredAgainstTheOldOne],
+    ['recreated cart checks what landed', testRecreatedCartChecksWhatLanded],
     ['code-only errors stay off the error line', testCodeOnlyErrorsStayOffTheErrorLine],
     ['distinct attribute caps each product at one', testDistinctAttributeCapsEachProductAtOne],
     ['repeat clicks while busy add once', testRepeatClicksWhileBusyAddOnce],

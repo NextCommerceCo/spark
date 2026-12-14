@@ -282,7 +282,7 @@
             "choice_label": "Aantal van {{ title }}",
             "low_stock": "Er zijn niet genoeg keuzes op voorraad om deze bundel samen te stellen.",
             "add_failed": "Sommige artikelen konden niet worden toegevoegd. Je winkelwagen is niet veranderd.",
-            "check_cart": "Sommige artikelen konden niet worden toegevoegd. Controleer je winkelwagen.",
+            "check_cart": "We konden niet bevestigen dat je artikelen zijn toegevoegd. Controleer je winkelwagen.",
             "placeholder": "Kies de producten van de bundel in Thema-instellingen > Bundle Builder."
         }
     },

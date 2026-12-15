@@ -599,8 +599,33 @@ async function testRefusedAddsStaySilent() {
     assert.deepEqual(env.events, []);
 }
 
+async function testRefusalOnAReplacedCartIsAnnounced() {
+    const env = createEnvironment({ cookies: { storefront_cart_id: 'old-cart' } });
+    const client = new env.Client();
+    const fresh = { id: 'new-cart', numItems: 0 };
+    let adds = 0;
+    client._request = function(query) {
+        if (query.indexOf('CreateCart') !== -1) {
+            return Promise.resolve({ createCart: { cart: { id: fresh.id } } });
+        }
+        adds += 1;
+        if (adds === 1) {
+            return Promise.resolve({ addCartLines: { success: false, errors: { nonFieldErrors: [[{ code: 'cart_not_found' }]] }, cart: null } });
+        }
+        return Promise.resolve({ addCartLines: { success: false, errors: ['Out of stock'], cart: fresh } });
+    };
+    const result = await client.addLines([{ productPk: 37, quantity: 3 }]);
+    assert.equal(result.success, false);
+    assert.equal(env.cookieJar.storefront_cart_id, 'new-cart');
+    const updates = env.events.filter(function(event) { return event.type === 'spark:cart:updated'; });
+    assert.equal(updates.length, 1, 'the replacement cart is announced once');
+    assert.equal(updates[0].detail.cart, fresh);
+    assert.equal(updates[0].detail.action, 'add');
+}
+
 const tests = [
     ['testRefusedAddsStaySilent', testRefusedAddsStaySilent],
+    ['testRefusalOnAReplacedCartIsAnnounced', testRefusalOnAReplacedCartIsAnnounced],
     ['testOnlyExpiredCartsAreReplaced', testOnlyExpiredCartsAreReplaced],
     ['createCart persistence paths', testCreateCartPersistencePaths],
     ['getCart outcomes', testGetCartOutcomes],

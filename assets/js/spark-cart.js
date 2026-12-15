@@ -267,16 +267,20 @@
     /**
      * Helper: shared post-mutation handling. Clears the stored id when the
      * platform says the cart is gone; otherwise persists the id and notifies.
+     * `replaced` is true when the client swapped in a new cart for a consumed
+     * one during this call, so even a refused add must announce the new cart.
      */
-    function noteMutationResult(client, result, action) {
+    function noteMutationResult(client, result, action, replaced) {
         if (isCartNotFoundResult(result)) {
             clearCartId();
             return result;
         }
         if (result && result.cart) {
             setCartId(result.cart.id);
-            // The builder reconciles changed refusals. An unchanged refusal is silent.
-            if (action !== 'add' || result.success) client._dispatchCartUpdated(result.cart, action);
+            // A refused add on the same cart changed nothing and stays silent.
+            // A refusal on a cart the client just replaced still announces it,
+            // so the badge, drawer and loader stop showing the consumed cart.
+            if (action !== 'add' || result.success || replaced) client._dispatchCartUpdated(result.cart, action);
         }
         return result;
     }
@@ -366,11 +370,11 @@
         function recreateAndRetry() {
             clearCartId();
             return self.createCart().then(function(cart) {
-                return doAdd(cart.id, false);
+                return doAdd(cart.id, false, true);
             });
         }
 
-        function doAdd(cartId, recover) {
+        function doAdd(cartId, recover, replaced) {
             var input = {
                 cartId: cartId,
                 lines: lineInputs
@@ -391,7 +395,7 @@
                 // The platform answers a consumed cart id with a resolved
                 // `success: false` / `cart_not_found` payload, not a rejection.
                 if (recover && isCartNotFoundResult(result)) return recreateAndRetry();
-                return noteMutationResult(self, result, 'add');
+                return noteMutationResult(self, result, 'add', replaced);
             });
         }
 

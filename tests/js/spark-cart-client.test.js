@@ -427,9 +427,9 @@ async function testDirectServerErrorBodyIsParsed() {
 async function testRequestTimeoutAbortsFetch() {
     const env = createEnvironment({ controllableTimers: true, neverSettlingFetch: true });
     const request = new env.Client()._request('query Test', {});
-    const timer = env.timers.find(function(item) { return item.delay === 5000; });
+    const timer = env.timers.find(function(item) { return item.delay === 15000; });
 
-    assert.ok(timer, 'expected a 5000ms timeout');
+    assert.ok(timer, 'expected a 15000ms timeout');
     assert.equal(env.fetchCalls.length, 1);
     assert.equal(env.fetchCalls[0].init.signal.aborted, false);
     timer.callback();

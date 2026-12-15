@@ -29,6 +29,30 @@
             "skip_to_main_content": "Gå till huvudinnehållet"
         }
     },
+    "general": {
+        "accessibility": {
+            "breadcrumb": "Breadcrumb",
+            "search": "Sök",
+            "cart": "Varukorg",
+            "pagination": "Pagination",
+            "previous": "Previous",
+            "next": "Next"
+        },
+        "product": {
+            "no_image": "No image",
+            "sold_out": "Slutsåld"
+        },
+        "cart": {
+            "continue_shopping": "Fortsätt handla"
+        },
+        "footer": {
+            "support": "Support"
+        },
+        "membership": {
+            "price_label": "Member price",
+            "applied_at_checkout": "Applied at checkout"
+        }
+    },
     "navigation": {
         "main": {
             "home": "Hem",

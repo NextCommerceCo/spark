@@ -29,6 +29,30 @@
             "skip_to_main_content": "Ir al contenido principal"
         }
     },
+    "general": {
+        "accessibility": {
+            "breadcrumb": "Ruta de navegación",
+            "search": "Buscar",
+            "cart": "Carrito",
+            "pagination": "Paginación",
+            "previous": "Anterior",
+            "next": "Siguiente"
+        },
+        "product": {
+            "no_image": "Sin imagen",
+            "sold_out": "Agotado"
+        },
+        "cart": {
+            "continue_shopping": "Continuar comprando"
+        },
+        "footer": {
+            "support": "Soporte"
+        },
+        "membership": {
+            "price_label": "Precio para miembros",
+            "applied_at_checkout": "Aplicado al finalizar la compra"
+        }
+    },
     "navigation": {
         "main": {
             "home": "Casa",

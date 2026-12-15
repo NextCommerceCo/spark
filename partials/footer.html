@@ -80,7 +80,7 @@
             {# Support links #}
             <div>
                 <h3 class="text-sm font-semibold uppercase tracking-wider mb-4" style="color: var(--footer-text-color);">
-                    {% t 'footer.support' %}
+                    {% t 'general.footer.support' %}
                 </h3>
                 <ul class="space-y-2">
                     <li>
@@ -94,7 +94,7 @@
                         <a href="{% url 'support:category-list' %}"
                            class="text-sm hover:opacity-80"
                            style="color: var(--footer-link-color);">
-                            {% t 'footer.help' %}
+                            {% t 'navigation.footer.help' %}
                         </a>
                     </li>
                 </ul>
@@ -218,7 +218,7 @@
 
         {# Copyright #}
         <div class="border-t border-slate-200 mt-6 pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
-            <p class="text-xs" style="opacity: 0.5;">&copy; {% now "Y" %} {{ store.name }}. {% t 'footer.rights' %}</p>
+            <p class="text-xs" style="opacity: 0.5;">&copy; {% now "Y" %} {{ store.name }}. {% t 'navigation.footer.rights' %}</p>
         </div>
 
         {# Site disclaimer #}

@@ -29,6 +29,30 @@
             "skip_to_main_content": "Aller au contenu principal"
         }
     },
+    "general": {
+        "accessibility": {
+            "breadcrumb": "Fil d’Ariane",
+            "search": "Rechercher",
+            "cart": "Panier",
+            "pagination": "Pagination",
+            "previous": "Précédent",
+            "next": "Suivant"
+        },
+        "product": {
+            "no_image": "Aucune image",
+            "sold_out": "Épuisé"
+        },
+        "cart": {
+            "continue_shopping": "Continuer vos achats"
+        },
+        "footer": {
+            "support": "Assistance"
+        },
+        "membership": {
+            "price_label": "Prix membre",
+            "applied_at_checkout": "Appliqué au paiement"
+        }
+    },
     "navigation": {
         "main": {
             "home": "Accueil",

@@ -155,7 +155,17 @@ function testJsAssetStaysAscii() {
     assert.equal(offender, undefined, 'spark-quantity.js must stay ASCII-only');
 }
 
+
+function testMobileTouchTargets() {
+    const mobile = SOURCE.split('@media (max-width: 767px)')[1];
+    assert.ok(mobile);
+    assert.match(mobile, /button, input \{ min-width: 44px; min-height: 44px;/);
+    const drawer = fs.readFileSync(path.join(path.dirname(SCRIPT), 'spark-cart-drawer.js'), 'utf8');
+    assert.match(drawer, /@media \(max-width: 767px\)[^@]*\.spark-drawer-qty-btn \{ min-width: 44px; min-height: 44px;/);
+}
+
 const tests = [
+    ['testMobileTouchTargets', testMobileTouchTargets],
     ['zero min and value are kept', testZeroMinAndValueAreKept],
     ['PDP defaults are unchanged', testPdpDefaultsAreUnchanged],
     ['disabled locks both buttons and the input', testDisabledLocksBothButtonsAndTheInput],

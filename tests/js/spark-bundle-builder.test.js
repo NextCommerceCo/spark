@@ -545,7 +545,26 @@ function testJsAssetStaysAscii() {
     assert.doesNotMatch(SOURCE, /\{\{|\{%/, 'no template markers in a JS asset');
 }
 
+
+async function testMissingSuccessCartIsReadAgain() {
+    const previous = cart([line(900, 37, 1, LABEL)]);
+    const current = cart([line(900, 37, 4, LABEL)]);
+    let reads = 0;
+    const env = createBuilder({ client: {
+        getCart: async () => ++reads === 1 ? previous : current,
+        addLines: async () => ({ success: true, cart: null })
+    } });
+    env.pick(0, 3);
+    await env.builder._add();
+    assert.equal(reads, 2);
+    assert.equal(env.calls.open, 1);
+    assert.deepEqual(eventsOf(env, 'spark:cart:updated').map(event => event.detail.cart), [current]);
+    assert.equal(eventsOf(env, 'spark:cart:added').length, 0);
+    assert.equal(env.steppers[0].getAttribute('value'), '3');
+}
+
 const tests = [
+    ['testMissingSuccessCartIsReadAgain', testMissingSuccessCartIsReadAgain],
     ['button enables only at exactly the size', testButtonEnablesOnlyAtExactlyTheSize],
     ['one choice can fill the bundle when repeats are allowed', testOneChoiceCanFillTheBundleWhenRepeatsAreAllowed],
     ['distinct mode needs N different choices', testDistinctModeNeedsThreeDifferentChoices],

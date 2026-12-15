@@ -345,6 +345,15 @@
             });
         }
 
+        _refreshUncertainCart(details) {
+            var self = this;
+            return this._client.getCart().then(function(cart) {
+                self._checkCart(cart, details);
+            }, function() {
+                self._checkCart(null, details);
+            });
+        }
+
         _add() {
             if (this._busy || !this._client || this._total() !== this._size) return;
             var self = this;
@@ -381,6 +390,9 @@
             }).then(function(result) {
                 var cart = result && result.cart;
                 var details = errorMessages(result && result.errors);
+                if (!cart && (!result || result.success !== false)) {
+                    return self._refreshUncertainCart(details);
+                }
                 if (result && result.success) {
                     if (self._landed(cart, before, beforeId, picks)) {
                         self._succeed(cart, picks, total);
@@ -404,11 +416,7 @@
                     return;
                 }
                 // The add request failed, so whether it landed is unknown: show the cart as it is now.
-                return client.getCart().then(function(cart) {
-                    self._checkCart(cart, details);
-                }, function() {
-                    self._checkCart(null, details);
-                });
+                return self._refreshUncertainCart(details);
             }).then(function() {
                 self._setBusy(false);
             }, function(err) {

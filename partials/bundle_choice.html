@@ -16,7 +16,7 @@
     <div class="spark-bundle-choice__info">
         <span class="spark-bundle-choice__title">{{ choice.get_title }}</span>
         {% if not choice_session.availability.is_available_to_buy %}
-            <span class="spark-bundle-choice__status">{% t 'product.sold_out' %}</span>
+            <span class="spark-bundle-choice__status">{% t 'store.catalogue.product_unavailable' %}</span>
         {% elif choice_session.price.exists %}
             <span class="spark-bundle-choice__price"
                   data-spark-membership-price

@@ -131,6 +131,26 @@ class BundleRenderTestCase(SectionRenderTestCase):
 
 
 class BundleBuilderMarkup(BundleRenderTestCase):
+    def test_bundle_card_ignores_stand_in_price_stock_and_sale(self):
+        for available in (True, False):
+            product = Product(999, "Build a box", price=0, available=available)
+            product.template = "bundle"
+            product.session.price.price_retail = 100
+            for style in ("hide", "muted", "badge"):
+                html = self.render("product_card.html", {"product_card_sold_out_style": style}, product=product)
+                self.assertIn(product.get_absolute_url(), html)
+                self.assertIn(product.title, html)
+                for marker in ("product-price", "data-base-price", "sold-out", "store.catalogue.sale"):
+                    self.assertNotIn(marker, html)
+
+    def test_regular_cards_keep_prices_and_stock_behavior(self):
+        product = Product(998, "Regular")
+        html = self.render("product_card.html", {}, product=product)
+        self.assertIn("data-base-price", html)
+        product.session.availability.is_available_to_buy = False
+        self.assertIn("product-card-sold-out-badge", self.render("product_card.html", {}, product=product))
+        self.assertFalse(self.render("product_card.html", {"product_card_sold_out_style": "hide"}, product=product).strip())
+
     def test_every_child_and_standalone_product_is_a_choice_and_parents_are_not(self):
         pks = [re.search(r'data-bundle-pk="(\d+)"', s).group(1) for s in self.steppers(self.builder())]
         self.assertEqual(pks, ["37", "38", "36"])
@@ -148,7 +168,7 @@ class BundleBuilderMarkup(BundleRenderTestCase):
         green = [s for s in self.steppers(html) if 'data-bundle-pk="38"' in s][0]
         self.assertRegex(green, r"\sdisabled>")
         self.assertIn("spark-bundle-choice--sold-out", html)
-        self.assertIn("[product.sold_out]", html)
+        self.assertIn("[store.catalogue.product_unavailable]", html)
         others = [s for s in self.steppers(html) if 'data-bundle-pk="38"' not in s]
         self.assertTrue(all(not re.search(r"\sdisabled>", s) for s in others))
 

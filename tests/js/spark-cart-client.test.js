@@ -565,7 +565,43 @@ async function testValidationErrorsKeepTheStoredId() {
     }
 }
 
+
+async function testOnlyExpiredCartsAreReplaced() {
+    for (const message of ['Invalid product value', 'Cart line not found', 'Product does not exist']) {
+        for (const read of [true, false]) {
+            const env = createEnvironment({
+                cookies: { storefront_cart_id: 'live' },
+                responses: [{ json: { errors: [{ message }] } }]
+            });
+            const client = new env.Client();
+            await assert.rejects(read ? client.getCart() : client.addLines([{ productPk: 37 }]), { message });
+            assert.equal(env.fetchCalls.length, 1);
+            assert.equal(client.getCartId(), 'live');
+        }
+    }
+    const env = createEnvironment({
+        cookies: { storefront_cart_id: 'expired' },
+        responses: [{ json: { errors: [{ message: 'Panier introuvable', extensions: { code: 'CART_NOT_FOUND' } }] } }]
+    });
+    assert.equal(await new env.Client().getCart(), null);
+    assert.ok(!env.cookieJar.storefront_cart_id);
+}
+
+
+async function testRefusedAddsStaySilent() {
+    const cart = { id: 'live', numItems: 2 };
+    const env = createEnvironment({
+        cookies: { storefront_cart_id: cart.id },
+        responses: [{ json: { data: { addCartLines: { success: false, cart, errors: ['Out of stock'] } } } }]
+    });
+    const result = await new env.Client().addLines([{ productPk: 37, quantity: 3 }]);
+    assert.equal(result.cart, cart);
+    assert.deepEqual(env.events, []);
+}
+
 const tests = [
+    ['testRefusedAddsStaySilent', testRefusedAddsStaySilent],
+    ['testOnlyExpiredCartsAreReplaced', testOnlyExpiredCartsAreReplaced],
     ['createCart persistence paths', testCreateCartPersistencePaths],
     ['getCart outcomes', testGetCartOutcomes],
     ['addToCart creation and defaults', testAddToCartCreationAndDefaults],

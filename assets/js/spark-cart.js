@@ -224,36 +224,26 @@
         });
     };
 
-    /**
-     * Helper: check if error indicates an expired/invalid cart.
-     */
-    function isCartExpiredError(err) {
-        if (!err || !err.message) return false;
-        var msg = err.message.toLowerCase();
-        return msg.indexOf('not found') !== -1 ||
-               msg.indexOf('does not exist') !== -1 ||
-               msg.indexOf('invalid') !== -1;
-    }
-
-    /**
-     * Helper: check if a *resolved* mutation result reports a missing cart.
-     * The platform answers a consumed cart id with HTTP 200 and
-     * `{ success: false, errors: { nonFieldErrors: [[{ code: 'cart_not_found' }]] }, cart: null }`,
-     * which never reaches the rejection path that isCartExpiredError guards.
-     * Walks whatever shape `errors` takes (object, nested arrays, strings).
-     *
-     * Deliberately stricter than isCartExpiredError: resolved results also
-     * carry ordinary validation errors ("Invalid quantity", "Invalid voucher
-     * code"), and the broad 'invalid' substring there would wipe a live cart.
-     * Only the cart_not_found code, or a message naming the cart as not found,
-     * counts.
-     */
+    // A bad product or cart line must never cause a new cart to replace a live one.
     function isCartNotFoundMessage(message) {
-        if (typeof message !== 'string') return false;
-        var msg = message.toLowerCase();
-        return msg.indexOf('cart') !== -1 && msg.indexOf('not found') !== -1;
+        return typeof message === 'string' &&
+            /^(?:the )?cart (?:not found|does not exist|has expired|expired)\.?$/i.test(message.trim());
     }
 
+    function cartExpiredCode(code) {
+        return typeof code === 'string' && /^(cart_not_found|cart_expired)$/i.test(code);
+    }
+
+    function isCartExpiredError(err) {
+        if (!err) return false;
+        return (err.graphqlErrors || [err]).some(function(error) {
+            return error && (cartExpiredCode(error.code) ||
+                cartExpiredCode(error.extensions && error.extensions.code) ||
+                isCartNotFoundMessage(error.message));
+        });
+    }
+
+    // Resolved validation errors can contain nested lists and field dictionaries.
     function isCartNotFoundResult(result) {
         if (!result || result.success !== false || !result.errors) return false;
         var found = false;
@@ -264,7 +254,7 @@
                 return;
             }
             if (typeof node !== 'object') return;
-            if (node.code === 'cart_not_found' || isCartNotFoundMessage(node.message)) {
+            if (cartExpiredCode(node.code) || isCartNotFoundMessage(node.message)) {
                 found = true;
                 return;
             }
@@ -285,7 +275,8 @@
         }
         if (result && result.cart) {
             setCartId(result.cart.id);
-            client._dispatchCartUpdated(result.cart, action);
+            // The builder reconciles changed refusals. An unchanged refusal is silent.
+            if (action !== 'add' || result.success) client._dispatchCartUpdated(result.cart, action);
         }
         return result;
     }

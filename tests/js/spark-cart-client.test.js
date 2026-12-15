@@ -261,6 +261,69 @@ async function testSubscriptionValidationAndInput() {
     assert.deepEqual(variables.input.lines[0].subscription, { interval: 'month', intervalCount: 2 });
 }
 
+async function testAddLinesSendsEveryLineInOneMutation() {
+    const env = createEnvironment({ cookies: { storefront_cart_id: 'cart-1' } });
+    const client = new env.Client();
+    const calls = [];
+    client._request = function(query, inputVariables) {
+        calls.push({ query: query, variables: plain(inputVariables) });
+        return Promise.resolve({ addCartLines: { success: true, cart: { id: 'cart-1', numItems: 3 } } });
+    };
+
+    const result = await client.addLines([
+        { productPk: 37, quantity: 1, properties: { Bundle: 'Box (3)' } },
+        { productPk: 38, quantity: 2, properties: { Bundle: 'Box (3)' } }
+    ]);
+    assert.equal(result.success, true);
+    assert.equal(calls.length, 1, 'every pick goes in one addCartLines request');
+    assert.match(calls[0].query, /AddCartLines/);
+    assert.deepEqual(calls[0].variables.input, {
+        cartId: 'cart-1',
+        lines: [
+            { productPk: 37, quantity: 1, properties: { Bundle: 'Box (3)' } },
+            { productPk: 38, quantity: 2, properties: { Bundle: 'Box (3)' } }
+        ]
+    });
+    assert.equal(env.events.filter(function(event) { return event.type === 'spark:cart:updated'; }).length, 1);
+}
+
+async function testAddToCartIsAOneLineAddLinesCall() {
+    const env = createEnvironment({ cookies: { storefront_cart_id: 'cart-1' } });
+    const client = new env.Client();
+    const lines = [];
+    client._request = function(query, inputVariables) {
+        lines.push(plain(inputVariables).input.lines);
+        return Promise.resolve({ addCartLines: { success: true, cart: { id: 'cart-1', numItems: 1 } } });
+    };
+    await client.addToCart(9, 1, true);
+    await client.addToCart(10, 2, false);
+    await client.addToCart(11, 1, false, { subscriptionOption: 'subscribe', interval: 'month', intervalCount: 2 });
+    assert.deepEqual(lines, [
+        [{ productPk: 9, quantity: 1, isUpsell: true }],
+        [{ productPk: 10, quantity: 2 }],
+        [{ productPk: 11, quantity: 1, subscription: { interval: 'month', intervalCount: 2 } }]
+    ], 'gift adds stay upsell lines, paid adds carry no flag, subscriptions keep their plan');
+}
+
+async function testAddLinesRecoversFromAnExpiredCartOnce() {
+    const env = createEnvironment({ cookies: { storefront_cart_id: 'old-cart' } });
+    const client = new env.Client();
+    const cartIds = [];
+    client._request = function(query, variables) {
+        if (query.indexOf('CreateCart') !== -1) {
+            return Promise.resolve({ createCart: { cart: { id: 'new-cart' } } });
+        }
+        cartIds.push(variables.input.cartId);
+        if (cartIds.length === 1) {
+            return Promise.resolve({ addCartLines: { success: false, errors: { nonFieldErrors: [[{ code: 'cart_not_found' }]] }, cart: null } });
+        }
+        return Promise.resolve({ addCartLines: { success: true, cart: { id: 'new-cart', numItems: 2 } } });
+    };
+    const result = await client.addLines([{ productPk: 1, quantity: 1 }, { productPk: 2, quantity: 1 }]);
+    assert.equal(result.success, true);
+    assert.deepEqual(cartIds, ['old-cart', 'new-cart']);
+}
+
 async function testMutationVariablesAndEvents() {
     const env = createEnvironment();
     const client = new env.Client();
@@ -502,7 +565,107 @@ async function testValidationErrorsKeepTheStoredId() {
     }
 }
 
+
+async function testOnlyExpiredCartsAreReplaced() {
+    for (const message of ['Invalid product value', 'Cart line not found', 'Product does not exist']) {
+        for (const read of [true, false]) {
+            const env = createEnvironment({
+                cookies: { storefront_cart_id: 'live' },
+                responses: [{ json: { errors: [{ message }] } }]
+            });
+            const client = new env.Client();
+            await assert.rejects(read ? client.getCart() : client.addLines([{ productPk: 37 }]), { message });
+            assert.equal(env.fetchCalls.length, 1);
+            assert.equal(client.getCartId(), 'live');
+        }
+    }
+    const env = createEnvironment({
+        cookies: { storefront_cart_id: 'expired' },
+        responses: [{ json: { errors: [{ message: 'Panier introuvable', extensions: { code: 'CART_NOT_FOUND' } }] } }]
+    });
+    assert.equal(await new env.Client().getCart(), null);
+    assert.ok(!env.cookieJar.storefront_cart_id);
+}
+
+
+async function testRefusedAddsStaySilent() {
+    const cart = { id: 'live', numItems: 2 };
+    const env = createEnvironment({
+        cookies: { storefront_cart_id: cart.id },
+        responses: [{ json: { data: { addCartLines: { success: false, cart, errors: ['Out of stock'] } } } }]
+    });
+    const result = await new env.Client().addLines([{ productPk: 37, quantity: 3 }]);
+    assert.equal(result.cart, cart);
+    assert.deepEqual(env.events, []);
+}
+
+async function testRefusalOnAReplacedCartIsAnnounced() {
+    const env = createEnvironment({ cookies: { storefront_cart_id: 'old-cart' } });
+    const client = new env.Client();
+    const fresh = { id: 'new-cart', numItems: 0 };
+    let adds = 0;
+    client._request = function(query) {
+        if (query.indexOf('CreateCart') !== -1) {
+            return Promise.resolve({ createCart: { cart: { id: fresh.id } } });
+        }
+        adds += 1;
+        if (adds === 1) {
+            return Promise.resolve({ addCartLines: { success: false, errors: { nonFieldErrors: [[{ code: 'cart_not_found' }]] }, cart: null } });
+        }
+        return Promise.resolve({ addCartLines: { success: false, errors: ['Out of stock'], cart: fresh } });
+    };
+    const result = await client.addLines([{ productPk: 37, quantity: 3 }]);
+    assert.equal(result.success, false);
+    assert.equal(env.cookieJar.storefront_cart_id, 'new-cart');
+    const updates = env.events.filter(function(event) { return event.type === 'spark:cart:updated'; });
+    assert.equal(updates.length, 1, 'the replacement cart is announced once');
+    assert.equal(updates[0].detail.cart, fresh);
+    assert.equal(updates[0].detail.action, 'add');
+}
+
+async function testReplacedCartIsAnnouncedWhenTheRetryReturnsNoCart() {
+    const outcomes = [
+        ['refusal without a cart', function() {
+            return Promise.resolve({ addCartLines: { success: false, errors: { lines: [[{ message: 'Invalid quantity', code: 'invalid' }]] }, cart: null } });
+        }],
+        ['rejected retry', function() {
+            return Promise.reject(new Error('Request timed out'));
+        }]
+    ];
+    for (const [label, retry] of outcomes) {
+        const env = createEnvironment({ cookies: { storefront_cart_id: 'old-cart' } });
+        const client = new env.Client();
+        const fresh = { id: 'new-cart', numItems: 0 };
+        let adds = 0;
+        client._request = function(query) {
+            if (query.indexOf('CreateCart') !== -1) {
+                return Promise.resolve({ createCart: { cart: fresh } });
+            }
+            adds += 1;
+            if (adds === 1) {
+                return Promise.resolve({ addCartLines: { success: false, errors: { nonFieldErrors: [[{ code: 'cart_not_found' }]] }, cart: null } });
+            }
+            return retry();
+        };
+        let rejected = null;
+        try {
+            await client.addLines([{ productPk: 37, quantity: 3 }]);
+        } catch (err) {
+            rejected = err;
+        }
+        assert.equal(!!rejected, label === 'rejected retry', label + ' keeps its outcome');
+        assert.equal(env.cookieJar.storefront_cart_id, 'new-cart', label);
+        const updates = env.events.filter(function(event) { return event.type === 'spark:cart:updated'; });
+        assert.equal(updates.length, 1, label + ' announces the replacement cart once');
+        assert.equal(updates[0].detail.cart, fresh, label);
+    }
+}
+
 const tests = [
+    ['testRefusedAddsStaySilent', testRefusedAddsStaySilent],
+    ['testReplacedCartIsAnnouncedWhenTheRetryReturnsNoCart', testReplacedCartIsAnnouncedWhenTheRetryReturnsNoCart],
+    ['testRefusalOnAReplacedCartIsAnnounced', testRefusalOnAReplacedCartIsAnnounced],
+    ['testOnlyExpiredCartsAreReplaced', testOnlyExpiredCartsAreReplaced],
     ['createCart persistence paths', testCreateCartPersistencePaths],
     ['getCart outcomes', testGetCartOutcomes],
     ['addToCart creation and defaults', testAddToCartCreationAndDefaults],
@@ -514,6 +677,9 @@ const tests = [
     ['gone cart clears stored id', testGoneCartClearsStoredId],
     ['validation errors keep the stored id', testValidationErrorsKeepTheStoredId],
     ['subscription validation and input', testSubscriptionValidationAndInput],
+    ['addLines sends every line in one mutation', testAddLinesSendsEveryLineInOneMutation],
+    ['addToCart is a one-line addLines call', testAddToCartIsAOneLineAddLinesCall],
+    ['addLines recovers from an expired cart once', testAddLinesRecoversFromAnExpiredCartOnce],
     ['mutation variables and events', testMutationVariablesAndEvents],
     ['request errors and retries', testRequestErrorsAndRetries],
     ['second rate limit response status is ignored', testSecondRateLimitResponseStatusIsIgnored],

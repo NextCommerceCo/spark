@@ -70,7 +70,7 @@ A purchasable product with no images at all.
 | `variants[0].stockrecords` | `num_in_stock 100` |
 | images | none |
 
-Exercises: `partials/product_card.html` (`product.no_image` placeholder),
+Exercises: `partials/product_card.html` (`general.product.no_image` placeholder),
 `templates/catalogue/product.html` (gallery placeholder branch, no
 `critical_preloads` image), `partials/section_featured_product.html`,
 `partials/cart_content.html` (line image on a product with no primary image),

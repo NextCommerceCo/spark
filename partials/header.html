@@ -64,7 +64,7 @@
                 {# Search #}
                 <button type="button"
                         class="p-2 hover:opacity-80"
-                        aria-label="{% t 'navigation.search' %}"
+                        aria-label="{% t 'general.accessibility.search' %}"
                         data-toggle="search-overlay"
                         id="search-toggle">
                     {% include 'partials/icons/search.html' %}
@@ -88,7 +88,7 @@
                 <a href="#cart-modal"
                    data-toggle="side-cart"
                    class="p-2 hover:opacity-80 relative"
-                   aria-label="{% t 'navigation.cart' %}"
+                   aria-label="{% t 'general.accessibility.cart' %}"
                    id="cart-icon">
                     {% include 'partials/icons/cart.html' %}
                     <span class="cart-badge" id="cart-badge" style="display: none;" aria-live="polite"></span>
@@ -102,11 +102,11 @@
 </header>
 
 {# Search overlay #}
-<div id="search-overlay" class="search-overlay" role="dialog" aria-label="{% t 'navigation.search' %}" aria-modal="true">
+<div id="search-overlay" class="search-overlay" role="dialog" aria-label="{% t 'general.accessibility.search' %}" aria-modal="true">
     <div class="search-overlay-backdrop" data-close="search-overlay"></div>
     <div class="search-overlay-content">
         <form action="{% url 'search:search' %}" method="get" class="search-overlay-form">
-            <label for="search-input" class="sr-only">{% t 'navigation.search' %}</label>
+            <label for="search-input" class="sr-only">{% t 'general.accessibility.search' %}</label>
             <input type="text"
                    id="search-input"
                    name="q"

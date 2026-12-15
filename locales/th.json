@@ -29,6 +29,30 @@
             "skip_to_main_content": "ข้ามไปยังเนื้อหาหลัก"
         }
     },
+    "general": {
+        "accessibility": {
+            "breadcrumb": "Breadcrumb",
+            "search": "ค้นหา",
+            "cart": "รถเข็น",
+            "pagination": "Pagination",
+            "previous": "Previous",
+            "next": "Next"
+        },
+        "product": {
+            "no_image": "No image",
+            "sold_out": "ขายหมดแล้ว"
+        },
+        "cart": {
+            "continue_shopping": "เลือกซื้อสินค้าต่อ"
+        },
+        "footer": {
+            "support": "Support"
+        },
+        "membership": {
+            "price_label": "Member price",
+            "applied_at_checkout": "Applied at checkout"
+        }
+    },
     "navigation": {
         "main": {
             "home": "หน้าหลัก",
@@ -274,7 +298,17 @@
     },
     "product": {
         "no_image": "No image",
-        "sold_out": "ขายหมดแล้ว"
+        "sold_out": "ขายหมดแล้ว",
+        "bundle": {
+            "heading": "จัดชุดของคุณเอง",
+            "add": "เพิ่มชุดลงในรถเข็น",
+            "count": "เลือกแล้ว {{ count }} จาก {{ size }}",
+            "choice_label": "จำนวนของ {{ title }}",
+            "low_stock": "มีตัวเลือกในสต็อกไม่พอสำหรับจัดชุดนี้",
+            "add_failed": "เพิ่มสินค้าบางรายการไม่ได้ รถเข็นของคุณไม่มีการเปลี่ยนแปลง",
+            "check_cart": "ไม่สามารถยืนยันได้ว่าเพิ่มสินค้าแล้ว โปรดตรวจสอบรถเข็นของคุณ",
+            "placeholder": "เลือกสินค้าของชุดได้ที่ การตั้งค่าธีม > Bundle Builder"
+        }
     },
     "catalogue": {
         "continue_shopping": "เลือกซื้อสินค้าต่อ"

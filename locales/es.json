@@ -29,6 +29,30 @@
             "skip_to_main_content": "Ir al contenido principal"
         }
     },
+    "general": {
+        "accessibility": {
+            "breadcrumb": "Ruta de navegación",
+            "search": "Buscar",
+            "cart": "Carrito",
+            "pagination": "Paginación",
+            "previous": "Anterior",
+            "next": "Siguiente"
+        },
+        "product": {
+            "no_image": "Sin imagen",
+            "sold_out": "Agotado"
+        },
+        "cart": {
+            "continue_shopping": "Continuar comprando"
+        },
+        "footer": {
+            "support": "Soporte"
+        },
+        "membership": {
+            "price_label": "Precio para miembros",
+            "applied_at_checkout": "Aplicado al finalizar la compra"
+        }
+    },
     "navigation": {
         "main": {
             "home": "Casa",
@@ -274,7 +298,17 @@
     },
     "product": {
         "no_image": "Sin imagen",
-        "sold_out": "Agotado"
+        "sold_out": "Agotado",
+        "bundle": {
+            "heading": "Arma tu pack",
+            "add": "Añadir pack al carrito",
+            "count": "{{ count }} de {{ size }} elegidos",
+            "choice_label": "Cantidad de {{ title }}",
+            "low_stock": "No hay suficientes opciones en stock para armar este pack.",
+            "add_failed": "No se pudieron añadir algunos artículos. Tu carrito no ha cambiado.",
+            "check_cart": "No pudimos confirmar que tus artículos se hayan añadido. Revisa tu carrito.",
+            "placeholder": "Elige los productos del pack en Ajustes del tema > Bundle Builder."
+        }
     },
     "catalogue": {
         "continue_shopping": "Continuar comprando"

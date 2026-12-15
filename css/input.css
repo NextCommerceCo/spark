@@ -563,6 +563,129 @@
         cursor: progress;
     }
 
+    /* ─── Bundle Builder ─── */
+
+    .spark-bundle-builder {
+        display: block;
+    }
+
+    .spark-bundle-builder__offer {
+        font-size: 0.9375rem;
+        font-weight: 600;
+        color: var(--primary-color);
+    }
+
+    .spark-bundle-builder__choices {
+        border-top: 1px solid #E2E8F0;
+    }
+
+    .spark-bundle-choice {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid #E2E8F0;
+    }
+
+    .spark-bundle-choice__image {
+        flex: none;
+        width: 4rem;
+        height: 4rem;
+        object-fit: cover;
+    }
+
+    .spark-bundle-choice__info {
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    .spark-bundle-choice__title {
+        font-size: 0.9375rem;
+        color: #1E293B;
+    }
+
+    .spark-bundle-choice__price,
+    .spark-bundle-choice__status {
+        font-size: 0.875rem;
+        color: #64748B;
+    }
+
+    .spark-bundle-choice--sold-out .spark-bundle-choice__image,
+    .spark-bundle-choice--sold-out .spark-bundle-choice__title {
+        opacity: 0.5;
+    }
+
+    .spark-bundle-builder__count {
+        font-size: 0.875rem;
+        color: #475569;
+    }
+
+    .spark-bundle-builder__low-stock,
+    .spark-bundle-builder__error {
+        font-size: 0.875rem;
+        color: #B91C1C;
+    }
+
+    .spark-bundle-builder__low-stock {
+        color: #475569;
+    }
+
+    /* Add button states follow DESIGN.md: spinner, green added, shake on error. .btn-primary uses !important, so these do too. */
+    .spark-bundle-builder [data-bundle-add] {
+        position: relative;
+        transition: background-color 200ms ease-out, border-color 200ms ease-out;
+    }
+
+    .spark-bundle-builder [data-bundle-add][data-state="loading"] {
+        color: transparent !important;
+    }
+
+    .spark-bundle-builder [data-bundle-add][data-state="loading"]::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 16px;
+        height: 16px;
+        margin: -8px 0 0 -8px;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-top-color: #FFFFFF;
+        border-radius: 50%;
+        animation: spark-bundle-spin 800ms linear infinite;
+    }
+
+    [data-light-primary] .spark-bundle-builder [data-bundle-add][data-state="loading"]::after {
+        border-color: rgba(30, 41, 59, 0.3);
+        border-top-color: #1E293B;
+    }
+
+    .spark-bundle-builder [data-bundle-add][data-state="added"] {
+        background-color: #22C55E !important;
+        border-color: #22C55E !important;
+        /* The picks reset on success, which disables the button; keep the added state at full strength. */
+        opacity: 1;
+        cursor: default;
+    }
+
+    .spark-bundle-builder [data-bundle-add][data-state="error"] {
+        border-color: #EF4444 !important;
+        animation: spark-bundle-shake 400ms ease-out;
+    }
+
+    @keyframes spark-bundle-spin {
+        to { transform: rotate(360deg); }
+    }
+
+    @keyframes spark-bundle-shake {
+        0%, 100% { transform: translateX(0); }
+        15% { transform: translateX(4px); }
+        30% { transform: translateX(-4px); }
+        55% { transform: translateX(2px); }
+        75% { transform: translateX(-2px); }
+    }
+
     /* ─── Cart Badge ─── */
 
     .cart-badge {

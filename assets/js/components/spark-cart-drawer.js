@@ -136,6 +136,11 @@
         '  width: 36px; height: 28px; display: inline-flex; align-items: center; justify-content: center;' +
         '  font-size: 13px; border-top: 1px solid #E2E8F0; border-bottom: 1px solid #E2E8F0;' +
         '}',
+        '@media (max-width: 767px) {',
+        '  .spark-drawer-item-bottom { flex-wrap: wrap; gap: 4px; }',
+        '  .spark-drawer-qty-btn { min-width: 44px; min-height: 44px; }',
+        '  .spark-drawer-qty-val { height: 44px; }',
+        '}',
         '.spark-drawer-item-price { font-size: 14px; font-weight: 500; text-align: right; white-space: nowrap; }',
         '.spark-drawer-item-compare { text-decoration: line-through; color: #94A3B8; font-weight: 400; font-size: 12px; }',
         '.spark-drawer-item-free { color: #22C55E; font-weight: 600; font-size: 13px; }',

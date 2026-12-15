@@ -391,8 +391,9 @@ bundle should warn.
 **Effort.** L (component, cart client method, template, tests, drawer
 grouping).
 
-**Design note:** [`bundle-builder-design.md`](./bundle-builder-design.md) answers the open
-questions above and proposes the build; it waits for review before any code.
+**Design note:** [`bundle-builder-design.md`](./bundle-builder-design.md). Built:
+`templates/catalogue/product.bundle.html` with `<spark-bundle-builder>`, set up in
+Theme Settings > Bundle Builder.
 
 ### Country/region selector
 

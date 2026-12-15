@@ -29,6 +29,30 @@
             "skip_to_main_content": "Gå til hovedinnholdet"
         }
     },
+    "general": {
+        "accessibility": {
+            "breadcrumb": "Breadcrumb",
+            "search": "Søk",
+            "cart": "Handlekurv",
+            "pagination": "Pagination",
+            "previous": "Previous",
+            "next": "Next"
+        },
+        "product": {
+            "no_image": "No image",
+            "sold_out": "Utsolgt"
+        },
+        "cart": {
+            "continue_shopping": "Fortsett å handle"
+        },
+        "footer": {
+            "support": "Support"
+        },
+        "membership": {
+            "price_label": "Member price",
+            "applied_at_checkout": "Applied at checkout"
+        }
+    },
     "navigation": {
         "main": {
             "home": "Hjem",
@@ -274,7 +298,17 @@
     },
     "product": {
         "no_image": "No image",
-        "sold_out": "Utsolgt"
+        "sold_out": "Utsolgt",
+        "bundle": {
+            "heading": "Sett sammen pakken din",
+            "add": "Legg pakken i handlekurven",
+            "count": "{{ count }} av {{ size }} valgt",
+            "choice_label": "Antall av {{ title }}",
+            "low_stock": "Det er ikke nok valg på lager til å sette sammen denne pakken.",
+            "add_failed": "Noen varer kunne ikke legges til. Handlekurven din er uendret.",
+            "check_cart": "Vi kunne ikke bekrefte at varene ble lagt til. Sjekk handlekurven din.",
+            "placeholder": "Velg produktene i pakken under Temainnstillinger > Bundle Builder."
+        }
     },
     "catalogue": {
         "continue_shopping": "Fortsett å handle"

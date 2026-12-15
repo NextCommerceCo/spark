@@ -69,6 +69,8 @@ Image-led section partials should also consider:
 
 Localized settings keep empty schema defaults. A setting whose template fallback is a translated string (`{% t "..." as default_x %}` then `settings.x|default:default_x`) must define no `default` in `configs/settings_schema.json` and stay empty in `configs/settings_data.json`, or the locale fallback never applies; `tests/test_localization_contracts.py` enforces both. If a design block needs starter design copy, put it on a separate non-localized key rather than on the localized one.
 
+Translation keys in `{% t %}` need at least three parts (`general.product.sold_out`, not `product.sold_out`). The storefront renders a two-part key empty in every language, and on a page in another language every lookup after it falls back to the default language. `tests/test_localization_contracts.py` rejects shorter keys.
+
 ## Empty States
 
 Spark currently uses setup placeholders for missing homepage data so merchants can see where a configured-but-empty section would appear. Keep placeholders visually quiet:

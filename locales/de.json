@@ -29,6 +29,30 @@
             "skip_to_main_content": "Zum Hauptinhalt springen"
         }
     },
+    "general": {
+        "accessibility": {
+            "breadcrumb": "Breadcrumb",
+            "search": "Suche",
+            "cart": "Warenkorb",
+            "pagination": "Seitennummerierung",
+            "previous": "Zurück",
+            "next": "Weiter"
+        },
+        "product": {
+            "no_image": "Kein Bild",
+            "sold_out": "Ausverkauft"
+        },
+        "cart": {
+            "continue_shopping": "Weiter einkaufen"
+        },
+        "footer": {
+            "support": "Support"
+        },
+        "membership": {
+            "price_label": "Mitgliederpreis",
+            "applied_at_checkout": "An der Kasse angewendet"
+        }
+    },
     "navigation": {
         "main": {
             "home": "Zuhause",
@@ -274,7 +298,17 @@
     },
     "product": {
         "no_image": "Kein Bild",
-        "sold_out": "Ausverkauft"
+        "sold_out": "Ausverkauft",
+        "bundle": {
+            "heading": "Stelle dein Set zusammen",
+            "add": "Set in den Warenkorb",
+            "count": "{{ count }} von {{ size }} ausgewählt",
+            "choice_label": "Menge von {{ title }}",
+            "low_stock": "Es sind nicht genug Artikel auf Lager, um dieses Set zusammenzustellen.",
+            "add_failed": "Einige Artikel konnten nicht hinzugefügt werden. Dein Warenkorb ist unverändert.",
+            "check_cart": "Wir konnten nicht bestätigen, dass deine Artikel hinzugefügt wurden. Prüfe deinen Warenkorb.",
+            "placeholder": "Wähle die Produkte des Sets unter Theme-Einstellungen > Bundle Builder."
+        }
     },
     "catalogue": {
         "continue_shopping": "Weiter einkaufen"

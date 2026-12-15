@@ -1,11 +1,11 @@
 {# Spark Theme — Pagination #}
 {# The platform tag preserves existing query parameters while replacing page. #}
 {% if page_obj.has_other_pages %}
-<nav aria-label="{% t 'pagination.label' %}" class="flex items-center justify-center gap-2 mt-12">
+<nav aria-label="{% t 'general.accessibility.pagination' %}" class="flex items-center justify-center gap-2 mt-12">
     {% if page_obj.has_previous %}
         <a href="{% add_query_param request 'page' page_obj.previous_page_number %}"
            class="p-2 text-slate-600 hover:text-slate-900"
-           aria-label="{% t 'pagination.previous' %}">
+           aria-label="{% t 'general.accessibility.previous' %}">
             {% include 'partials/icons/chevron-left.html' %}
         </a>
     {% endif %}
@@ -35,7 +35,7 @@
     {% if page_obj.has_next %}
         <a href="{% add_query_param request 'page' page_obj.next_page_number %}"
            class="p-2 text-slate-600 hover:text-slate-900"
-           aria-label="{% t 'pagination.next' %}">
+           aria-label="{% t 'general.accessibility.next' %}">
             {% include 'partials/icons/chevron-right.html' %}
         </a>
     {% endif %}

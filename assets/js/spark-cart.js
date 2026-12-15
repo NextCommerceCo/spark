@@ -7,6 +7,7 @@
  * Usage:
  *   var cart = new SparkCartClient('/api/graphql/');
  *   cart.addToCart(productPk, quantity).then(function(result) { ... });
+ *   cart.addLines([{ productPk: 1, quantity: 2, properties: { Bundle: 'Box (3)' } }]).then(...);
  *   cart.getCart().then(function(cart) { ... });
  *   cart.updateCartLines(cartId, [{lineId: 'x', quantity: 2}]).then(...);
  *   cart.removeCartLines(cartId, ['lineId1']).then(...);
@@ -223,36 +224,26 @@
         });
     };
 
-    /**
-     * Helper: check if error indicates an expired/invalid cart.
-     */
-    function isCartExpiredError(err) {
-        if (!err || !err.message) return false;
-        var msg = err.message.toLowerCase();
-        return msg.indexOf('not found') !== -1 ||
-               msg.indexOf('does not exist') !== -1 ||
-               msg.indexOf('invalid') !== -1;
-    }
-
-    /**
-     * Helper: check if a *resolved* mutation result reports a missing cart.
-     * The platform answers a consumed cart id with HTTP 200 and
-     * `{ success: false, errors: { nonFieldErrors: [[{ code: 'cart_not_found' }]] }, cart: null }`,
-     * which never reaches the rejection path that isCartExpiredError guards.
-     * Walks whatever shape `errors` takes (object, nested arrays, strings).
-     *
-     * Deliberately stricter than isCartExpiredError: resolved results also
-     * carry ordinary validation errors ("Invalid quantity", "Invalid voucher
-     * code"), and the broad 'invalid' substring there would wipe a live cart.
-     * Only the cart_not_found code, or a message naming the cart as not found,
-     * counts.
-     */
+    // A bad product or cart line must never cause a new cart to replace a live one.
     function isCartNotFoundMessage(message) {
-        if (typeof message !== 'string') return false;
-        var msg = message.toLowerCase();
-        return msg.indexOf('cart') !== -1 && msg.indexOf('not found') !== -1;
+        return typeof message === 'string' &&
+            /^(?:the )?cart (?:not found|does not exist|has expired|expired)\.?$/i.test(message.trim());
     }
 
+    function cartExpiredCode(code) {
+        return typeof code === 'string' && /^(cart_not_found|cart_expired)$/i.test(code);
+    }
+
+    function isCartExpiredError(err) {
+        if (!err) return false;
+        return (err.graphqlErrors || [err]).some(function(error) {
+            return error && (cartExpiredCode(error.code) ||
+                cartExpiredCode(error.extensions && error.extensions.code) ||
+                isCartNotFoundMessage(error.message));
+        });
+    }
+
+    // Resolved validation errors can contain nested lists and field dictionaries.
     function isCartNotFoundResult(result) {
         if (!result || result.success !== false || !result.errors) return false;
         var found = false;
@@ -263,7 +254,7 @@
                 return;
             }
             if (typeof node !== 'object') return;
-            if (node.code === 'cart_not_found' || isCartNotFoundMessage(node.message)) {
+            if (cartExpiredCode(node.code) || isCartNotFoundMessage(node.message)) {
                 found = true;
                 return;
             }
@@ -276,15 +267,20 @@
     /**
      * Helper: shared post-mutation handling. Clears the stored id when the
      * platform says the cart is gone; otherwise persists the id and notifies.
+     * `replaced` is true when the client swapped in a new cart for a consumed
+     * one during this call, so even a refused add must announce the new cart.
      */
-    function noteMutationResult(client, result, action) {
+    function noteMutationResult(client, result, action, replaced) {
         if (isCartNotFoundResult(result)) {
             clearCartId();
             return result;
         }
         if (result && result.cart) {
             setCartId(result.cart.id);
-            client._dispatchCartUpdated(result.cart, action);
+            // A refused add on the same cart changed nothing and stays silent.
+            // A refusal on a cart the client just replaced still announces it,
+            // so the badge, drawer and loader stop showing the consumed cart.
+            if (action !== 'add' || result.success || replaced) client._dispatchCartUpdated(result.cart, action);
         }
         return result;
     }
@@ -329,49 +325,71 @@
     };
 
     /**
-     * Add a product to the cart. Auto-creates cart if none exists.
-     * @param {number} productPk - The product ID to add
-     * @param {number} [quantity=1] - Quantity to add
-     * @param {boolean} [isUpsell=false] - Mark as upsell line
-     * @param {{subscriptionOption: string, interval: string, intervalCount: number|string}|null} [subscriptionData=null]
-     * @returns {Promise<{success, cart}>}
+     * Turn one public line description into a CartLineInput.
+     * @returns {Object|null} null when the subscription data is not valid
      */
-    SparkCartClient.prototype.addToCart = function(productPk, quantity, isUpsell, subscriptionData) {
-        var self = this;
-        quantity = quantity || 1;
+    function buildLineInput(line) {
+        var lineInput = { productPk: line.productPk, quantity: line.quantity || 1 };
+        if (line.isUpsell) lineInput.isUpsell = true;
+        if (line.properties && typeof line.properties === 'object') {
+            lineInput.properties = line.properties;
+        }
+        var sub = line.subscription;
+        if (sub && typeof sub === 'object' && sub.subscriptionOption === 'subscribe') {
+            var interval = typeof sub.interval === 'string' ? sub.interval.trim() : '';
+            var intervalCount = parseInt(sub.intervalCount, 10);
+            if (!interval || isNaN(intervalCount) || intervalCount <= 0) return null;
+            lineInput.subscription = { interval: interval, intervalCount: intervalCount };
+        }
+        return lineInput;
+    }
 
+    /**
+     * Add several lines to the cart in one addCartLines mutation. Auto-creates
+     * a cart if none exists and recovers once from an expired cart id.
+     * @param {Array<{productPk: number, quantity?: number, properties?: Object,
+     *   isUpsell?: boolean, subscription?: Object|null}>} lines
+     *   `subscription` takes the shape addToCart documents for subscriptionData.
+     * @returns {Promise<{success, errors, cart}>}
+     */
+    SparkCartClient.prototype.addLines = function(lines) {
+        var self = this;
+        var lineInputs = [];
+        for (var i = 0; i < (lines || []).length; i++) {
+            var lineInput = buildLineInput(lines[i]);
+            if (!lineInput) {
+                var messages = window.SparkI18n || {};
+                return Promise.resolve({
+                    success: false,
+                    errors: [messages.subscriptionFrequencyError || 'Please choose a valid subscription frequency.']
+                });
+            }
+            lineInputs.push(lineInput);
+        }
+
+        // The replacement cart is stored before the retry runs, so every retry
+        // outcome must announce a cart. A refusal that returns the cart is
+        // announced by noteMutationResult; a refusal without one, or a
+        // rejected retry, announces the replacement cart here.
         function recreateAndRetry() {
             clearCartId();
             return self.createCart().then(function(cart) {
-                return doAdd(cart.id, false);
+                return doAdd(cart.id, false, true).then(function(result) {
+                    if (!(result && result.cart) && !isCartNotFoundResult(result)) {
+                        self._dispatchCartUpdated(cart, 'add');
+                    }
+                    return result;
+                }, function(err) {
+                    self._dispatchCartUpdated(cart, 'add');
+                    throw err;
+                });
             });
         }
 
-        function doAdd(cartId, recover) {
-            var lineInput = { productPk: productPk, quantity: quantity };
-    
-            if (isUpsell) lineInput.isUpsell = true;
-    
-            if (subscriptionData && typeof subscriptionData === 'object' && subscriptionData.subscriptionOption === 'subscribe') {
-                var interval = typeof subscriptionData.interval === 'string' ? subscriptionData.interval.trim() : '';
-                var intervalCount = parseInt(subscriptionData.intervalCount, 10);
-                if (!interval || isNaN(intervalCount) || intervalCount <= 0) {
-                    var messages = window.SparkI18n || {};
-                    return Promise.resolve({
-                        success: false,
-                        errors: [messages.subscriptionFrequencyError || 'Please choose a valid subscription frequency.']
-                    });
-                }
-
-                lineInput.subscription = {
-                    interval: interval,
-                    intervalCount: intervalCount
-                };
-            }
-    
+        function doAdd(cartId, recover, replaced) {
             var input = {
                 cartId: cartId,
-                lines: [lineInput]
+                lines: lineInputs
             };
             // Settle the request into an outcome first so the recovery below
             // runs exactly once: a failure inside recreateAndRetry must not
@@ -389,7 +407,7 @@
                 // The platform answers a consumed cart id with a resolved
                 // `success: false` / `cart_not_found` payload, not a rejection.
                 if (recover && isCartNotFoundResult(result)) return recreateAndRetry();
-                return noteMutationResult(self, result, 'add');
+                return noteMutationResult(self, result, 'add', replaced);
             });
         }
 
@@ -401,6 +419,24 @@
         return this.createCart().then(function(cart) {
             return doAdd(cart.id, false);
         });
+    };
+
+    /**
+     * Add a product to the cart. Auto-creates cart if none exists.
+     * A one-line caller of addLines.
+     * @param {number} productPk - The product ID to add
+     * @param {number} [quantity=1] - Quantity to add
+     * @param {boolean} [isUpsell=false] - Mark as upsell line
+     * @param {{subscriptionOption: string, interval: string, intervalCount: number|string}|null} [subscriptionData=null]
+     * @returns {Promise<{success, cart}>}
+     */
+    SparkCartClient.prototype.addToCart = function(productPk, quantity, isUpsell, subscriptionData) {
+        return this.addLines([{
+            productPk: productPk,
+            quantity: quantity || 1,
+            isUpsell: !!isUpsell,
+            subscription: subscriptionData || null
+        }]);
     };
 
     /**

@@ -5,9 +5,13 @@
  * Progressive enhancement -wraps or replaces a plain <input type="number">.
  *
  * Attributes:
- *   min     -Minimum value (default: 1)
- *   max     -Maximum value (default: 99)
- *   value   -Current value (default: 1)
+ *   min             -Minimum value (default: 1; 0 is allowed)
+ *   max             -Maximum value (default: 99)
+ *   value           -Current value (default: 1; 0 is allowed)
+ *   disabled        -Disables both buttons and the input
+ *   label           -Accessible name for the input (default: none)
+ *   decrease-label  -Accessible name for the minus button (default: "Decrease quantity")
+ *   increase-label  -Accessible name for the plus button (default: "Increase quantity")
  *
  * Events:
  *   change  -Dispatched when value changes, with detail.value
@@ -66,6 +70,9 @@
         '    outline: 2px solid var(--primary-color, #1E293B);',
         '    outline-offset: 2px;',
         '  }',
+        '@media (max-width: 767px) {',
+        '  button, input { min-width: 44px; min-height: 44px; }',
+        '}',
         '</style>',
         '<button type="button" id="dec" aria-label="Decrease quantity">&minus;</button>',
         '<input type="text" id="qty" role="spinbutton" />',
@@ -74,7 +81,7 @@
 
     class SparkQuantity extends HTMLElement {
         static get observedAttributes() {
-            return ['min', 'max', 'value'];
+            return ['min', 'max', 'value', 'disabled', 'label', 'decrease-label', 'increase-label'];
         }
 
         constructor() {
@@ -96,7 +103,7 @@
                 this._hidden = document.createElement('input');
                 this._hidden.type = 'hidden';
                 this._hidden.name = name;
-                this._hidden.value = this._value;
+                this._hidden.value = this._clamp(this._value);
                 this.appendChild(this._hidden);
             }
         }
@@ -105,11 +112,26 @@
             if (this._input) this._updateFromAttributes();
         }
 
-        get _min() { return parseInt(this.getAttribute('min')) || 1; }
-        get _max() { return parseInt(this.getAttribute('max')) || 99; }
-        get _value() { return parseInt(this.getAttribute('value')) || 1; }
+        _intAttr(name, fallback) {
+            var parsed = parseInt(this.getAttribute(name), 10);
+            return isNaN(parsed) ? fallback : parsed;
+        }
+
+        get _min() { return this._intAttr('min', 1); }
+        get _max() { return this._intAttr('max', 99); }
+        get _value() { return this._intAttr('value', 1); }
+        get _disabled() { return this.hasAttribute('disabled'); }
 
         _updateFromAttributes() {
+            this._dec.setAttribute('aria-label', this.getAttribute('decrease-label') || 'Decrease quantity');
+            this._inc.setAttribute('aria-label', this.getAttribute('increase-label') || 'Increase quantity');
+            var label = this.getAttribute('label');
+            if (label) {
+                this._input.setAttribute('aria-label', label);
+            } else {
+                this._input.removeAttribute('aria-label');
+            }
+            this._input.disabled = this._disabled;
             var val = this._clamp(this._value);
             this._input.value = val;
             this._input.setAttribute('aria-valuenow', val);
@@ -137,8 +159,8 @@
         }
 
         _updateButtons(val) {
-            this._dec.disabled = val <= this._min;
-            this._inc.disabled = val >= this._max;
+            this._dec.disabled = this._disabled || val <= this._min;
+            this._inc.disabled = this._disabled || val >= this._max;
         }
 
         _bindEvents() {

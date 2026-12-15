@@ -1,0 +1,19 @@
+{% extends 'templates/catalogue/product.html' %}
+{# Spark bundle product template. Assign it to a stand-in product (Product Template: bundle) whose title, photos and description present the offer. #}
+{# The builder replaces the price, variant picker and add-to-cart form; the stand-in's own price never renders, in the sticky bar or as a schema.org Offer. #}
+{# Choices and copy come from Theme Settings > Bundle Builder. The discount comes from a dashboard Offer on the same products. See docs/bundle-builder-design.md. #}
+
+{% block seo %}
+    {% include 'partials/product_structured_data.html' with hide_offers=True %}
+{% endblock %}
+
+{% block component_scripts %}
+{{ block.super }}
+<script type="text/javascript" src="{{ 'js/components/spark-bundle-builder.js'|asset_url }}"></script>
+{% endblock component_scripts %}
+
+{% block product_purchase %}
+    {% include 'partials/bundle_builder.html' %}
+{% endblock product_purchase %}
+
+{% block product_sticky_atc %}{% endblock product_sticky_atc %}

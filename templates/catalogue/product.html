@@ -35,7 +35,7 @@
 
 {% block breadcrumbs %}
 <div class="container py-3">
-    <nav aria-label="{% t 'navigation.breadcrumb' %}">
+    <nav aria-label="{% t 'general.accessibility.breadcrumb' %}">
         <ol class="flex items-center gap-2 text-xs text-slate-400">
             <li><a href="{{ homepage_url }}" class="hover:text-slate-600">{% t "navigation.main.home" %}</a></li>
             <li>/</li>
@@ -48,6 +48,8 @@
 {% endblock %}
 
 {% block content %}
+{# Set once for the whole page so the purchase and sticky-bar blocks, and templates that override them, share it. #}
+{% purchase_info_for_product request product as session %}
 <div class="container py-8 md:py-12">
     <div class="grid grid-cols-1 {% if settings.product_description_placement == 'stacked' %}md:grid-cols-1{% else %}md:grid-cols-5{% endif %} gap-8 md:gap-12">
 
@@ -115,7 +117,7 @@
                     </div>
                 {% else %}
                     <div class="aspect-square bg-slate-100 flex items-center justify-center">
-                        <span class="text-slate-300">{% t 'product.no_image' %}</span>
+                        <span class="text-slate-300">{% t 'general.product.no_image' %}</span>
                     </div>
                 {% endif %}
             {% endwith %}
@@ -147,8 +149,9 @@
                     </a>
                 {% endif %}
 
+                {# Price, variant picker and add-to-cart form. product.bundle.html replaces this block with the bundle builder. #}
+                {% block product_purchase %}
                 {# Price #}
-                {% purchase_info_for_product request product as session %}
                 <div class="mt-4"
                      data-spark-membership-price
                      data-spark-membership-layout="pdp"
@@ -184,7 +187,7 @@
                             {% elif field.name == 'quantity' %}
                                 <div class="flex items-center gap-4 mb-4">
                                     <label for="{{ field.id_for_label }}" class="text-sm text-slate-600">{{ field.label }}</label>
-                                    <spark-quantity name="quantity" value="1" min="1" max="{{ max_cart_quantity_per_line|default:15 }}"></spark-quantity>
+                                    <spark-quantity name="quantity" value="1" min="1" max="{{ max_cart_quantity_per_line|default:15 }}" label="{{ field.label }}" decrease-label="{% t 'side_cart.default.decrease_quantity' %}" increase-label="{% t 'side_cart.default.increase_quantity' %}"></spark-quantity>
                                 </div>
                             {% else %}
                                 <div class="flex items-center gap-4 mb-4">
@@ -232,6 +235,7 @@
                 {% else %}
                     <div class="mt-8 text-slate-500">{% t "store.catalogue.out_of_stock" %}</div>
                 {% endif %}
+                {% endblock product_purchase %}
 
                 {# Description #}
                 {% if product.get_description %}
@@ -339,6 +343,7 @@
 {% endif %}
 
 {# Sticky mobile ATC bar — appears when main ATC button scrolls out of view #}
+{% block product_sticky_atc %}
 {% if session.availability.is_available_to_buy %}
 <div id="sticky-atc" class="sticky-atc" aria-hidden="true">
     <div class="sticky-atc-inner">
@@ -361,6 +366,7 @@
     </div>
 </div>
 {% endif %}
+{% endblock product_sticky_atc %}
 
 {% endblock %}
 

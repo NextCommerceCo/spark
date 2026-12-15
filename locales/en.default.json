@@ -29,6 +29,30 @@
             "skip_to_main_content": "Skip to main content"
         }
     },
+    "general": {
+        "accessibility": {
+            "breadcrumb": "Breadcrumb",
+            "search": "Search",
+            "cart": "Cart",
+            "pagination": "Pagination",
+            "previous": "Previous",
+            "next": "Next"
+        },
+        "product": {
+            "no_image": "No image",
+            "sold_out": "Sold out"
+        },
+        "cart": {
+            "continue_shopping": "Continue shopping"
+        },
+        "footer": {
+            "support": "Support"
+        },
+        "membership": {
+            "price_label": "Member price",
+            "applied_at_checkout": "Applied at checkout"
+        }
+    },
     "navigation": {
         "main": {
             "home": "Home",
@@ -274,7 +298,17 @@
     },
     "product": {
         "no_image": "No image",
-        "sold_out": "Sold out"
+        "sold_out": "Sold out",
+        "bundle": {
+            "heading": "Build your bundle",
+            "add": "Add bundle to cart",
+            "count": "{{ count }} of {{ size }} chosen",
+            "choice_label": "Quantity of {{ title }}",
+            "low_stock": "Not enough choices are in stock to build this bundle.",
+            "add_failed": "Some items could not be added. Your cart has not changed.",
+            "check_cart": "We couldn't confirm your items were added. Check your cart.",
+            "placeholder": "Choose the bundle's products in Theme Settings > Bundle Builder."
+        }
     },
     "catalogue": {
         "continue_shopping": "Continue shopping"

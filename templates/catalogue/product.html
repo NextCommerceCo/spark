@@ -35,7 +35,7 @@
 
 {% block breadcrumbs %}
 <div class="container py-3">
-    <nav aria-label="{% t 'navigation.breadcrumb' %}">
+    <nav aria-label="{% t 'general.accessibility.breadcrumb' %}">
         <ol class="flex items-center gap-2 text-xs text-slate-400">
             <li><a href="{{ homepage_url }}" class="hover:text-slate-600">{% t "navigation.main.home" %}</a></li>
             <li>/</li>
@@ -117,7 +117,7 @@
                     </div>
                 {% else %}
                     <div class="aspect-square bg-slate-100 flex items-center justify-center">
-                        <span class="text-slate-300">{% t 'product.no_image' %}</span>
+                        <span class="text-slate-300">{% t 'general.product.no_image' %}</span>
                     </div>
                 {% endif %}
             {% endwith %}

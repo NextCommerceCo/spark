@@ -29,6 +29,30 @@
             "skip_to_main_content": "Skip to main content"
         }
     },
+    "general": {
+        "accessibility": {
+            "breadcrumb": "Breadcrumb",
+            "search": "Search",
+            "cart": "Cart",
+            "pagination": "Pagination",
+            "previous": "Previous",
+            "next": "Next"
+        },
+        "product": {
+            "no_image": "No image",
+            "sold_out": "Sold out"
+        },
+        "cart": {
+            "continue_shopping": "Continue shopping"
+        },
+        "footer": {
+            "support": "Support"
+        },
+        "membership": {
+            "price_label": "Member price",
+            "applied_at_checkout": "Applied at checkout"
+        }
+    },
     "navigation": {
         "main": {
             "home": "Home",

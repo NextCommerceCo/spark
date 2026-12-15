@@ -240,8 +240,8 @@
         {% if settings.enable_membership_pricing %}
             {% url 'storefrontapi:graphql' as membership_graphql_url %}
             <script>
-            {% t 'membership.price_label' as default_membership_label %}
-            {% t 'membership.applied_at_checkout' as default_membership_detail_text %}
+            {% t 'general.membership.price_label' as default_membership_label %}
+            {% t 'general.membership.applied_at_checkout' as default_membership_detail_text %}
             window.SparkMembershipPricingConfig = {
                 enabled: true,
                 graphqlUrl: "{{ membership_graphql_url|default:'/api/graphql/'|escapejs }}",

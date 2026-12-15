@@ -111,6 +111,19 @@ class LocalizationContractTests(unittest.TestCase):
             missing = sorted(key for key in used_keys if not has_path(locale, key))
             self.assertEqual(missing, [], f"{locale_path.name} is missing translation keys")
 
+    def test_template_translation_keys_have_at_least_three_parts(self):
+        # The storefront renders a two-part key empty in every language, and on
+        # a non-default-language page every later lookup then falls back to the
+        # default language.
+        offenders = sorted(
+            f"{path.relative_to(ROOT)}: {key}"
+            for path in template_paths()
+            for key in TRANSLATION_TAG_PATTERN.findall(path.read_text())
+            if len(key.split(".")) < 3
+        )
+
+        self.assertEqual(offenders, [], "translation keys need at least three parts")
+
     def test_locale_files_keep_the_same_key_shape(self):
         canonical_paths = flatten_leaf_paths(load_json(ROOT / "locales" / "en.default.json"))
 

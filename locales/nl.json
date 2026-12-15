@@ -29,6 +29,30 @@
             "skip_to_main_content": "Ga naar de hoofdinhoud"
         }
     },
+    "general": {
+        "accessibility": {
+            "breadcrumb": "Breadcrumb",
+            "search": "Zoeken",
+            "cart": "Winkelwagen",
+            "pagination": "Pagination",
+            "previous": "Previous",
+            "next": "Next"
+        },
+        "product": {
+            "no_image": "No image",
+            "sold_out": "Uitverkocht"
+        },
+        "cart": {
+            "continue_shopping": "Verder winkelen"
+        },
+        "footer": {
+            "support": "Support"
+        },
+        "membership": {
+            "price_label": "Member price",
+            "applied_at_checkout": "Applied at checkout"
+        }
+    },
     "navigation": {
         "main": {
             "home": "Thuis",

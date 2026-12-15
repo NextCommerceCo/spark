@@ -29,6 +29,30 @@
             "skip_to_main_content": "Gå til hovedinnholdet"
         }
     },
+    "general": {
+        "accessibility": {
+            "breadcrumb": "Breadcrumb",
+            "search": "Søk",
+            "cart": "Handlekurv",
+            "pagination": "Pagination",
+            "previous": "Previous",
+            "next": "Next"
+        },
+        "product": {
+            "no_image": "No image",
+            "sold_out": "Utsolgt"
+        },
+        "cart": {
+            "continue_shopping": "Fortsett å handle"
+        },
+        "footer": {
+            "support": "Support"
+        },
+        "membership": {
+            "price_label": "Member price",
+            "applied_at_checkout": "Applied at checkout"
+        }
+    },
     "navigation": {
         "main": {
             "home": "Hjem",

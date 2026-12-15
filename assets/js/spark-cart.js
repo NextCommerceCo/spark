@@ -367,10 +367,22 @@
             lineInputs.push(lineInput);
         }
 
+        // The replacement cart is stored before the retry runs, so every retry
+        // outcome must announce a cart. A refusal that returns the cart is
+        // announced by noteMutationResult; a refusal without one, or a
+        // rejected retry, announces the replacement cart here.
         function recreateAndRetry() {
             clearCartId();
             return self.createCart().then(function(cart) {
-                return doAdd(cart.id, false, true);
+                return doAdd(cart.id, false, true).then(function(result) {
+                    if (!(result && result.cart) && !isCartNotFoundResult(result)) {
+                        self._dispatchCartUpdated(cart, 'add');
+                    }
+                    return result;
+                }, function(err) {
+                    self._dispatchCartUpdated(cart, 'add');
+                    throw err;
+                });
             });
         }
 

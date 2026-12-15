@@ -623,8 +623,47 @@ async function testRefusalOnAReplacedCartIsAnnounced() {
     assert.equal(updates[0].detail.action, 'add');
 }
 
+async function testReplacedCartIsAnnouncedWhenTheRetryReturnsNoCart() {
+    const outcomes = [
+        ['refusal without a cart', function() {
+            return Promise.resolve({ addCartLines: { success: false, errors: { lines: [[{ message: 'Invalid quantity', code: 'invalid' }]] }, cart: null } });
+        }],
+        ['rejected retry', function() {
+            return Promise.reject(new Error('Request timed out'));
+        }]
+    ];
+    for (const [label, retry] of outcomes) {
+        const env = createEnvironment({ cookies: { storefront_cart_id: 'old-cart' } });
+        const client = new env.Client();
+        const fresh = { id: 'new-cart', numItems: 0 };
+        let adds = 0;
+        client._request = function(query) {
+            if (query.indexOf('CreateCart') !== -1) {
+                return Promise.resolve({ createCart: { cart: fresh } });
+            }
+            adds += 1;
+            if (adds === 1) {
+                return Promise.resolve({ addCartLines: { success: false, errors: { nonFieldErrors: [[{ code: 'cart_not_found' }]] }, cart: null } });
+            }
+            return retry();
+        };
+        let rejected = null;
+        try {
+            await client.addLines([{ productPk: 37, quantity: 3 }]);
+        } catch (err) {
+            rejected = err;
+        }
+        assert.equal(!!rejected, label === 'rejected retry', label + ' keeps its outcome');
+        assert.equal(env.cookieJar.storefront_cart_id, 'new-cart', label);
+        const updates = env.events.filter(function(event) { return event.type === 'spark:cart:updated'; });
+        assert.equal(updates.length, 1, label + ' announces the replacement cart once');
+        assert.equal(updates[0].detail.cart, fresh, label);
+    }
+}
+
 const tests = [
     ['testRefusedAddsStaySilent', testRefusedAddsStaySilent],
+    ['testReplacedCartIsAnnouncedWhenTheRetryReturnsNoCart', testReplacedCartIsAnnouncedWhenTheRetryReturnsNoCart],
     ['testRefusalOnAReplacedCartIsAnnounced', testRefusalOnAReplacedCartIsAnnounced],
     ['testOnlyExpiredCartsAreReplaced', testOnlyExpiredCartsAreReplaced],
     ['createCart persistence paths', testCreateCartPersistencePaths],

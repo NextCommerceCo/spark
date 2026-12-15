@@ -8,6 +8,8 @@ The GitHub release body is a summary, not a copy of the changelog section. Write
 
 ## Unreleased
 
+- Cart requests now wait 15 seconds before giving up, up from 5. On a NEXT store, adding six lines in one `addCartLines` call took 4.3 to 6.7 seconds the first time, so the theme could report an uncertain result for an add that NEXT still applied, and a shopper could add twice. This mostly affected `<spark-bundle-builder>`, and drawer updates on carts with many lines. The timeout covers every `SparkCartClient` request.
+
 ## 1.10.0 - 2026-12-15
 
 - Bundle cards link to the builder without showing the stand-in price or stock status. Mobile quantity controls have 44px touch targets in the builder, product page and drawer.

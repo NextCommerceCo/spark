@@ -21,7 +21,10 @@
 
     var CART_ID_KEY = 'storefront_cart_id';
     var CSRF_COOKIE = 'csrftoken';
-    var FETCH_TIMEOUT = 5000;
+    // Every cart line asks for a thumbnail, and an add of several lines can take
+    // 4 to 7 seconds the first time. Giving up does not cancel the add on the
+    // server, so a short timeout leaves shoppers unsure and adding twice.
+    var FETCH_TIMEOUT = 15000;
     var RETRY_DELAY = 2000;
     var MAX_QTY_PER_LINE = 15;
 

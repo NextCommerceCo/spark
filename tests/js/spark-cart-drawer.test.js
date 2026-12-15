@@ -146,10 +146,13 @@ function createCart(id, title) {
     };
 }
 
-function createEnvironment() {
+function createEnvironment(options) {
     const registry = {};
     const document = new FakeElement('document');
     document.body = new FakeElement('body');
+    document.documentElement = new FakeElement('html');
+    document.documentElement.hasAttribute = function(name) { return this.getAttribute(name) !== null; };
+    if (options && options.lightPrimary) document.documentElement.setAttribute('data-light-primary', '');
     document.createElement = function(tagName) {
         const element = new FakeElement(tagName);
         if (tagName === 'template') {
@@ -253,8 +256,17 @@ async function testFabricatedShadowNodesMatchSourceTemplate() {
     }
 }
 
+async function testLightPrimaryMirroredOnHost() {
+    // Shadow styles cannot match <html data-light-primary>, so the host carries it.
+    const light = createDrawer(createEnvironment({ lightPrimary: true }));
+    assert.equal(light.getAttribute('data-light-primary'), '');
+    const dark = createDrawer(createEnvironment());
+    assert.equal(dark.getAttribute('data-light-primary'), null);
+}
+
 const tests = [
     ['open and close visible state', testOpenAndCloseVisibleState],
+    ['light primary mirrored on host', testLightPrimaryMirroredOnHost],
     ['cart updated event rerenders contents', testCartUpdatedEventRerendersContents],
     ['empty cart renders empty state', testEmptyCartRendersEmptyState],
     ['fabricated shadow nodes match source template', testFabricatedShadowNodesMatchSourceTemplate]

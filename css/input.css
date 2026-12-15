@@ -257,6 +257,18 @@
         margin-top: 0.25rem;
     }
 
+    /* Sale badge and side-cart upsell Add button sit on var(--primary-color);
+       their text turns dark when the primary colour is light. */
+    .product-card-sale-badge,
+    [data-upsell-add-btn] {
+        color: #FFFFFF;
+    }
+
+    [data-light-primary] .product-card-sale-badge,
+    [data-light-primary] [data-upsell-add-btn] {
+        color: #1E293B;
+    }
+
     /* Sold-out card state (settings.product_card_sold_out_style).
        The badge is deliberately neutral slate, not var(--primary-color):
        the Sale badge carries the brand colour because it is a buying

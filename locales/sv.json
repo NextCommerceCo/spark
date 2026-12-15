@@ -274,7 +274,17 @@
     },
     "product": {
         "no_image": "No image",
-        "sold_out": "Slutsåld"
+        "sold_out": "Slutsåld",
+        "bundle": {
+            "heading": "Sätt ihop ditt paket",
+            "add": "Lägg paketet i varukorgen",
+            "count": "{{ count }} av {{ size }} valda",
+            "choice_label": "Antal av {{ title }}",
+            "low_stock": "Det finns inte tillräckligt många val i lager för att sätta ihop det här paketet.",
+            "add_failed": "Vissa artiklar kunde inte läggas till. Din varukorg är oförändrad.",
+            "check_cart": "Vi kunde inte bekräfta att artiklarna lades till. Kontrollera din varukorg.",
+            "placeholder": "Välj paketets produkter under Temainställningar > Bundle Builder."
+        }
     },
     "catalogue": {
         "continue_shopping": "Fortsätt handla"

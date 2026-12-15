@@ -274,7 +274,17 @@
     },
     "product": {
         "no_image": "Aucune image",
-        "sold_out": "Épuisé"
+        "sold_out": "Épuisé",
+        "bundle": {
+            "heading": "Composez votre lot",
+            "add": "Ajouter le lot au panier",
+            "count": "{{ count }} sur {{ size }} choisis",
+            "choice_label": "Quantité de {{ title }}",
+            "low_stock": "Il n'y a pas assez de choix en stock pour composer ce lot.",
+            "add_failed": "Certains articles n'ont pas pu être ajoutés. Votre panier n'a pas changé.",
+            "check_cart": "Nous n'avons pas pu confirmer l'ajout de vos articles. Vérifiez votre panier.",
+            "placeholder": "Choisissez les produits du lot dans Paramètres du thème > Bundle Builder."
+        }
     },
     "catalogue": {
         "continue_shopping": "Continuer vos achats"

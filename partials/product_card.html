@@ -3,9 +3,9 @@
 {# Sold-out cards follow settings.product_card_sold_out_style: badge (default), muted, or hide. #}
 {# A store whose data file predates the setting gets the badge behaviour without a settings_data push. #}
 {% purchase_info_for_product request product as session %}
-{% if session.availability.is_available_to_buy or settings.product_card_sold_out_style|default:'badge' != 'hide' %}
+{% if product.template == 'bundle' or session.availability.is_available_to_buy or settings.product_card_sold_out_style|default:'badge' != 'hide' %}
 <a href="{{ product.get_absolute_url }}"
-   class="product-card group relative {% if settings.product_card_border %}product-card-bordered{% endif %} {% if not session.availability.is_available_to_buy and settings.product_card_sold_out_style == 'muted' %}product-card-sold-out{% endif %}"
+   class="product-card group relative {% if settings.product_card_border %}product-card-bordered{% endif %} {% if product.template != 'bundle' and not session.availability.is_available_to_buy and settings.product_card_sold_out_style == 'muted' %}product-card-sold-out{% endif %}"
    {% if card_bg %}style="background-color: {{ card_bg }};"{% endif %}>
     {% with image=product.primary_image %}
         {% if image.original %}
@@ -26,6 +26,7 @@
             </div>
         {% endif %}
     {% endwith %}
+    {% if product.template != 'bundle' %}
     {% if not session.availability.is_available_to_buy %}
         <div class="product-card-sold-out-badge">{% t 'product.sold_out' %}</div>
     {% elif session.price.exists and session.price.price_retail > session.price.price %}
@@ -33,8 +34,10 @@
             {% widthratio session.price.price session.price.price_retail 100 as pct %}{% t "store.catalogue.sale" %}
         </div>
     {% endif %}
+    {% endif %}
     <div class="product-title text-slate-800 group-hover:text-slate-600">{{ product.get_title }}</div>
     {% app_hook 'product_card_rating_summary' %}
+    {% if product.template != 'bundle' %}
     <div class="product-price"
          data-spark-membership-price
          data-spark-membership-layout="card"
@@ -50,5 +53,6 @@
             {% endif %}
         {% endif %}
     </div>
+    {% endif %}
 </a>
 {% endif %}

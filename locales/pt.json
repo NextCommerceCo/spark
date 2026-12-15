@@ -274,7 +274,17 @@
     },
     "product": {
         "no_image": "No image",
-        "sold_out": "Esgotado"
+        "sold_out": "Esgotado",
+        "bundle": {
+            "heading": "Monte o seu kit",
+            "add": "Adicionar kit ao carrinho",
+            "count": "{{ count }} de {{ size }} escolhidos",
+            "choice_label": "Quantidade de {{ title }}",
+            "low_stock": "Não há opções suficientes em estoque para montar este kit.",
+            "add_failed": "Alguns itens não puderam ser adicionados. Seu carrinho não mudou.",
+            "check_cart": "Não foi possível confirmar se os itens foram adicionados. Verifique seu carrinho.",
+            "placeholder": "Escolha os produtos do kit em Configurações do tema > Bundle Builder."
+        }
     },
     "catalogue": {
         "continue_shopping": "Continuar comprando"

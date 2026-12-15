@@ -291,7 +291,7 @@ Controls: 44px minimum height, 4px radius (form-control rounding).
 
 ```
 Layout: [-] | input | [+]
-Buttons: 36px square, border slate-200, text slate-600, hover bg slate-50
+Buttons: 44px square on mobile, 36px square from 768px, border slate-200, text slate-600, hover bg slate-50
 Input: 48px wide, text-center, no browser spin buttons
 At min (1): minus → opacity 0.3, not-allowed
 At max: plus → opacity 0.3, not-allowed

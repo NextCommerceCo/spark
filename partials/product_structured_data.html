@@ -3,6 +3,7 @@
 {# Every string inside the JSON-LD goes through escapejs, so quotes, backslashes and </script> in merchant text stay valid JSON. #}
 {# Identifiers come from product metadata when the store defines them: brand, gtin, mpn. Without brand, the store name is used. #}
 {# gtin falls back to the UPC only when the UPC is 8, 12, 13 or 14 digits. The UPC is never emitted as mpn. #}
+{# With hide_offers (the bundle template), no price meta or schema.org Offer renders: the stand-in product's own price is a placeholder. #}
 {% image_thumbnail product.get_meta_image "1200x630" upscale=True crop="center" as thumb %}
 {% purchase_info_for_product request product as session %}
 
@@ -18,7 +19,7 @@
 <meta property="og:image" content="{{ thumb.url }}" />
 <meta property="product:brand" content="{% if product.metadata.brand %}{{ product.metadata.brand }}{% else %}{{ shop_name }}{% endif %}" />
 <meta property="product:availability" content="{% if session.availability.is_available_to_buy %}instock{% else %}outofstock{% endif %}" />
-{% if session.price.exists %}
+{% if session.price.exists and not hide_offers %}
     <meta property="product:price:amount" content="{{ session.price.price|stringformat:'s' }}" />
     <meta property="product:price:currency" content="{{ session.price.currency }}" />
 {% endif %}
@@ -56,7 +57,7 @@
             {% if child.sku %}"sku": "{{ child.sku|escapejs }}",{% endif %}
             {% if child.metadata.gtin %}"gtin": "{{ child.metadata.gtin|escapejs }}",{% elif child.upc and child.upc.isdigit and child.upc|length|stringformat:'s' in '8,12,13,14'|split:',' %}"gtin": "{{ child.upc|escapejs }}",{% endif %}
             {% if child.metadata.mpn %}"mpn": "{{ child.metadata.mpn|escapejs }}",{% endif %}
-            {% if child_session.price.exists %}
+            {% if child_session.price.exists and not hide_offers %}
             "offers": {
                 "@type": "Offer",
                 "price": "{{ child_session.price.price|stringformat:'s' }}",
@@ -73,7 +74,7 @@
     {% else %}
     {% if product.sku %}"sku": "{{ product.sku|escapejs }}",{% endif %}
     {% if product.metadata.gtin %}"gtin": "{{ product.metadata.gtin|escapejs }}",{% elif product.upc and product.upc.isdigit and product.upc|length|stringformat:'s' in '8,12,13,14'|split:',' %}"gtin": "{{ product.upc|escapejs }}",{% endif %}
-    {% if session.price.exists %}
+    {% if session.price.exists and not hide_offers %}
     "offers": {
         "@type": "Offer",
         "price": "{{ session.price.price|stringformat:'s' }}",

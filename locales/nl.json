@@ -274,7 +274,17 @@
     },
     "product": {
         "no_image": "No image",
-        "sold_out": "Uitverkocht"
+        "sold_out": "Uitverkocht",
+        "bundle": {
+            "heading": "Stel je bundel samen",
+            "add": "Bundel toevoegen aan winkelwagen",
+            "count": "{{ count }} van {{ size }} gekozen",
+            "choice_label": "Aantal van {{ title }}",
+            "low_stock": "Er zijn niet genoeg keuzes op voorraad om deze bundel samen te stellen.",
+            "add_failed": "Sommige artikelen konden niet worden toegevoegd. Je winkelwagen is niet veranderd.",
+            "check_cart": "We konden niet bevestigen dat je artikelen zijn toegevoegd. Controleer je winkelwagen.",
+            "placeholder": "Kies de producten van de bundel in Thema-instellingen > Bundle Builder."
+        }
     },
     "catalogue": {
         "continue_shopping": "Verder winkelen"

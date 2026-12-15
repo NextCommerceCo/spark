@@ -274,7 +274,17 @@
     },
     "product": {
         "no_image": "No image",
-        "sold_out": "Loppuunmyyty"
+        "sold_out": "Loppuunmyyty",
+        "bundle": {
+            "heading": "Kokoa oma pakettisi",
+            "add": "Lisää paketti ostoskoriin",
+            "count": "{{ count }}/{{ size }} valittu",
+            "choice_label": "Tuotteen {{ title }} määrä",
+            "low_stock": "Varastossa ei ole tarpeeksi vaihtoehtoja tämän paketin kokoamiseen.",
+            "add_failed": "Joitakin tuotteita ei voitu lisätä. Ostoskorisi ei muuttunut.",
+            "check_cart": "Emme voineet vahvistaa, että tuotteet lisättiin. Tarkista ostoskorisi.",
+            "placeholder": "Valitse paketin tuotteet kohdassa Teeman asetukset > Bundle Builder."
+        }
     },
     "catalogue": {
         "continue_shopping": "Jatka ostoksia"

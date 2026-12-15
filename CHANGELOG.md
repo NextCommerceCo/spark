@@ -7,7 +7,6 @@ Spark follows human-readable release notes rather than a package-manager version
 The GitHub release body is a summary, not a copy of the changelog section. Write one sentence framing the release, then a `### Highlights` list of at most five bullets, then a link to `CHANGELOG.md` at the release tag for the full record. A changelog entry stays as long as the change needs it to be, but the release page is scanned rather than read, so pasting a long entry into it produces notes nobody can follow. That is what happened to 1.3.0 and 1.4.0, both since rewritten. Use the 1.2.0 release as the reference format.
 
 ## Unreleased
-
 - Bundle cards link to the builder without showing the stand-in price or stock status. Mobile quantity controls have 44px touch targets in the builder, product page and drawer.
 - Cart recovery now requires a missing or expired cart error. Refused adds no longer announce an add, and unconfirmed bundle adds with no returned cart fetch the latest cart before opening the drawer.
 

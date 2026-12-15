@@ -86,7 +86,7 @@
         '  font-size: 14px; font-weight: 500; border-radius: 4px;' +
         '  transition: opacity 150ms ease-out;' +
         '}',
-        '[data-light-primary] .spark-drawer-empty-cta { color: #1E293B; }',
+        ':host([data-light-primary]) .spark-drawer-empty-cta { color: #1E293B; }',
         '.spark-drawer-empty-cta:hover { opacity: 0.9; }',
 
         /* Loading */
@@ -190,7 +190,7 @@
         '  cursor: pointer; transition: opacity 150ms ease-out;' +
         '  font-family: var(--font-body, inherit);' +
         '}',
-        '[data-light-primary] .spark-drawer-checkout { color: #1E293B; }',
+        ':host([data-light-primary]) .spark-drawer-checkout { color: #1E293B; }',
         '.spark-drawer-checkout:hover { opacity: 0.9; }',
         '.spark-drawer-checkout:focus-visible { outline: 2px solid var(--primary-color, #1E293B); outline-offset: 2px; }',
         '.spark-drawer-continue {' +
@@ -228,6 +228,9 @@
 
     connectedCallback() {
         var self = this;
+        // Shadow styles cannot see <html data-light-primary>; mirror it on the host.
+        var root = document.documentElement;
+        if (root && root.hasAttribute && root.hasAttribute('data-light-primary')) this.setAttribute('data-light-primary', '');
         this._cart = null;
         this._isOpen = false;
         this._isLoading = false;

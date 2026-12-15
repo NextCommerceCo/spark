@@ -82,10 +82,14 @@ function threshold(value, giftId) {
     return element;
 }
 
-function createEnvironment() {
+function createEnvironment(options) {
     const events = [];
     const registry = {};
+    const root = new FakeElement();
+    if (options && options.lightPrimary) root.setAttribute('data-light-primary', '');
+    root.hasAttribute = function(name) { return this.getAttribute(name) !== null; };
     const document = {
+        documentElement: root,
         head: new FakeElement(),
         createElement: function(tagName) {
             const element = new FakeElement();
@@ -200,11 +204,30 @@ async function testStepAriaCheckedUpdates() {
     assert.equal(fixture.giftStep.getAttribute('aria-checked'), 'false');
 }
 
+async function testLightPrimaryMirroredOnHost() {
+    const light = createProgressBar(createEnvironment({ lightPrimary: true }));
+    assert.equal(light.progress.getAttribute('data-light-primary'), '');
+    const dark = createProgressBar(createEnvironment());
+    assert.equal(dark.progress.getAttribute('data-light-primary'), null);
+
+    const source = fs.readFileSync(PROGRESS_SCRIPT, 'utf8');
+    assert.match(source, /:host\(\[data-light-primary\]\) \.spark-progress-step/);
+    assert.doesNotMatch(source, /'\[data-light-primary\]/);
+
+    // The cart drawer uses the same pattern for its checkout and empty-cart buttons.
+    const drawer = fs.readFileSync(path.join(ROOT, 'assets', 'js', 'components', 'spark-cart-drawer.js'), 'utf8');
+    assert.match(drawer, /:host\(\[data-light-primary\]\) \.spark-drawer-checkout/);
+    assert.match(drawer, /:host\(\[data-light-primary\]\) \.spark-drawer-empty-cta/);
+    assert.match(drawer, /root\.hasAttribute\('data-light-primary'\)\) this\.setAttribute\('data-light-primary', ''\)/);
+    assert.doesNotMatch(drawer, /'\[data-light-primary\]/);
+}
+
 const tests = [
     ['shipping threshold transitions once', testShippingThresholdTransitionsOnce],
     ['shipping threshold transitions through public attribute', testShippingThresholdTransitionsThroughPublicAttribute],
     ['gift threshold transitions and detail', testGiftThresholdTransitionsAndDetail],
-    ['step aria-checked updates', testStepAriaCheckedUpdates]
+    ['step aria-checked updates', testStepAriaCheckedUpdates],
+    ['light primary mirrored on host', testLightPrimaryMirroredOnHost]
 ];
 
 (async function main() {

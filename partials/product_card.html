@@ -29,7 +29,7 @@
     {% if not session.availability.is_available_to_buy %}
         <div class="product-card-sold-out-badge">{% t 'product.sold_out' %}</div>
     {% elif session.price.exists and session.price.price_retail > session.price.price %}
-        <div class="absolute top-0 left-0 bg-[var(--primary-color)] text-white text-xs font-medium px-2 py-0.5 leading-5">
+        <div class="product-card-sale-badge absolute top-0 left-0 bg-[var(--primary-color)] text-xs font-medium px-2 py-0.5 leading-5">
             {% widthratio session.price.price session.price.price_retail 100 as pct %}{% t "store.catalogue.sale" %}
         </div>
     {% endif %}

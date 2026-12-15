@@ -37,7 +37,7 @@
             '.spark-progress-step[aria-checked="true"] {',
             '  background: var(--primary-color, #1E293B); color: #fff;',
             '}',
-            '[data-light-primary] .spark-progress-step[aria-checked="true"] { color: #1E293B; }',
+            ':host([data-light-primary]) .spark-progress-step[aria-checked="true"] { color: #1E293B; }',
             '.spark-progress-step svg { width: 14px; height: 14px; }'
         ].join('\n');
         document.head.appendChild(s);
@@ -74,6 +74,9 @@
 
     connectedCallback() {
         injectMsgStyles();
+        // Shadow styles cannot see <html data-light-primary>; mirror it on the host.
+        var root = document.documentElement;
+        if (root && root.hasAttribute && root.hasAttribute('data-light-primary')) this.setAttribute('data-light-primary', '');
         var shadow = this.attachShadow({ mode: 'open' });
         shadow.appendChild(tpl.content.cloneNode(true));
 

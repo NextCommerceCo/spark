@@ -7,7 +7,7 @@ checks again.
 
 - [ ] On a branch, update the version markers and the changelog as the top of
   [CHANGELOG.md](../CHANGELOG.md#changelog) describes.
-- [ ] Run `make verify-theme`.
+- [ ] Run `make verify-theme`. In a new clone or worktree, run `make install-tailwind` first.
 - [ ] Open a pull request and wait for CI to pass.
 
 ## Check It On A Test Store
@@ -23,10 +23,10 @@ checks again.
   controls that stop responding. Do all four of these on a phone-sized screen (375px wide), then
   again on a desktop-sized screen (1440px wide). Each must work, with no errors from the theme in
   the console.
-  1. Change the quantity.
+  1. Change the quantity. The line total and the cart total change with it.
   2. Apply a discount code that is valid on that store, then take it off.
   3. Go to checkout, then come back.
-  4. Remove the item.
+  4. Remove the item. Add it again before the next screen size.
 - [ ] Do the same in the side cart. It runs separate code.
 
 ## Publish

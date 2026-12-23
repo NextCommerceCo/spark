@@ -19,7 +19,10 @@
         var hash = String(location && location.hash || '');
         var params = new root.URLSearchParams(search);
 
+        // Either parameter turns the preview back on, whatever deactivate-theme says.
+        // `preview` is the token in a Share Preview link.
         params.delete('preview_theme');
+        params.delete('preview');
         params.set('deactivate-theme', 'true');
 
         var query = params.toString();
@@ -46,7 +49,16 @@
         exitLink.href = buildExitPreviewUrl(location);
         exitLink.textContent = 'Exit preview';
 
+        // Hides the bar on this page only: the preview goes on, so the next page shows it again.
+        var hideButton = doc.createElement('button');
+        hideButton.type = 'button';
+        hideButton.className = 'spark-preview-indicator__hide';
+        hideButton.textContent = 'Hide';
+        hideButton.setAttribute('aria-label', 'Hide preview bar');
+        hideButton.addEventListener('click', function() { indicator.remove(); });
+
         indicator.appendChild(message);
+        indicator.appendChild(hideButton);
         indicator.appendChild(exitLink);
         doc.body.appendChild(indicator);
         return indicator;

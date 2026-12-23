@@ -8,6 +8,7 @@ The GitHub release body is a summary, not a copy of the changelog section. Write
 
 ## Unreleased
 
+- Fixed **Exit preview** in Spark's preview bar doing nothing when the page address still held the token from a Share Preview link, for example after refreshing one. The token stayed in the address, so the platform turned the preview back on. The bar also has a **Hide** button, which removes it from the current page without leaving the preview; the next page shows it again.
 - Cart requests now wait 15 seconds before giving up, up from 5. On a NEXT store, adding six lines in one `addCartLines` call took 4.3 to 6.7 seconds the first time, so the theme could report an uncertain result for an add that NEXT still applied, and a shopper could add twice. This mostly affected `<spark-bundle-builder>`, and drawer updates on carts with many lines. The timeout covers every `SparkCartClient` request.
 
 ## 1.10.0 - 2026-12-15
